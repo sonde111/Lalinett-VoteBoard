@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lalinett-VoteBoard · TBO监控面板</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+    }
+    .panel {
+      position: relative;
+      width: 820px;
+      min-width: 360px;
+      min-height: 240px;
+      max-width: 100%;
+      resize: both;
+      overflow: auto;
+      margin: 0 auto;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      padding: 12px 12px 36px 12px;
+    }
+    .toolbar {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .meta {
+      color: #334155;
+      margin-top: 4px;
+      font-size: 12px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    select, button {
+      padding: 5px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: #f1f5f9; }
+    .err-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .card {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .summary-inline {
+      font-size: 11px;
+      color: #475569;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .sub-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px;
+      line-height: 1.55;
+    }
+    .sub-box.target {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .sub-box.gap {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .sub-box.first-ok {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .sub-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .resize-handle {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      background: #e2e8f0;
+      color: #334155;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: nwse-resize;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const API_BASE = 'https://tboawardsvote.com/api/apps/6ad5a09c25eaa1b854772417';
+      const VOTE_BOARD_URL = `${API_BASE}/entities/VoteBoard/v2/list?q=%7B%22key%22:%22main%22%7D&limit=1`;
+      const STORAGE_KEY_SNAPSHOTS = 'lalinett_gh_pages_snapshots_v1';
+      const STORAGE_KEY_INTERVAL = 'lalinett_gh_pages_interval_v1';
+
+      const TARGET_AWARDS = [
+        {
+          id: 'award_1',
+          awardName: 'Outstanding Rising Star Award',
+          category: 'voting.series.9',
+          candidateId: '6b13a895ae130e8308c84166',
+          targetLabel: 'Lina - Lalina Schuett'
+        },
+        {
+          id: 'award_2',
+          awardName: 'Outstanding Thai Series on the Global Stage',
+          category: 'voting.series.8',
+          candidateId: '6b13a895ae130e8308c8415b',
+          targetLabel: 'PLS Love'
+        },
+        {
+          id: 'award_3',
+          awardName: 'Couple of the Year',
+          category: 'voting.series.4',
+          candidateId: '6b13a895ae130e8308c8414f',
+          targetLabel: 'Lina Lalina / Mew Natcha'
+        },
+        {
+          id: 'award_4',
+          awardName: 'Series Actress of the Year 2026',
+          category: 'voting.series.6',
+          candidateId: '6b13a895a62e28ee11499cfd',
+          targetLabel: 'Lina - Lalina Schuett'
+        },
+        {
+          id: 'award_5',
+          awardName: 'Thai Movie of the Year',
+          category: 'voting.movie.0',
+          candidateId: '6b13a895a62e28ee11499ca5',
+          targetLabel: 'Her in frame'
+        },
+        {
+          id: 'award_6',
+          awardName: 'Ensemble Cast of the Year',
+          category: 'voting.movie.6',
+          candidateId: '6b13a895a62e28ee11499ccc',
+          targetLabel: 'Her in frame'
+        },
+        {
+          id: 'award_7',
+          awardName: 'Girl Love Series of the Year',
+          category: 'voting.series.3',
+          candidateId: '6b13a895a62e28ee11499ced',
+          targetLabel: 'PLS Love'
+        },
+        {
+          id: 'award_8',
+          awardName: 'Lalina Schuett · Actress of the Year',
+          category: 'voting.movie.2',
+          candidateId: '6b13a895a62e28ee11499cb3',
+          targetLabel: 'Her in frame / Lalina Schuett'
+        }
+      ];
+
+      let timerId = null;
+      let lastError = '';
+      let isFetching = false;
+      let selectedCategoryFilter = 'ALL';
+
+      function loadSnapshots() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_SNAPSHOTS);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveSnapshots(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY_SNAPSHOTS, JSON.stringify(list.slice(-500)));
+        } catch (_) {}
+      }
+
+      function getIntervalSec() {
+        const val = Number(localStorage.getItem(STORAGE_KEY_INTERVAL));
+        return Number.isFinite(val) && val >= 30 ? val : 600;
+      }
+
+      function setIntervalSec(sec) {
+        localStorage.setItem(STORAGE_KEY_INTERVAL, String(sec));
+      }
+
+      async function fetchJsonWithTimeout(url, timeoutMs = 15000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const resp = await fetch(url, {
+            method: 'GET',
+            credentials: 'omit',
+            signal: controller.signal
+          });
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status}`);
+          }
+          return await resp.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function fetchAllCandidates() {
+        const allItems = [];
+        let cursor = null;
+        let pageCount = 0;
+
+        while (true) {
+          pageCount += 1;
+          if (pageCount > 20) {
+            throw new Error('候选人分页超过安全上限（20 页）');
+          }
+          const q = encodeURIComponent('{"active":true}');
+          let url = `${API_BASE}/entities/VoteCandidate/v2/list?q=${q}&limit=500&sort=-votes`;
+          if (cursor) {
+            url += `&cursor=${encodeURIComponent(cursor)}`;
+          }
+          const data = await fetchJsonWithTimeout(url);
+          if (!data || !Array.isArray(data.items)) {
+            throw new Error('VoteCandidate 返回格式异常');
+          }
+          allItems.push(...data.items);
+          if (data.has_more) {
+            if (!data.next_cursor) {
+              throw new Error('VoteCandidate 分页缺少 next_cursor');
+            }
+            cursor = data.next_cursor;
+          } else {
+            break;
+          }
+        }
+        return allItems;
+      }
+
+      async function fetchVoteBoardMain() {
+        const data = await fetchJsonWithTimeout(VOTE_BOARD_URL);
+        const board = data && Array.isArray(data.items) ? data.items[0] : null;
+        if (!board || typeof board !== 'object') {
+          throw new Error('VoteBoard 返回格式异常');
+        }
+        if (!board.tallies || !board.free_tallies) {
+          throw new Error('VoteBoard 缺少 tallies 或 free_tallies');
+        }
+        return board;
+      }
+
+      function readScoreField(mapObj, candidateId) {
+        const hasKey = Boolean(mapObj) && Object.prototype.hasOwnProperty.call(mapObj, candidateId);
+        if (!hasKey) return { value: 0, missing: true };
+        const raw = mapObj[candidateId];
+        if (raw === null || raw === undefined || raw === '') return { value: 0, missing: true };
+        const num = Number(raw);
+        if (!Number.isFinite(num)) return { value: 0, missing: true };
+        return { value: num, missing: false };
+      }
+
+      function getCandidateDisplayName(c) {
+        if (!c) return '未知候选人';
+        return c.person_name_en || c.work_name_en || c.person_name || c.work_name || '未知候选人';
+      }
+
+      function computeAwardComparison(aw, candidates, talliesMap, freeTalliesMap) {
+        const pool = candidates.filter(
+          (c) => c && c.active !== false && c.id && c.category === aw.category
+        );
+
+        if (pool.length === 0) {
+          return {
+            awardId: aw.id,
+            awardName: aw.awardName,
+            category: aw.category,
+            targetLabel: aw.targetLabel,
+            dataIncomplete: true,
+            incompleteReason: '该奖项候选人列表为空'
+          };
+        }
+
+        const enriched = pool.map((c) => {
+          const tRead = readScoreField(talliesMap, c.id);
+          const fRead = readScoreField(freeTalliesMap, c.id);
+          return {
+            id: c.id,
+            name: getCandidateDisplayName(c),
+            tally: tRead.value,
+            freeTally: fRead.value,
+            total: tRead.value + fRead.value,
+            tallyMissing: tRead.missing,
+            freeTallyMissing: fRead.missing
+          };
+        });
+
+        enriched.sort((a, b) => {
+          if (b.total !== a.total) return b.total - a.total;
+          if (b.tally !== a.tally) return b.tally - a.tally;
+          return b.freeTally - a.freeTally;
+        });
+
+        const totalCount = enriched.length;
+        const firstItem = enriched[0];
+        const targetIndex = enriched.findIndex((x) => x.id === aw.candidateId);
+
+        if (targetIndex === -1) {
+          return {
+            awardId: aw.id,
+            awardName: aw.awardName,
+            category: aw.category,
+            targetLabel: aw.targetLabel,
+            dataIncomplete: true,
+            incompleteReason: `未在有效候选人中找到目标（${aw.targetLabel}）`
+          };
+        }
+
+        const targetRank = targetIndex + 1;
+        const targetItem = enriched[targetIndex];
+        const isFirst = targetRank === 1;
+        const prevItem = !isFirst ? enriched[targetIndex - 1] : null;
+
+        const gaps = !isFirst && prevItem
+          ? {
+              tallyGap: prevItem.tally - targetItem.tally,
+              freeTallyGap: prevItem.freeTally - targetItem.freeTally,
+              totalGap: prevItem.total - targetItem.total
+            }
+          : null;
+
+        return {
+          awardId: aw.id,
+          awardName: aw.awardName,
+          category: aw.category,
+          targetLabel: aw.targetLabel,
+          dataIncomplete: false,
+          isFirst,
+          firstPlace: {
+            name: firstItem.name,
+            tally: firstItem.tally,
+            freeTally: firstItem.freeTally,
+            total: firstItem.total,
+            tallyMissing: firstItem.tallyMissing,
+            freeTallyMissing: firstItem.freeTallyMissing
+          },
+          target: {
+            name: aw.targetLabel,
+            rank: targetRank,
+            totalCount,
+            tally: targetItem.tally,
+            freeTally: targetItem.freeTally,
+            total: targetItem.total,
+            tallyMissing: targetItem.tallyMissing,
+            freeTallyMissing: targetItem.freeTallyMissing
+          },
+          previous: prevItem
+            ? {
+                name: prevItem.name,
+                rank: targetRank - 1,
+                tally: prevItem.tally,
+                freeTally: prevItem.freeTally,
+                total: prevItem.total,
+                tallyMissing: prevItem.tallyMissing,
+                freeTallyMissing: prevItem.freeTallyMissing
+              }
+            : null,
+          gaps
+        };
+      }
+
+      async function runRefresh(forceSnapshot = false) {
+        if (isFetching) return;
+        isFetching = true;
+        lastError = '';
+        renderUI();
+
+        try {
+          const [candidates, board] = await Promise.all([
+            fetchAllCandidates(),
+            fetchVoteBoardMain()
+          ]);
+
+          const rows = TARGET_AWARDS.map((aw) =>
+            computeAwardComparison(aw, candidates, board.tallies || {}, board.free_tallies || {})
+          );
+
+          const snapshots = loadSnapshots();
+          const latest = snapshots.length > 0 ? snapshots[snapshots.length - 1] : null;
+          const version = board.version ?? '';
+          const talliedThrough = board.tallied_through || '';
+
+          const isDuplicate =
+            !forceSnapshot &&
+            latest &&
+            String(latest.version) === String(version) &&
+            String(latest.talliedThrough) === String(talliedThrough);
+
+          if (!isDuplicate) {
+            snapshots.push({
+              talliedThrough,
+              version,
+              rows
+            });
+            saveSnapshots(snapshots);
+          }
+        } catch (err) {
+          lastError = err && err.message ? err.message : String(err);
+        } finally {
+          isFetching = false;
+          renderUI();
+        }
+      }
+
+      function fmtNum(val, isMissing = false) {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return '缺失';
+        const text = Number(val).toLocaleString();
+        return isMissing ? `${text} (未收录/0)` : text;
+      }
+
+      function fmtGap(val) {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return '不适用';
+        return Number(val).toLocaleString();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderCard(r) {
+        const headerTitle = `${r.awardName} | ${r.targetLabel}`;
+        if (r.dataIncomplete) {
+          return `
+            <div class="card">
+              <div class="card-head">
+                <strong>${escapeHtml(headerTitle)}</strong>
+                <span>数据不完整</span>
+              </div>
+              <div>原因：${escapeHtml(r.incompleteReason || '')}</div>
+            </div>
+          `;
+        }
+
+        const first = r.firstPlace;
+        const target = r.target;
+        const prev = r.previous;
+        const gaps = r.gaps;
+        const targetRankText = r.isFirst
+          ? `第 1 名 / ${target.totalCount}（已位居第一）`
+          : `第 ${target.rank} 名 / ${target.totalCount}`;
+
+        const prevHtml = r.isFirst
+          ? `<div class="sub-box"><div class="sub-title">3. 排在目标前面的候选人</div><div>不适用（已位居第一）</div></div>`
+          : `
+            <div class="sub-box">
+              <div class="sub-title">3. 排在目标前面的候选人</div>
+              <div>候选人：<b>${escapeHtml(prev.name)}</b></div>
+              <div>当前排名：<b>第 ${prev.rank} 名</b></div>
+              <div>Tally：<b>${fmtNum(prev.tally, prev.tallyMissing)}</b> | Free Tally：<b>${fmtNum(prev.freeTally, prev.freeTallyMissing)}</b></div>
+              <div>Total：<b>${fmtNum(prev.total)}</b></div>
+            </div>
+          `;
+
+        const gapHtml = r.isFirst
+          ? `<div class="sub-box first-ok"><div class="sub-title">4. 与前一名的差距</div><div>不适用（已位居第一）</div></div>`
+          : `
+            <div class="sub-box gap">
+              <div class="sub-title">4. 与前一名的差距（前一名 - 目标）</div>
+              <div>Tally 差距：<b>${fmtGap(gaps.tallyGap)}</b></div>
+              <div>Free Tally 差距：<b>${fmtGap(gaps.freeTallyGap)}</b></div>
+              <div>Total 差距：<b>${fmtGap(gaps.totalGap)}</b></div>
+            </div>
+          `;
+
+        return `
+          <div class="card">
+            <div class="card-head">
+              <strong>${escapeHtml(headerTitle)}</strong>
+              <div class="summary-inline">
+                第 1 名：<b>${escapeHtml(first.name)}</b>（Total ${fmtNum(first.total)}）｜
+                目标：<b>${escapeHtml(targetRankText)}</b>（Total ${fmtNum(target.total)}）｜
+                ${r.isFirst ? '<b>已位居第一</b>' : `距前一名 Total 差 <b>${fmtGap(gaps.totalGap)}</b>`}
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="sub-box">
+                <div class="sub-title">1. 奖项第一名</div>
+                <div>候选人：<b>${escapeHtml(first.name)}</b></div>
+                <div>Tally：<b>${fmtNum(first.tally, first.tallyMissing)}</b> | Free Tally：<b>${fmtNum(first.freeTally, first.freeTallyMissing)}</b></div>
+                <div>Total：<b>${fmtNum(first.total)}</b></div>
+              </div>
+              <div class="sub-box target">
+                <div class="sub-title">2. 我的目标候选人</div>
+                <div>候选人：<b>${escapeHtml(target.name)}</b></div>
+                <div>当前排名：<b>${escapeHtml(targetRankText)}</b></div>
+                <div>Tally：<b>${fmtNum(target.tally, target.tallyMissing)}</b> | Free Tally：<b>${fmtNum(target.freeTally, target.freeTallyMissing)}</b></div>
+                <div>Total：<b>${fmtNum(target.total)}</b></div>
+              </div>
+              ${prevHtml}
+              ${gapHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      function bindDragResize(panelEl, handleEl) {
+        if (!panelEl || !handleEl) return;
+        let dragging = false;
+        let startX = 0, startY = 0, startW = 0, startH = 0;
+
+        function onMove(e) {
+          if (!dragging) return;
+          const nextW = Math.max(360, startW + (e.clientX - startX));
+          const nextH = Math.max(240, startH + (e.clientY - startY));
+          panelEl.style.width = `${Math.round(nextW)}px`;
+          panelEl.style.height = `${Math.round(nextH)}px`;
+        }
+
+        function onUp() {
+          if (!dragging) return;
+          dragging = false;
+          document.removeEventListener('mousemove', onMove);
+          document.removeEventListener('mouseup', onUp);
+        }
+
+        handleEl.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          const rect = panelEl.getBoundingClientRect();
+          dragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          startW = rect.width;
+          startH = rect.height;
+          document.addEventListener('mousemove', onMove);
+          document.addEventListener('mouseup', onUp);
+        });
+      }
+
+      function renderUI() {
+        const app = document.getElementById('app');
+        const oldPanel = document.getElementById('panel');
+        const keepW = oldPanel && oldPanel.style.width ? oldPanel.style.width : '';
+        const keepH = oldPanel && oldPanel.style.height ? oldPanel.style.height : '';
+
+        const snapshots = loadSnapshots();
+        const latest = snapshots.length > 0 ? snapshots[snapshots.length - 1] : null;
+        const intervalSec = getIntervalSec();
+
+        const rows = latest
+          ? latest.rows.filter((r) => selectedCategoryFilter === 'ALL' || r.category === selectedCategoryFilter)
+          : [];
+
+        const optionsHtml = [
+          `<option value="ALL" ${selectedCategoryFilter === 'ALL' ? 'selected' : ''}>全部 8 个奖项</option>`,
+          ...TARGET_AWARDS.map(
+            (aw) => `<option value="${escapeHtml(aw.category)}" ${selectedCategoryFilter === aw.category ? 'selected' : ''}>${escapeHtml(`${aw.awardName} | ${aw.targetLabel}`)}</option>`
+          )
+        ].join('');
+
+        app.innerHTML = `
+          <div id="panel" class="panel" style="${keepW ? `width:${escapeHtml(keepW)};` : ''}${keepH ? `height:${escapeHtml(keepH)};` : ''}">
+            <div class="toolbar">
+              <div>
+                <strong style="font-size:15px;">Lalinett-VoteBoard · TBO监控面板</strong>
+                <div class="meta">
+                  数据源：<code>VoteBoard</code>（main）｜
+                  版本 (version)：<b>${escapeHtml(String(latest?.version ?? '-'))}</b>｜
+                  统计截止 (tallied_through)：<b>${escapeHtml(latest?.talliedThrough || '-')}</b>｜
+                  快照数：<b>${snapshots.length}</b>
+                </div>
+              </div>
+              <div class="controls">
+                <select id="sel-cat">${optionsHtml}</select>
+                <button id="btn-refresh">${isFetching ? '读取中...' : '立即刷新'}</button>
+                <select id="sel-int">
+                  <option value="60" ${intervalSec === 60 ? 'selected' : ''}>60s</option>
+                  <option value="300" ${intervalSec === 300 ? 'selected' : ''}>5m</option>
+                  <option value="600" ${intervalSec === 600 ? 'selected' : ''}>10m</option>
+                  <option value="900" ${intervalSec === 900 ? 'selected' : ''}>15m</option>
+                </select>
+              </div>
+            </div>
+            ${lastError ? `<div class="err-box">请求异常：${escapeHtml(lastError)}</div>` : ''}
+            <div>${latest ? rows.map(renderCard).join('') : '<div style="text-align:center;color:#64748b;padding:18px;">正在读取数据，或点击“立即刷新”</div>'}</div>
+            <div id="resize-handle" class="resize-handle" title="拖动调整大小">⤢ 拖动调整大小</div>
+          </div>
+        `;
+
+        bindDragResize(document.getElementById('panel'), document.getElementById('resize-handle'));
+
+        document.getElementById('btn-refresh')?.addEventListener('click', () => runRefresh(false));
+        document.getElementById('sel-cat')?.addEventListener('change', (e) => {
+          selectedCategoryFilter = e.target.value || 'ALL';
+          renderUI();
+        });
+        document.getElementById('sel-int')?.addEventListener('change', (e) => {
+          setIntervalSec(Number(e.target.value) || 600);
+          restartTimer();
+        });
+      }
+
+      function restartTimer() {
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(() => runRefresh(false), getIntervalSec() * 1000);
+      }
+
+      renderUI();
+      restartTimer();
+      runRefresh(false);
+    })();
+  </script>
+</body>
+</html>

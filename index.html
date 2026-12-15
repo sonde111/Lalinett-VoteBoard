@@ -224,7 +224,7 @@
       .section-title { display: block; font-size: 15.5px; }
       .section-meta { display: block; margin-left: 0; margin-top: 3px; font-size: 13px; line-height: 1.5; }
       .head-right { flex-direction: column; align-items: stretch; gap: 6px; width: 100%; }
-      .head-right select, .head-right button, #sel-tbo-cat { width: 100%; max-width: 100%; }
+      .head-right select, .head-right button, #sel-tbo-cat, #sel-line-award { width: 100%; max-width: 100%; }
 
       /* 移动端卡片式表格：彻底消除横向滚动、增大字号 */
       table, tbody, tr, td { display: block; width: 100%; }
@@ -303,7 +303,6 @@
       'use strict';
 
       const DATA_URL = './data/snapshots.json';
-      const KEY_LINE_TARGET_PREFIX = 'lalinett_gh_line_target_v2_';
 
       const TARGET_AWARDS = [
         { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'YarVNYB' },
@@ -323,17 +322,9 @@
       let activeTab = 'ALL'; // ALL | TBO | LINE | WEIGHTED
       let compareMode = 'PREV'; // PREV | YESTERDAY_HOUR
       let tboFilter = 'ALL';
-      let lineCategory = 'voting.series.6';
+      let lineFilter = 'ALL';
       let weightedCategory = 'voting.series.6';
-      let showAllLine = false;
       let showAllWeighted = false;
-
-      function getLineTargetId(pollId) {
-        try { return localStorage.getItem(KEY_LINE_TARGET_PREFIX + pollId) || ''; } catch { return ''; }
-      }
-      function setLineTargetId(pollId, id) {
-        try { localStorage.setItem(KEY_LINE_TARGET_PREFIX + pollId, id || ''); } catch {}
-      }
 
       function escapeHtml(str) {
         return String(str ?? '')
@@ -543,109 +534,108 @@
       }
 
       function renderLineSection() {
-        const awardMeta = TARGET_AWARDS.find((a) => a.category === lineCategory) || TARGET_AWARDS[3];
-        const pollId = awardMeta.lineEntityId;
-        const linePageUrl = `https://today.line.me/th/v3/poll/${pollId}`;
-        const snaps = getLineSnapsForAward(awardMeta);
-        const latest = snaps[snaps.length - 1] || null;
-        const baseline = findBaseline(snaps, compareMode, (s) => s.recordedAt);
-        const pollErr = store.errors?.linePolls?.[pollId] || (!latest && store.errors?.line) || '';
-
         const latestTbo = store.tbo[store.tbo.length - 1] || null;
-        const tboRow = latestTbo?.rows?.find((r) => r.category === awardMeta.category) || null;
-        const tboCandidates = Array.isArray(tboRow?.allCandidates) ? tboRow.allCandidates : [];
+        const filterOpts = [
+          `<option value="ALL" ${lineFilter === 'ALL' ? 'selected' : ''}>全部 8 项</option>`,
+          ...TARGET_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${lineFilter === aw.category ? 'selected' : ''}>${escapeHtml(aw.awardName)}</option>`)
+        ].join('');
 
-        const baseOptMap = new Map();
-        if (baseline.snap?.options) baseline.snap.options.forEach((o) => baseOptMap.set(o.id, o));
+        const awards = TARGET_AWARDS.filter((aw) => lineFilter === 'ALL' || aw.category === lineFilter);
+        const allSnapCounts = TARGET_AWARDS.map((aw) => getLineSnapsForAward(aw).length);
+        const maxSnaps = Math.max(0, ...allSnapCounts);
+        const hasAnyLineData = maxSnaps > 0;
+        const deltaLabel = compareMode === 'PREV' ? '增量 Δ（较上一时段）' : '增量 Δ（较昨天同时）';
 
-        const awardSelectOpts = TARGET_AWARDS.map((aw) => {
-          const sList = getLineSnapsForAward(aw);
-          const countHint = sList.length ? ` (${sList[sList.length - 1].totalVotes.toLocaleString()}票)` : '';
-          return `<option value="${escapeHtml(aw.category)}" ${aw.category === awardMeta.category ? 'selected' : ''}>${escapeHtml(aw.awardName)} | ${escapeHtml(aw.targetLabel)}${countHint}</option>`;
-        }).join('');
+        const tbodyHtml = awards.map((aw) => {
+          const pollId = aw.lineEntityId;
+          const linePageUrl = `https://today.line.me/th/v3/poll/${pollId}`;
+          const titleCell = `
+            <span class="award-name">${escapeHtml(aw.awardName)}</span>
+            <span class="target-sub">${escapeHtml(aw.targetLabel)} · <a href="${linePageUrl}" target="_blank" rel="noopener" style="color:#57534e;font-style:normal;">投票页↗</a></span>
+          `;
 
-        let targetId = getLineTargetId(pollId);
-        if (!targetId && latest?.options?.length) {
-          const autoHit = latest.options.find((o) => matchTboCandidateForLineOption(o.name, tboCandidates)?.isTarget);
-          if (autoHit) {
-            targetId = autoHit.id;
-          } else {
+          const snaps = getLineSnapsForAward(aw);
+          const latest = snaps[snaps.length - 1] || null;
+          if (!latest || !Array.isArray(latest.options) || !latest.options.length) {
+            const errMsg = store.errors?.linePolls?.[pollId] || '暂无 LINE 快照数据';
+            return `<tr><td class="cell-primary" data-label="奖项 / 目标">${titleCell}</td><td colspan="5" class="muted">${escapeHtml(errMsg)}</td></tr>`;
+          }
+
+          const tboRow = latestTbo?.rows?.find((r) => r.category === aw.category) || null;
+          const tboCandidates = Array.isArray(tboRow?.allCandidates) ? tboRow.allCandidates : [];
+
+          let targetIdx = latest.options.findIndex((o) => matchTboCandidateForLineOption(o.name, tboCandidates)?.isTarget);
+          if (targetIdx === -1) {
             const tboTargetCand = tboCandidates.find((c) => c.isTarget);
             const fallbackHit = matchLineOption(
-              { name: awardMeta.targetLabel, nameTh: tboTargetCand?.nameTh || '' },
+              { name: aw.targetLabel, nameTh: tboTargetCand?.nameTh || '' },
               latest.options
             );
-            if (fallbackHit) targetId = fallbackHit.id;
+            if (fallbackHit) targetIdx = latest.options.findIndex((o) => o.id === fallbackHit.id);
           }
-        }
 
-        const targetSelectOpts = latest
-          ? [`<option value="">标记我的目标...</option>`, ...latest.options.map((o) => `<option value="${escapeHtml(o.id)}" ${targetId === o.id ? 'selected' : ''}>${escapeHtml(getLineOptionDisplayName(o.name, tboCandidates))}</option>`)].join('')
-          : `<option value="">暂无选项</option>`;
+          if (targetIdx === -1) {
+            return `<tr><td class="cell-primary" data-label="奖项 / 目标">${titleCell}</td><td colspan="5" class="muted">未在 LINE 选项中匹配到目标候选人</td></tr>`;
+          }
 
-        const sliced = latest
-          ? sliceToAfterTarget(latest.options, (o) => Boolean(targetId && o.id === targetId), showAllLine)
-          : { items: [], truncated: false };
-        const canToggleLine = Boolean(latest && targetId && latest.options.findIndex((o) => o.id === targetId) !== -1 && (sliced.truncated || showAllLine));
-
-        const tbodyHtml = latest ? sliced.items.map((o, idx) => {
-          const rank = idx + 1;
-          const isTarget = Boolean(targetId && o.id === targetId);
-          const displayName = getLineOptionDisplayName(o.name, tboCandidates);
-          const pct = latest.totalVotes > 0 ? ((o.votes / latest.totalVotes) * 100).toFixed(2) : '0.00';
-          const prevOpt = idx > 0 ? latest.options[idx - 1] : null;
+          const totalVotes = latest.totalVotes || 0;
+          const targetOpt = latest.options[targetIdx];
+          const targetRank = targetIdx + 1;
+          const isFirst = targetRank === 1;
+          const prevOpt = !isFirst ? latest.options[targetIdx - 1] : null;
           const firstOpt = latest.options[0];
-          const gapToPrev = prevOpt ? prevOpt.votes - o.votes : 0;
-          const gapToFirst = firstOpt ? firstOpt.votes - o.votes : 0;
 
-          const rankHtml = rank === 1 ? `<span class="rank-first">#1</span>` : `<b>#${rank}</b>`;
-          const gapCell = rank === 1
-            ? `<span class="gap-first">已第一</span>`
-            : `<span class="${isTarget ? 'gap-main' : ''}">${gapToPrev.toLocaleString()}</span>${rank > 2 ? `<span class="sub">距第 1 名 ${gapToFirst.toLocaleString()}</span>` : ''}`;
+          const pctOf = (v) => (totalVotes > 0 ? ((v / totalVotes) * 100).toFixed(2) : '0.00');
+          const targetPct = pctOf(targetOpt.votes);
 
+          const gapCell = isFirst
+            ? `<span class="gap-first">已第一</span><span class="sub">无需追赶</span>`
+            : `<span class="gap-main">${(prevOpt.votes - targetOpt.votes).toLocaleString()}</span>${targetRank > 2 ? `<span class="sub">距第 1 名 ${(firstOpt.votes - targetOpt.votes).toLocaleString()}</span>` : `<span class="sub">差第 1 名 ${(prevOpt.votes - targetOpt.votes).toLocaleString()}</span>`}`;
+
+          const rankHtml = isFirst ? `<span class="rank-first">#1</span>` : `<b>#${targetRank}</b>`;
+          const targetCell = `${rankHtml}<span class="muted">/${latest.options.length}</span> · <b>${targetOpt.votes.toLocaleString()}</b><span class="sub">${targetPct}% <span class="bar-bg"><span class="bar-fill" style="width:${Math.min(100, Number(targetPct))}%"></span></span></span>`;
+
+          const prevDisplayName = prevOpt ? getLineOptionDisplayName(prevOpt.name, tboCandidates) : '';
+          const prevCell = isFirst
+            ? `<span class="muted">—</span>`
+            : `<span title="${escapeHtml(prevOpt.name)}"><b>#${targetRank - 1}</b> ${escapeHtml(prevDisplayName)} · <b>${prevOpt.votes.toLocaleString()}</b></span><span class="sub">${pctOf(prevOpt.votes)}%（总票 ${totalVotes.toLocaleString()}）</span>`;
+
+          const baseline = findBaseline(snaps, compareMode, (s) => s.recordedAt);
+          const baseOpt = baseline.snap?.options?.find((o) => o.id === targetOpt.id) || null;
           let deltaCell = `<span class="muted">${escapeHtml(baseline.label)}</span>`;
-          if (baseline.snap && baseOptMap.has(o.id)) {
-            deltaCell = `Δ ${fmtDelta(o.votes - baseOptMap.get(o.id).votes)}`;
+          if (baseOpt) {
+            deltaCell = `Δ ${fmtDelta(targetOpt.votes - baseOpt.votes)}`;
           }
-          const deltaLabel = compareMode === 'PREV' ? '增量 Δ（较上一时段）' : '增量 Δ（较昨天同时）';
-          return `
-            <tr class="${isTarget ? 'is-target-row' : ''}">
-              <td class="cell-primary" title="${escapeHtml(o.name)}">${rankHtml} <b>${escapeHtml(displayName)}</b>${isTarget ? '<span class="tag-target">目标</span>' : ''}</td>
-              <td data-label="票数 & 占比"><div><b>${o.votes.toLocaleString()}</b><span class="sub">${pct}% <span class="bar-bg"><span class="bar-fill" style="width:${Math.min(100, Number(pct))}%"></span></span></span></div></td>
-              <td data-label="距前一名差距"><div>${gapCell}</div></td>
-              <td data-label="${deltaLabel}"><div>${deltaCell}</div></td>
-            </tr>
-          `;
-        }).join('') : '';
+
+          const firstDisplayName = getLineOptionDisplayName(firstOpt.name, tboCandidates);
+          const firstCell = `<span title="${escapeHtml(firstOpt.name)}">${escapeHtml(firstDisplayName)}</span><span class="sub">${firstOpt.votes.toLocaleString()} · ${pctOf(firstOpt.votes)}%</span>`;
+
+          return `<tr><td class="cell-primary" data-label="奖项 / 目标">${titleCell}</td><td data-label="距前一名差距"><div>${gapCell}</div></td><td data-label="目标当前"><div>${targetCell}</div></td><td data-label="目标前一名"><div>${prevCell}</div></td><td data-label="${deltaLabel}"><div>${deltaCell}</div></td><td data-label="第一名"><div>${firstCell}</div></td></tr>`;
+        }).join('');
 
         return `
           <div class="section">
             <div class="section-head">
               <div>
-                <span class="section-title">LINE TODAY 投票 · ${escapeHtml(awardMeta.awardName)}</span>
+                <span class="section-title">LINE TODAY 投票（8 个目标奖项）</span>
                 <span class="section-meta">
-                  总票数 <b>${latest ? latest.totalVotes.toLocaleString() : '-'}</b> ·
-                  快照 ${snaps.length} 条 ·
-                  ${latest ? `显示 ${sliced.items.length}/${latest.options.length} 项 · ` : ''}
-                  <a href="${linePageUrl}" target="_blank" rel="noopener" style="color:#57534e;">原投票页↗</a>
+                  已关联全部 8 项 · 快照 ${maxSnaps} 条
                 </span>
               </div>
-              <div class="head-right">
-                ${canToggleLine ? `<button id="btn-toggle-line" class="btn-mini">${showAllLine ? '收起至目标后一名' : '展开全部'}</button>` : ''}
-                <select id="sel-line-award">${awardSelectOpts}</select>
-                <select id="sel-line-target">${targetSelectOpts}</select>
-              </div>
+              <select id="sel-line-award">${filterOpts}</select>
             </div>
-            ${pollErr ? `<div class="err">最近一次后台抓取 LINE 异常（当前展示上次成功快照）：${escapeHtml(pollErr)}</div>` : ''}
-            ${latest ? `
+            ${store.errors?.line ? `<div class="err">最近一次后台抓取 LINE 异常（当前展示上次成功快照）：${escapeHtml(store.errors.line)}</div>` : ''}
+            ${hasAnyLineData ? `
               <div class="table-wrap">
                 <table class="line-table">
                   <thead>
                     <tr>
-                      <th>排名 / 候选项</th>
-                      <th>票数 & 占比</th>
+                      <th>奖项 / 目标</th>
                       <th>距前一名差距</th>
-                      <th>增量 Δ（${compareMode === 'PREV' ? '较上一时段' : '较昨天同时'}）</th>
+                      <th>目标当前</th>
+                      <th>目标前一名</th>
+                      <th>${deltaLabel}</th>
+                      <th>第一名</th>
                     </tr>
                   </thead>
                   <tbody>${tbodyHtml}</tbody>
@@ -877,23 +867,12 @@
           renderUI();
         });
         document.getElementById('sel-line-award')?.addEventListener('change', (e) => {
-          lineCategory = e.target.value || 'voting.series.6';
-          showAllLine = false;
-          renderUI();
-        });
-        document.getElementById('sel-line-target')?.addEventListener('change', (e) => {
-          const aw = TARGET_AWARDS.find((a) => a.category === lineCategory) || TARGET_AWARDS[3];
-          setLineTargetId(aw.lineEntityId, e.target.value || '');
-          showAllLine = false;
+          lineFilter = e.target.value || 'ALL';
           renderUI();
         });
         document.getElementById('sel-weighted-cat')?.addEventListener('change', (e) => {
           weightedCategory = e.target.value || 'voting.series.6';
           showAllWeighted = false;
-          renderUI();
-        });
-        document.getElementById('btn-toggle-line')?.addEventListener('click', () => {
-          showAllLine = !showAllLine;
           renderUI();
         });
         document.getElementById('btn-toggle-weighted')?.addEventListener('click', () => {

@@ -1,0 +1,970 @@
+{
+  "updatedAt": "2026-12-15T15:56:05.373Z",
+  "errors": {
+    "line": "HTTP 400"
+  },
+  "tbo": [
+    {
+      "recordedAt": "2026-12-15T15:56:03.819Z",
+      "talliedThrough": "2026-12-15T15:50:16.978000",
+      "version": 910,
+      "rows": [
+        {
+          "awardName": "Outstanding Rising Star Award",
+          "category": "voting.series.9",
+          "targetLabel": "Lina - Lalina Schuett",
+          "candidateId": "6b13a895ae130e8308c84166",
+          "dataIncomplete": false,
+          "isFirst": false,
+          "firstPlace": {
+            "id": "6b13a895ae130e8308c84164",
+            "name": "Mew - Natcha Techamongkalapiwat",
+            "tally": 31726,
+            "freeTally": 334125,
+            "total": 365851,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false
+          },
+          "target": {
+            "id": "6b13a895ae130e8308c84166",
+            "name": "Lina - Lalina Schuett",
+            "tally": 2992,
+            "freeTally": 39085,
+            "total": 42077,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 5,
+            "totalCount": 8
+          },
+          "previous": {
+            "id": "6b13a895ae130e8308c8416a",
+            "name": "Bank - Artit Tangwiboonpanit",
+            "tally": 6940,
+            "freeTally": 68235,
+            "total": 75175,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 4
+          },
+          "gaps": {
+            "tallyGap": 3948,
+            "freeTallyGap": 29150,
+            "totalGap": 33098
+          },
+          "allCandidates": [
+            {
+              "id": "6b13a895ae130e8308c84164",
+              "name": "Mew - Natcha Techamongkalapiwat",
+              "tally": 31726,
+              "freeTally": 334125,
+              "total": 365851,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84163",
+              "name": "Charlotte Austin",
+              "tally": 99396,
+              "freeTally": 162055,
+              "total": 261451,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84169",
+              "name": "Auau - Thanapoom Sethasitthikul",
+              "tally": 11007,
+              "freeTally": 68785,
+              "total": 79792,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c8416a",
+              "name": "Bank - Artit Tangwiboonpanit",
+              "tally": 6940,
+              "freeTally": 68235,
+              "total": 75175,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84166",
+              "name": "Lina - Lalina Schuett",
+              "tally": 2992,
+              "freeTally": 39085,
+              "total": 42077,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895ae130e8308c84165",
+              "name": "Save - Worapong Waloh",
+              "tally": 745,
+              "freeTally": 10835,
+              "total": 11580,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84168",
+              "name": "James - Supamongkon Wongwisut",
+              "tally": 3375,
+              "freeTally": 2505,
+              "total": 5880,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84167",
+              "name": "Tee - Bunyakiet Wongsajam",
+              "tally": 165,
+              "freeTally": 2380,
+              "total": 2545,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Outstanding Thai Series on the Global Stage",
+          "category": "voting.series.8",
+          "targetLabel": "PLS Love",
+          "candidateId": "6b13a895ae130e8308c8415b",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895ae130e8308c8415b",
+            "name": "PLS Love",
+            "tally": 12638,
+            "freeTally": 368920,
+            "total": 381558,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895ae130e8308c8415b",
+            "name": "PLS Love",
+            "tally": 12638,
+            "freeTally": 368920,
+            "total": 381558,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895ae130e8308c8415b",
+              "name": "PLS Love",
+              "tally": 12638,
+              "freeTally": 368920,
+              "total": 381558,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895ae130e8308c84160",
+              "name": "The Water",
+              "tally": 3532,
+              "freeTally": 114020,
+              "total": 117552,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c8415d",
+              "name": "Mr. Fanboy",
+              "tally": 4235,
+              "freeTally": 67900,
+              "total": 72135,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c8415e",
+              "name": "Fool in Love",
+              "tally": 711,
+              "freeTally": 53285,
+              "total": 53996,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c8415f",
+              "name": "Duang with You",
+              "tally": 16775,
+              "freeTally": 30840,
+              "total": 47615,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c8415c",
+              "name": "Nour",
+              "tally": 8290,
+              "freeTally": 13355,
+              "total": 21645,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84161",
+              "name": "Khom Khlang",
+              "tally": 582,
+              "freeTally": 9385,
+              "total": 9967,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84162",
+              "name": "In Love Forever",
+              "tally": 90,
+              "freeTally": 3010,
+              "total": 3100,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Couple of the Year",
+          "category": "voting.series.4",
+          "targetLabel": "Lina Lalina / Mew Natcha",
+          "candidateId": "6b13a895ae130e8308c8414f",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895ae130e8308c8414f",
+            "name": "Lina Lalina / Mew Natcha",
+            "tally": 199961,
+            "freeTally": 388045,
+            "total": 588006,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895ae130e8308c8414f",
+            "name": "Lina Lalina / Mew Natcha",
+            "tally": 199961,
+            "freeTally": 388045,
+            "total": 588006,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895ae130e8308c8414f",
+              "name": "Lina Lalina / Mew Natcha",
+              "tally": 199961,
+              "freeTally": 388045,
+              "total": 588006,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499d03",
+              "name": "Yin Anan / War Wanarat",
+              "tally": 42219,
+              "freeTally": 85295,
+              "total": 127514,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84151",
+              "name": "Engfa Waraha / Charlotte Austin",
+              "tally": 9636,
+              "freeTally": 115810,
+              "total": 125446,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499d04",
+              "name": "Auau Thanapoom / Save Worapong",
+              "tally": 6537,
+              "freeTally": 76915,
+              "total": 83452,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84150",
+              "name": "Bank Artit / Copter Nuntapong",
+              "tally": 7608,
+              "freeTally": 58485,
+              "total": 66093,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499d06",
+              "name": "Teetee Wanpichit / Por Supakarn",
+              "tally": 21164,
+              "freeTally": 36550,
+              "total": 57714,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499d05",
+              "name": "Bint Sireethorn / Puinune Warangsiri",
+              "tally": 1691,
+              "freeTally": 14050,
+              "total": 15741,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84152",
+              "name": "Tee Bunyakiet / Heng Tatpong",
+              "tally": 608,
+              "freeTally": 3200,
+              "total": 3808,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Series Actress of the Year 2026",
+          "category": "voting.series.6",
+          "targetLabel": "Lina - Lalina Schuett",
+          "candidateId": "6b13a895a62e28ee11499cfd",
+          "dataIncomplete": false,
+          "isFirst": false,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499cfe",
+            "name": "Engfa Waraha",
+            "tally": 402309,
+            "freeTally": 50040,
+            "total": 452349,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499cfd",
+            "name": "Lina - Lalina Schuett",
+            "tally": 18698,
+            "freeTally": 366735,
+            "total": 385433,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 3,
+            "totalCount": 8
+          },
+          "previous": {
+            "id": "6b13a895a62e28ee11499cfb",
+            "name": "Charlotte Austin",
+            "tally": 273692,
+            "freeTally": 153510,
+            "total": 427202,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 2
+          },
+          "gaps": {
+            "tallyGap": 254994,
+            "freeTallyGap": -213225,
+            "totalGap": 41769
+          },
+          "allCandidates": [
+            {
+              "id": "6b13a895a62e28ee11499cfe",
+              "name": "Engfa Waraha",
+              "tally": 402309,
+              "freeTally": 50040,
+              "total": 452349,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cfb",
+              "name": "Charlotte Austin",
+              "tally": 273692,
+              "freeTally": 153510,
+              "total": 427202,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cfd",
+              "name": "Lina - Lalina Schuett",
+              "tally": 18698,
+              "freeTally": 366735,
+              "total": 385433,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499d00",
+              "name": "Bint - Sireethorn Leearamwat",
+              "tally": 11758,
+              "freeTally": 13015,
+              "total": 24773,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cff",
+              "name": "Puinune - Warangsiri Thanajarasworapat",
+              "tally": 11706,
+              "freeTally": 5215,
+              "total": 16921,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499d01",
+              "name": "Orm Kornnaphat Sethratanapong",
+              "tally": 9590,
+              "freeTally": 2830,
+              "total": 12420,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cfc",
+              "name": "Lingling - Sirilak Kwong",
+              "tally": 1190,
+              "freeTally": 7665,
+              "total": 8855,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499d02",
+              "name": "Earnearn - Fatima Dechawaleekul",
+              "tally": 1260,
+              "freeTally": 2070,
+              "total": 3330,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Thai Movie of the Year",
+          "category": "voting.movie.0",
+          "targetLabel": "Her in frame",
+          "candidateId": "6b13a895a62e28ee11499ca5",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499ca5",
+            "name": "Her in frame",
+            "tally": 3598,
+            "freeTally": 309470,
+            "total": 313068,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499ca5",
+            "name": "Her in frame",
+            "tally": 3598,
+            "freeTally": 309470,
+            "total": 313068,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895a62e28ee11499ca5",
+              "name": "Her in frame",
+              "tally": 3598,
+              "freeTally": 309470,
+              "total": 313068,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca8",
+              "name": "Possessed",
+              "tally": 1929,
+              "freeTally": 207980,
+              "total": 209909,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca3",
+              "name": "Inherit",
+              "tally": 2354,
+              "freeTally": 90130,
+              "total": 92484,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca7",
+              "name": "The Stain",
+              "tally": 868,
+              "freeTally": 37895,
+              "total": 38763,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca4",
+              "name": "Henry's First Dates",
+              "tally": 0,
+              "freeTally": 3260,
+              "total": 3260,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca6",
+              "name": "TAME",
+              "tally": 92,
+              "freeTally": 2420,
+              "total": 2512,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca9",
+              "name": "Our House",
+              "tally": 22,
+              "freeTally": 2330,
+              "total": 2352,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499caa",
+              "name": "In the Name of Love",
+              "tally": 0,
+              "freeTally": 1165,
+              "total": 1165,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Ensemble Cast of the Year",
+          "category": "voting.movie.6",
+          "targetLabel": "Her in frame",
+          "candidateId": "6b13a895a62e28ee11499ccc",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499ccc",
+            "name": "Her in frame",
+            "tally": 203,
+            "freeTally": 210350,
+            "total": 210553,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499ccc",
+            "name": "Her in frame",
+            "tally": 203,
+            "freeTally": 210350,
+            "total": 210553,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895a62e28ee11499ccc",
+              "name": "Her in frame",
+              "tally": 203,
+              "freeTally": 210350,
+              "total": 210553,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499ccf",
+              "name": "Inherit",
+              "tally": 110,
+              "freeTally": 85790,
+              "total": 85900,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ccb",
+              "name": "The Stain",
+              "tally": 12,
+              "freeTally": 31255,
+              "total": 31267,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ccd",
+              "name": "Henry's First Dates",
+              "tally": 0,
+              "freeTally": 1795,
+              "total": 1795,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cce",
+              "name": "TAME",
+              "tally": 5,
+              "freeTally": 1420,
+              "total": 1425,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd0",
+              "name": "Death Whisperer: Saming the Werebeast",
+              "tally": 0,
+              "freeTally": 425,
+              "total": 425,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd2",
+              "name": "The Confession",
+              "tally": 0,
+              "freeTally": 255,
+              "total": 255,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd1",
+              "name": "Our House",
+              "tally": 10,
+              "freeTally": 175,
+              "total": 185,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Girl Love Series of the Year",
+          "category": "voting.series.3",
+          "targetLabel": "PLS Love",
+          "candidateId": "6b13a895a62e28ee11499ced",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499ced",
+            "name": "PLS Love",
+            "tally": 287109,
+            "freeTally": 409445,
+            "total": 696554,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499ced",
+            "name": "PLS Love",
+            "tally": 287109,
+            "freeTally": 409445,
+            "total": 696554,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895a62e28ee11499ced",
+              "name": "PLS Love",
+              "tally": 287109,
+              "freeTally": 409445,
+              "total": 696554,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499cf1",
+              "name": "Fulfill",
+              "tally": 475440,
+              "freeTally": 213180,
+              "total": 688620,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cec",
+              "name": "The Water",
+              "tally": 4358,
+              "freeTally": 119475,
+              "total": 123833,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cf2",
+              "name": "Broken of love",
+              "tally": 33282,
+              "freeTally": 5175,
+              "total": 38457,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ceb",
+              "name": "Khom Khlang",
+              "tally": 10585,
+              "freeTally": 22435,
+              "total": 33020,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cf0",
+              "name": "Hometown Romance",
+              "tally": 10522,
+              "freeTally": 10355,
+              "total": 20877,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cef",
+              "name": "The Fire",
+              "tally": 3113,
+              "freeTally": 6715,
+              "total": 9828,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cee",
+              "name": "In Love Forever",
+              "tally": 428,
+              "freeTally": 4770,
+              "total": 5198,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Lalina Schuett · Actress of the Year",
+          "category": "voting.movie.2",
+          "targetLabel": "Her in frame / Lalina Schuett",
+          "candidateId": "6b13a895a62e28ee11499cb3",
+          "dataIncomplete": false,
+          "isFirst": false,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499cb5",
+            "name": "Engfa Waraha",
+            "tally": 401517,
+            "freeTally": 53890,
+            "total": 455407,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499cb3",
+            "name": "Her in frame / Lalina Schuett",
+            "tally": 73699,
+            "freeTally": 367390,
+            "total": 441089,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 2,
+            "totalCount": 8
+          },
+          "previous": {
+            "id": "6b13a895a62e28ee11499cb5",
+            "name": "Engfa Waraha",
+            "tally": 401517,
+            "freeTally": 53890,
+            "total": 455407,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 1
+          },
+          "gaps": {
+            "tallyGap": 327818,
+            "freeTallyGap": -313500,
+            "totalGap": 14318
+          },
+          "allCandidates": [
+            {
+              "id": "6b13a895a62e28ee11499cb5",
+              "name": "Engfa Waraha",
+              "tally": 401517,
+              "freeTally": 53890,
+              "total": 455407,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cb3",
+              "name": "Lalina Schuett",
+              "tally": 73699,
+              "freeTally": 367390,
+              "total": 441089,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499cb8",
+              "name": "Eisaya Hosuwan",
+              "tally": 34568,
+              "freeTally": 213375,
+              "total": 247943,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cb4",
+              "name": "Nicha Yontararak",
+              "tally": 3823,
+              "freeTally": 3395,
+              "total": 7218,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cb6",
+              "name": "Pimmada Jaisakserm",
+              "tally": 2643,
+              "freeTally": 2600,
+              "total": 5243,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cb9",
+              "name": "Atcharee Srisuk",
+              "tally": 1045,
+              "freeTally": 4080,
+              "total": 5125,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cba",
+              "name": "Jorin Khumpiraphan",
+              "tally": 1390,
+              "freeTally": 1655,
+              "total": 3045,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cb7",
+              "name": "Saranrat Phueakpipat",
+              "tally": 618,
+              "freeTally": 1080,
+              "total": 1698,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "line": []
+}

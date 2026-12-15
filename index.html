@@ -221,36 +221,36 @@
       'use strict';
 
       const DATA_URL = './data/snapshots.json';
-      const LINE_PAGE_URL = 'https://today.line.me/th/v3/poll/MLGrkM3';
-      const KEY_LINE_TARGET = 'lalinett_gh_line_target_v1';
+      const KEY_LINE_TARGET_PREFIX = 'lalinett_gh_line_target_v2_';
 
       const TARGET_AWARDS = [
-        { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lina - Lalina Schuett' },
-        { id: 'award_2', awardName: 'Outstanding Thai Series on the Global Stage', category: 'voting.series.8', targetLabel: 'PLS Love' },
-        { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', targetLabel: 'Lina Lalina / Mew Natcha' },
-        { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'MLGrkM3' },
-        { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', targetLabel: 'Her in frame' },
-        { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', targetLabel: 'Her in frame' },
-        { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', targetLabel: 'PLS Love' },
-        { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', targetLabel: 'Her in frame / Lalina Schuett' }
+        { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'YarVNYB' },
+        { id: 'award_2', awardName: 'Outstanding Thai Series on the Global Stage', category: 'voting.series.8', targetLabel: 'PLS Love', lineEntityId: '0M23E0z' },
+        { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', targetLabel: 'Lina Lalina / Mew Natcha', lineEntityId: 'MLGrkM3' },
+        { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'MLGrk00' },
+        { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', targetLabel: 'Her in frame', lineEntityId: 'vXJY8W3' },
+        { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', targetLabel: 'Her in frame', lineEntityId: 'wJXNGq5' },
+        { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' },
+        { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' }
       ];
 
-      let store = { updatedAt: '', errors: {}, tbo: [], line: [] };
+      let store = { updatedAt: '', errors: {}, tbo: [], line: [], linePolls: {} };
       let loadError = '';
       let isLoading = false;
 
       let activeTab = 'ALL'; // ALL | TBO | LINE | WEIGHTED
       let compareMode = 'PREV'; // PREV | YESTERDAY_HOUR
       let tboFilter = 'ALL';
+      let lineCategory = 'voting.series.6';
       let weightedCategory = 'voting.series.6';
       let showAllLine = false;
       let showAllWeighted = false;
 
-      function getLineTargetId() {
-        try { return localStorage.getItem(KEY_LINE_TARGET) || ''; } catch { return ''; }
+      function getLineTargetId(pollId) {
+        try { return localStorage.getItem(KEY_LINE_TARGET_PREFIX + pollId) || ''; } catch { return ''; }
       }
-      function setLineTargetId(id) {
-        try { localStorage.setItem(KEY_LINE_TARGET, id || ''); } catch {}
+      function setLineTargetId(pollId, id) {
+        try { localStorage.setItem(KEY_LINE_TARGET_PREFIX + pollId, id || ''); } catch {}
       }
 
       function escapeHtml(str) {
@@ -339,13 +339,9 @@
             updatedAt: data.updatedAt || '',
             errors: data.errors || {},
             tbo: Array.isArray(data.tbo) ? data.tbo : [],
-            line: Array.isArray(data.line) ? data.line : []
+            line: Array.isArray(data.line) ? data.line : [],
+            linePolls: data.linePolls && typeof data.linePolls === 'object' ? data.linePolls : {}
           };
-          const latestLine = store.line[store.line.length - 1];
-          if (!getLineTargetId() && latestLine?.options?.length) {
-            const autoHit = latestLine.options.find((o) => /lina|lalina/i.test(o.name));
-            if (autoHit) setLineTargetId(autoHit.id);
-          }
         } catch (err) {
           loadError = err?.message || String(err);
         } finally {
@@ -429,15 +425,43 @@
         `;
       }
 
+      function getLineSnapsForAward(awardMeta) {
+        if (!awardMeta?.lineEntityId) return [];
+        const list = store.linePolls?.[awardMeta.lineEntityId];
+        if (Array.isArray(list) && list.length > 0) return list;
+        return [];
+      }
+
       function renderLineSection() {
-        const snaps = store.line;
+        const awardMeta = TARGET_AWARDS.find((a) => a.category === lineCategory) || TARGET_AWARDS[3];
+        const pollId = awardMeta.lineEntityId;
+        const linePageUrl = `https://today.line.me/th/v3/poll/${pollId}`;
+        const snaps = getLineSnapsForAward(awardMeta);
         const latest = snaps[snaps.length - 1] || null;
         const baseline = findBaseline(snaps, compareMode, (s) => s.recordedAt);
+        const pollErr = store.errors?.linePolls?.[pollId] || (!latest && store.errors?.line) || '';
 
         const baseOptMap = new Map();
         if (baseline.snap?.options) baseline.snap.options.forEach((o) => baseOptMap.set(o.id, o));
 
-        const targetId = getLineTargetId();
+        const awardSelectOpts = TARGET_AWARDS.map((aw) => {
+          const sList = getLineSnapsForAward(aw);
+          const countHint = sList.length ? ` (${sList[sList.length - 1].totalVotes.toLocaleString()}票)` : '';
+          return `<option value="${escapeHtml(aw.category)}" ${aw.category === awardMeta.category ? 'selected' : ''}>${escapeHtml(aw.awardName)} | ${escapeHtml(aw.targetLabel)}${countHint}</option>`;
+        }).join('');
+
+        let targetId = getLineTargetId(pollId);
+        if (!targetId && latest?.options?.length) {
+          const latestTbo = store.tbo[store.tbo.length - 1];
+          const tboRow = latestTbo?.rows?.find((r) => r.category === awardMeta.category);
+          const tboTargetCand = tboRow?.allCandidates?.find((c) => c.isTarget);
+          const autoHit = matchLineOption(
+            { name: awardMeta.targetLabel, nameTh: tboTargetCand?.nameTh || '' },
+            latest.options
+          );
+          if (autoHit) targetId = autoHit.id;
+        }
+
         const targetSelectOpts = latest
           ? [`<option value="">标记我的目标...</option>`, ...latest.options.map((o) => `<option value="${escapeHtml(o.id)}" ${targetId === o.id ? 'selected' : ''}>${escapeHtml(o.name)}</option>`)].join('')
           : `<option value="">暂无选项</option>`;
@@ -480,20 +504,21 @@
           <div class="section">
             <div class="section-head">
               <div>
-                <span class="section-title">LINE TODAY 投票</span>
+                <span class="section-title">LINE TODAY 投票 · ${escapeHtml(awardMeta.awardName)}</span>
                 <span class="section-meta">
                   总票数 <b>${latest ? latest.totalVotes.toLocaleString() : '-'}</b> ·
                   快照 ${snaps.length} 条 ·
                   ${latest ? `显示 ${sliced.items.length}/${latest.options.length} 项 · ` : ''}
-                  <a href="${LINE_PAGE_URL}" target="_blank" rel="noopener" style="color:#57534e;">原投票页↗</a>
+                  <a href="${linePageUrl}" target="_blank" rel="noopener" style="color:#57534e;">原投票页↗</a>
                 </span>
               </div>
               <div class="head-right">
                 ${canToggleLine ? `<button id="btn-toggle-line" class="btn-mini">${showAllLine ? '收起至目标后一名' : '展开全部'}</button>` : ''}
+                <select id="sel-line-award">${awardSelectOpts}</select>
                 <select id="sel-line-target">${targetSelectOpts}</select>
               </div>
             </div>
-            ${store.errors?.line ? `<div class="err">最近一次后台抓取 LINE 异常（当前展示上次成功快照）：${escapeHtml(store.errors.line)}</div>` : ''}
+            ${pollErr ? `<div class="err">最近一次后台抓取 LINE 异常（当前展示上次成功快照）：${escapeHtml(pollErr)}</div>` : ''}
             ${latest ? `
               <div class="table-wrap">
                 <table class="line-table">
@@ -514,27 +539,49 @@
         `;
       }
 
-      function matchLineOption(candidateName, lineOptions) {
+      function matchLineOption(candidate, lineOptions) {
         if (!Array.isArray(lineOptions) || !lineOptions.length) return null;
-        const targetNorm = normName(candidateName);
-        if (!targetNorm) return null;
-        let hit = lineOptions.find((o) => {
-          const n = normName(o.name);
-          return n && (n === targetNorm || n.includes(targetNorm) || targetNorm.includes(n));
-        });
-        if (hit) return hit;
-        const firstToken = String(candidateName).split(/[\s\-/()]+/)[0]?.toLowerCase() || '';
-        if (firstToken.length >= 3) {
-          hit = lineOptions.find((o) => String(o.name).toLowerCase().includes(firstToken));
+        const rawNames = typeof candidate === 'string'
+          ? [candidate]
+          : [candidate?.name, candidate?.nameTh].filter(Boolean);
+
+        // 1. 完整归一化精确或包含匹配（英文名 & 泰文名）
+        for (const raw of rawNames) {
+          const targetNorm = normName(raw);
+          if (!targetNorm) continue;
+          const hit = lineOptions.find((o) => {
+            const n = normName(o.name);
+            return n && (n === targetNorm || n.includes(targetNorm) || targetNorm.includes(n));
+          });
+          if (hit) return hit;
         }
-        return hit || null;
+
+        // 2. 分词匹配（兼容 "Lina - Lalina Schuett"、"Lina Lalina / Mew Natcha" 等格式）
+        for (const raw of rawNames) {
+          const tokens = String(raw)
+            .split(/[\s\-/()·,:：]+/)
+            .map((t) => normName(t))
+            .filter((t) => t.length >= 3);
+          if (tokens.length >= 2) {
+            const allHit = lineOptions.find((o) => {
+              const n = normName(o.name);
+              return tokens.every((t) => n.includes(t));
+            });
+            if (allHit) return allHit;
+          }
+          for (const tok of tokens) {
+            const hit = lineOptions.find((o) => normName(o.name).includes(tok));
+            if (hit) return hit;
+          }
+        }
+        return null;
       }
 
       function renderWeightedSection() {
         const latestTbo = store.tbo[store.tbo.length - 1] || null;
-        const latestLine = store.line[store.line.length - 1] || null;
-
-        const awardMeta = TARGET_AWARDS.find((a) => a.category === weightedCategory) || TARGET_AWARDS[0];
+        const awardMeta = TARGET_AWARDS.find((a) => a.category === weightedCategory) || TARGET_AWARDS[3];
+        const lineSnaps = getLineSnapsForAward(awardMeta);
+        const latestLine = lineSnaps[lineSnaps.length - 1] || null;
         const awardRow = latestTbo?.rows?.find((r) => r.category === awardMeta.category) || null;
         const hasLineBound = Boolean(awardMeta.lineEntityId);
 
@@ -551,7 +598,7 @@
 
           allItems = awardRow.allCandidates.map((c) => {
             const tboPct = sumTbo > 0 ? (c.total / sumTbo) * 100 : 0;
-            const matchedLine = matchLineOption(c.name, lineOptions);
+            const matchedLine = matchLineOption(c, lineOptions);
             const linePct = (matchedLine && lineTotal > 0) ? (matchedLine.votes / lineTotal) * 100 : 0;
             const tboWeighted = tboPct * 0.5;
             const lineWeighted = linePct * 0.5;
@@ -714,8 +761,14 @@
           tboFilter = e.target.value || 'ALL';
           renderUI();
         });
+        document.getElementById('sel-line-award')?.addEventListener('change', (e) => {
+          lineCategory = e.target.value || 'voting.series.6';
+          showAllLine = false;
+          renderUI();
+        });
         document.getElementById('sel-line-target')?.addEventListener('change', (e) => {
-          setLineTargetId(e.target.value || '');
+          const aw = TARGET_AWARDS.find((a) => a.category === lineCategory) || TARGET_AWARDS[3];
+          setLineTargetId(aw.lineEntityId, e.target.value || '');
           showAllLine = false;
           renderUI();
         });

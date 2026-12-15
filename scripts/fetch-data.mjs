@@ -8,19 +8,20 @@ const TBO_API_BASE = 'https://tboawardsvote.com/api/apps/6ad5a09c25eaa1b85477241
 const TBO_BOARD_URL = `${TBO_API_BASE}/entities/VoteBoard/v2/list?q=%7B%22key%22:%22main%22%7D&limit=1`;
 
 const TARGET_AWARDS = [
-  { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', candidateId: '6b13a895ae130e8308c84166', targetLabel: 'Lina - Lalina Schuett' },
-  { id: 'award_2', awardName: 'Outstanding Thai Series on the Global Stage', category: 'voting.series.8', candidateId: '6b13a895ae130e8308c8415b', targetLabel: 'PLS Love' },
-  { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', candidateId: '6b13a895ae130e8308c8414f', targetLabel: 'Lina Lalina / Mew Natcha' },
-  { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', candidateId: '6b13a895a62e28ee11499cfd', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'MLGrkM3' },
-  { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', candidateId: '6b13a895a62e28ee11499ca5', targetLabel: 'Her in frame' },
-  { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', candidateId: '6b13a895a62e28ee11499ccc', targetLabel: 'Her in frame' },
-  { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', candidateId: '6b13a895a62e28ee11499ced', targetLabel: 'PLS Love' },
-  { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', candidateId: '6b13a895a62e28ee11499cb3', targetLabel: 'Her in frame / Lalina Schuett' }
+  { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', candidateId: '6b13a895ae130e8308c84166', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'YarVNYB' },
+  { id: 'award_2', awardName: 'Outstanding Thai Series on the Global Stage', category: 'voting.series.8', candidateId: '6b13a895ae130e8308c8415b', targetLabel: 'PLS Love', lineEntityId: '0M23E0z' },
+  { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', candidateId: '6b13a895ae130e8308c8414f', targetLabel: 'Lina Lalina / Mew Natcha', lineEntityId: 'MLGrkM3' },
+  { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', candidateId: '6b13a895a62e28ee11499cfd', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'MLGrk00' },
+  { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', candidateId: '6b13a895a62e28ee11499ca5', targetLabel: 'Her in frame', lineEntityId: 'vXJY8W3' },
+  { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', candidateId: '6b13a895a62e28ee11499ccc', targetLabel: 'Her in frame', lineEntityId: 'wJXNGq5' },
+  { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', candidateId: '6b13a895a62e28ee11499ced', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' },
+  { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', candidateId: '6b13a895a62e28ee11499cb3', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' }
 ];
 
-const LINE_ENTITY_ID = 'MLGrkM3';
-const LINE_POLL_ID = '292911495';
-const LINE_API_URL = `https://today.line.me/webapi/portal/page/setting?entityId=${LINE_ENTITY_ID}&pageType=POLL`;
+const BROWSER_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  'Accept': 'application/json, text/plain, */*'
+};
 
 async function fetchJson(url, timeoutMs = 20000) {
   const controller = new AbortController();
@@ -28,10 +29,7 @@ async function fetchJson(url, timeoutMs = 20000) {
   try {
     const resp = await fetch(url, {
       method: 'GET',
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        'Accept': 'application/json, text/plain, */*'
-      },
+      headers: BROWSER_HEADERS,
       signal: controller.signal
     });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -39,6 +37,33 @@ async function fetchJson(url, timeoutMs = 20000) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function fetchText(url, timeoutMs = 20000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const resp = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'User-Agent': BROWSER_HEADERS['User-Agent'],
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+      },
+      signal: controller.signal
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return await resp.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function cleanLabel(raw) {
+  return String(raw || '')
+    .trim()
+    .replace(/^"+|"+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function readScoreField(mapObj, id) {
@@ -97,6 +122,7 @@ async function fetchTboSnapshot() {
       return {
         id: c.id,
         name: c.person_name_en || c.work_name_en || c.person_name || c.work_name || '未知候选人',
+        nameTh: c.person_name || c.work_name || '',
         tally: t.value,
         freeTally: f.value,
         total: t.value + f.value,
@@ -154,54 +180,72 @@ async function fetchTboSnapshot() {
   };
 }
 
-function extractLinePoll(payload) {
-  let found = null;
-  function walk(node) {
-    if (!node || typeof node !== 'object' || found) return;
-    if (Array.isArray(node)) {
-      node.forEach(walk);
-      return;
+async function fetchLinePollRaw(pollId) {
+  // 通道 1：直连 JSON API（必须带 country=th）
+  const apiUrl = `https://today.line.me/webapi/portal/page/setting?entityId=${encodeURIComponent(pollId)}&pageType=POLL&country=th`;
+  let apiErr = null;
+  try {
+    const json = await fetchJson(apiUrl);
+    if (json?.data?.options) {
+      return { raw: json.data, source: 'api' };
     }
-    const options = node.options || node.items || node.choices;
-    const idMatch = String(node.id || node.pollId || '') === LINE_POLL_ID;
-    const looksLikePoll =
-      Array.isArray(options) &&
-      options.length > 0 &&
-      typeof options[0] === 'object' &&
-      ('voteCount' in options[0] || 'votes' in options[0] || 'count' in options[0] || 'result' in options[0]);
-
-    if (looksLikePoll && (idMatch || !found)) {
-      found = node;
-      if (idMatch) return;
-    }
-    Object.values(node).forEach((v) => {
-      if (v && typeof v === 'object') walk(v);
-    });
+  } catch (err) {
+    apiErr = err;
   }
-  walk(payload);
-  if (!found) throw new Error('未在 LINE 返回中解析到投票选项');
 
-  const rawOpts = found.options || found.items || found.choices || [];
-  const options = rawOpts.map((o, idx) => ({
-    id: String(o.id ?? o.optionId ?? idx),
-    name: String(o.title || o.name || o.text || o.label || `选项 ${idx + 1}`).trim(),
-    votes: Number(o.voteCount ?? o.votes ?? o.count ?? o.result?.voteCount ?? 0) || 0
-  }));
+  // 通道 2：兜底抓取网页 SSR 中的 __NEXT_DATA__
+  const webUrl = `https://today.line.me/th/v3/poll/${encodeURIComponent(pollId)}`;
+  try {
+    const html = await fetchText(webUrl);
+    const match = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
+    if (!match) throw new Error('未找到 __NEXT_DATA__');
+
+    const nextData = JSON.parse(match[1]);
+    const fallback = nextData?.props?.pageProps?.fallback || {};
+    const exactKey = `webapi/portal/page/setting?entityId=${pollId}&pageType=POLL`;
+    if (fallback[exactKey]?.data?.options) {
+      return { raw: fallback[exactKey].data, source: 'html' };
+    }
+
+    for (const [k, v] of Object.entries(fallback)) {
+      if (k.includes(pollId) && v?.data?.options) {
+        return { raw: v.data, source: 'html' };
+      }
+    }
+    throw new Error('fallback 中未找到投票数据');
+  } catch (htmlErr) {
+    const msg1 = apiErr ? `api(${apiErr.message})` : 'api(无options)';
+    throw new Error(`${msg1} / html(${htmlErr.message})`);
+  }
+}
+
+async function fetchLinePollSnapshot(pollId) {
+  const { raw, source } = await fetchLinePollRaw(pollId);
+  const optionsObj = raw.options || {};
+  const entries = Array.isArray(optionsObj)
+    ? optionsObj.map((o, idx) => [String(o.id ?? o.optionId ?? idx), o])
+    : Object.entries(optionsObj);
+
+  const options = entries.map(([key, o], idx) => {
+    const name = cleanLabel(o?.label || o?.title || o?.name || o?.text || `选项 ${idx + 1}`);
+    const votes = Number(o?.votes ?? o?.voteCount ?? o?.count ?? o?.result?.voteCount ?? 0) || 0;
+    const id = String(o?.id ?? o?.optionId ?? key ?? name);
+    return { id, name, votes };
+  });
+
   options.sort((a, b) => b.votes - a.votes);
   const sumVotes = options.reduce((s, x) => s + x.votes, 0);
-  const totalVotes = Number(found.totalVotes ?? found.voteCount ?? sumVotes) || sumVotes;
+  const totalVotes = Number(raw.totalVotes ?? raw.voteCount ?? sumVotes) || sumVotes;
 
   return {
     recordedAt: new Date().toISOString(),
-    title: found.title || found.question || 'Thailand Box Office · LINE TODAY Poll',
+    pollId,
+    title: raw.title || raw.question || 'Thailand Box Office · LINE TODAY Poll',
+    source,
+    dataTimeUnix: raw.dataTimeUnix || null,
     totalVotes,
     options
   };
-}
-
-async function fetchLineSnapshot() {
-  const data = await fetchJson(LINE_API_URL);
-  return extractLinePoll(data);
 }
 
 async function loadExistingData() {
@@ -212,10 +256,11 @@ async function loadExistingData() {
       updatedAt: parsed.updatedAt || '',
       errors: parsed.errors || {},
       tbo: Array.isArray(parsed.tbo) ? parsed.tbo : [],
-      line: Array.isArray(parsed.line) ? parsed.line : []
+      line: Array.isArray(parsed.line) ? parsed.line : [],
+      linePolls: parsed.linePolls && typeof parsed.linePolls === 'object' ? parsed.linePolls : {}
     };
   } catch {
-    return { updatedAt: '', errors: {}, tbo: [], line: [] };
+    return { updatedAt: '', errors: {}, tbo: [], line: [], linePolls: {} };
   }
 }
 
@@ -245,22 +290,40 @@ async function main() {
     console.error('[TBO] ERROR:', errors.tbo);
   }
 
-  // 2. 抓取 LINE TODAY
-  try {
-    const lineSnap = await fetchLineSnapshot();
-    const lastLine = store.line[store.line.length - 1];
-    const isDup =
-      lastLine &&
-      lastLine.totalVotes === lineSnap.totalVotes &&
-      JSON.stringify(lastLine.options) === JSON.stringify(lineSnap.options);
-    if (!isDup) {
-      store.line.push(lineSnap);
-      store.line = store.line.slice(-MAX_SNAPSHOTS);
-    }
-    console.log(`[LINE] OK - totalVotes=${lineSnap.totalVotes}, snapshots=${store.line.length}`);
-  } catch (err) {
-    errors.line = err?.message || String(err);
-    console.error('[LINE] ERROR:', errors.line);
+  // 2. 并行抓取全部 8 个 LINE TODAY 投票
+  const lineErrors = {};
+  const lineTargets = TARGET_AWARDS.filter((aw) => aw.lineEntityId);
+  await Promise.all(
+    lineTargets.map(async (aw) => {
+      const pollId = aw.lineEntityId;
+      try {
+        const snap = await fetchLinePollSnapshot(pollId);
+        const list = Array.isArray(store.linePolls[pollId]) ? store.linePolls[pollId] : [];
+        const last = list[list.length - 1];
+        const isDup =
+          last &&
+          last.totalVotes === snap.totalVotes &&
+          JSON.stringify(last.options) === JSON.stringify(snap.options);
+        if (!isDup) {
+          list.push(snap);
+          store.linePolls[pollId] = list.slice(-MAX_SNAPSHOTS);
+        } else {
+          store.linePolls[pollId] = list;
+        }
+        console.log(`[LINE ${pollId}] OK (${snap.source}) - totalVotes=${snap.totalVotes}, snapshots=${store.linePolls[pollId].length}`);
+      } catch (err) {
+        const msg = err?.message || String(err);
+        lineErrors[pollId] = msg;
+        console.error(`[LINE ${pollId}] ERROR:`, msg);
+      }
+    })
+  );
+
+  if (Object.keys(lineErrors).length > 0) {
+    errors.linePolls = lineErrors;
+    errors.line = Object.entries(lineErrors)
+      .map(([id, m]) => `${id}: ${m}`)
+      .join('；');
   }
 
   store.updatedAt = new Date().toISOString();

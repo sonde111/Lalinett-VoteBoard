@@ -432,6 +432,33 @@
         return [];
       }
 
+      function matchTboCandidateForLineOption(optionName, tboCandidates) {
+        if (!Array.isArray(tboCandidates) || !tboCandidates.length) return null;
+        const optNorm = normName(optionName);
+        if (!optNorm) return null;
+        for (const c of tboCandidates) {
+          for (const raw of [c.name, c.nameTh]) {
+            const n = normName(raw);
+            if (n && (optNorm === n || optNorm.includes(n) || n.includes(optNorm))) return c;
+          }
+        }
+        for (const c of tboCandidates) {
+          for (const raw of [c.nameTh, c.name]) {
+            const toks = String(raw || '')
+              .split(/[\s\-/()·,:：]+/)
+              .map(normName)
+              .filter((t) => t.length >= 2);
+            if (toks.length >= 2 && toks.every((t) => optNorm.includes(t))) return c;
+          }
+        }
+        return null;
+      }
+
+      function getLineOptionDisplayName(optionName, tboCandidates) {
+        const hit = matchTboCandidateForLineOption(optionName, tboCandidates);
+        return hit?.name || optionName;
+      }
+
       function renderLineSection() {
         const awardMeta = TARGET_AWARDS.find((a) => a.category === lineCategory) || TARGET_AWARDS[3];
         const pollId = awardMeta.lineEntityId;
@@ -440,6 +467,10 @@
         const latest = snaps[snaps.length - 1] || null;
         const baseline = findBaseline(snaps, compareMode, (s) => s.recordedAt);
         const pollErr = store.errors?.linePolls?.[pollId] || (!latest && store.errors?.line) || '';
+
+        const latestTbo = store.tbo[store.tbo.length - 1] || null;
+        const tboRow = latestTbo?.rows?.find((r) => r.category === awardMeta.category) || null;
+        const tboCandidates = Array.isArray(tboRow?.allCandidates) ? tboRow.allCandidates : [];
 
         const baseOptMap = new Map();
         if (baseline.snap?.options) baseline.snap.options.forEach((o) => baseOptMap.set(o.id, o));
@@ -452,18 +483,21 @@
 
         let targetId = getLineTargetId(pollId);
         if (!targetId && latest?.options?.length) {
-          const latestTbo = store.tbo[store.tbo.length - 1];
-          const tboRow = latestTbo?.rows?.find((r) => r.category === awardMeta.category);
-          const tboTargetCand = tboRow?.allCandidates?.find((c) => c.isTarget);
-          const autoHit = matchLineOption(
-            { name: awardMeta.targetLabel, nameTh: tboTargetCand?.nameTh || '' },
-            latest.options
-          );
-          if (autoHit) targetId = autoHit.id;
+          const autoHit = latest.options.find((o) => matchTboCandidateForLineOption(o.name, tboCandidates)?.isTarget);
+          if (autoHit) {
+            targetId = autoHit.id;
+          } else {
+            const tboTargetCand = tboCandidates.find((c) => c.isTarget);
+            const fallbackHit = matchLineOption(
+              { name: awardMeta.targetLabel, nameTh: tboTargetCand?.nameTh || '' },
+              latest.options
+            );
+            if (fallbackHit) targetId = fallbackHit.id;
+          }
         }
 
         const targetSelectOpts = latest
-          ? [`<option value="">标记我的目标...</option>`, ...latest.options.map((o) => `<option value="${escapeHtml(o.id)}" ${targetId === o.id ? 'selected' : ''}>${escapeHtml(o.name)}</option>`)].join('')
+          ? [`<option value="">标记我的目标...</option>`, ...latest.options.map((o) => `<option value="${escapeHtml(o.id)}" ${targetId === o.id ? 'selected' : ''}>${escapeHtml(getLineOptionDisplayName(o.name, tboCandidates))}</option>`)].join('')
           : `<option value="">暂无选项</option>`;
 
         const sliced = latest
@@ -474,6 +508,7 @@
         const tbodyHtml = latest ? sliced.items.map((o, idx) => {
           const rank = idx + 1;
           const isTarget = Boolean(targetId && o.id === targetId);
+          const displayName = getLineOptionDisplayName(o.name, tboCandidates);
           const pct = latest.totalVotes > 0 ? ((o.votes / latest.totalVotes) * 100).toFixed(2) : '0.00';
           const prevOpt = idx > 0 ? latest.options[idx - 1] : null;
           const firstOpt = latest.options[0];
@@ -492,7 +527,7 @@
           return `
             <tr class="${isTarget ? 'is-target-row' : ''}">
               <td>${rankHtml}</td>
-              <td><b>${escapeHtml(o.name)}</b>${isTarget ? '<span class="tag-target">目标</span>' : ''}</td>
+              <td title="${escapeHtml(o.name)}"><b>${escapeHtml(displayName)}</b>${isTarget ? '<span class="tag-target">目标</span>' : ''}</td>
               <td><b>${o.votes.toLocaleString()}</b><span class="sub">${pct}% <span class="bar-bg"><span class="bar-fill" style="width:${Math.min(100, Number(pct))}%"></span></span></span></td>
               <td>${gapCell}</td>
               <td>${deltaCell}</td>

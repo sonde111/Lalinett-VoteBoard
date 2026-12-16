@@ -1,5 +1,12 @@
+/**
+ * Lalinett-VoteBoard · TBO & LINE 监控抓数脚本
+ * ONLY4Lena&Lalinett
+ * 免费公开数据工具，如遇付费购买或他用请举报 @SoNET_TO
+ */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+
+const ORIGIN_NOTICE = 'ONLY4Lena&Lalinett | 免费公开数据监控看板 | 如遇付费购买或他用请举报@SoNET_TO';
 
 const DATA_FILE = path.resolve('data/snapshots.json');
 const MAX_SNAPSHOTS = 300; // 保留最近 300 条快照（足够覆盖跨天同整点对比）
@@ -150,6 +157,7 @@ async function fetchTboSnapshot() {
     const targetRank = targetIndex + 1;
     const isFirst = targetRank === 1;
     const prev = !isFirst ? enriched[targetIndex - 1] : null;
+    const next = targetIndex + 1 < enriched.length ? enriched[targetIndex + 1] : null;
 
     return {
       awardName: aw.awardName,
@@ -161,6 +169,8 @@ async function fetchTboSnapshot() {
       firstPlace: first,
       target: { ...target, name: aw.targetLabel, rank: targetRank, totalCount: enriched.length },
       previous: prev ? { ...prev, rank: targetRank - 1 } : null,
+      next: next ? { ...next, rank: targetRank + 1 } : null,
+      leadGap: next ? target.total - next.total : null,
       gaps: prev
         ? {
             tallyGap: prev.tally - target.tally,
@@ -326,11 +336,17 @@ async function main() {
       .join('；');
   }
 
-  store.updatedAt = new Date().toISOString();
-  store.errors = errors;
+  const output = {
+    _notice: ORIGIN_NOTICE,
+    updatedAt: new Date().toISOString(),
+    errors,
+    tbo: store.tbo,
+    line: store.line,
+    linePolls: store.linePolls
+  };
 
   await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
-  await fs.writeFile(DATA_FILE, JSON.stringify(store, null, 2), 'utf8');
+  await fs.writeFile(DATA_FILE, JSON.stringify(output, null, 2), 'utf8');
 }
 
 main().catch((err) => {

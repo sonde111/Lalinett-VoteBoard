@@ -1,3 +1,9 @@
+<!--
+  Lalinett-VoteBoard · TBO & LINE 监控面板
+  ONLY4Lena&Lalinett
+  免费公开数据监控看板，如遇付费购买或他用请举报 @SoNET_TO
+  Official URL: https://sonde111.github.io/Lalinett-VoteBoard/
+-->
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -5,192 +11,382 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lalinett-VoteBoard · TBO & LINE 监控面板</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
       margin: 0;
-      padding: 14px;
-      background: #f5f5f4;
-      color: #1c1917;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: #eef1f4;
+      color: #0f172a;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 13.5px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.45;
       -webkit-text-size-adjust: 100%;
     }
-    .panel {
+
+    .page {
       position: relative;
       width: 100%;
       max-width: 1360px;
-      min-width: 0;
-      min-height: 260px;
       margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #d6d3d1;
-      border-radius: 8px;
-      padding: 16px 18px 24px 18px;
+      padding: 12px;
+      min-width: 0;
     }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e7e5e4;
-    }
-    .title { margin: 0; font-size: 15px; font-weight: 700; }
-    .meta { margin-top: 3px; font-size: 12px; color: #57534e; }
-    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .seg {
-      display: inline-flex;
-      border: 1px solid #d6d3d1;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .seg button {
-      border: none;
-      border-right: 1px solid #d6d3d1;
-      border-radius: 0;
-      background: #fff;
-      color: #44403c;
-      padding: 4px 9px;
-    }
-    .seg button:last-child { border-right: none; }
-    .seg button.active { background: #1c1917; color: #fff; }
-    select, button {
-      border: 1px solid #d6d3d1;
-      border-radius: 4px;
-      background: #fff;
-      color: #1c1917;
-      padding: 4px 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    button:hover { background: #f5f5f4; }
-    .seg button.active:hover { background: #1c1917; }
-    .btn-mini { padding: 2px 7px; font-size: 11px; color: #57534e; }
 
-    .section { margin-top: 14px; }
-    .section + .section { padding-top: 14px; border-top: 2px solid #f0efed; }
-    .section-head {
+    /* 防盗非官方域名警示条 */
+    .unofficial-banner {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #dc2626;
+      color: #991b1b;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* 顶部总控栏 */
+    .top-bar {
+      background: #ffffff;
+      border: 1px solid #d8dee6;
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      gap: 8px;
+      min-width: 0;
     }
-    .section-title { font-size: 13.5px; font-weight: 700; color: #1c1917; }
-    .section-meta { font-size: 11.5px; color: #57534e; margin-left: 8px; font-weight: 400; }
-    .head-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-bar > div { min-width: 0; }
+    .site-title { margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; }
+    .site-meta { margin-top: 2px; font-size: 11.5px; color: #64748b; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .ctrl-label { font-size: 11.5px; color: #64748b; white-space: nowrap; }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .seg button {
+      border: none;
+      border-right: 1px solid #cbd5e1;
+      border-radius: 0;
+      background: #ffffff;
+      color: #475569;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg button:last-child { border-right: none; }
+    .seg button:hover { background: #f8fafc; }
+    .seg button.active { background: #0f172a; color: #ffffff; }
+    .seg button.active:hover { background: #0f172a; }
+
+    select, button.btn {
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      max-width: 100%;
+      min-width: 0;
+    }
+    button.btn:hover { background: #f8fafc; }
+    .btn-mini { padding: 3px 7px; font-size: 11.5px; color: #475569; }
+    .chk-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: #475569;
+      cursor: pointer;
+      user-select: none;
+      padding: 3px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background: #f8fafc;
+    }
+    .chk-wrap input { margin: 0; cursor: pointer; accent-color: #d97706; }
+
+    /* 三大独立分色模块卡片 */
+    .mod-card {
+      background: #ffffff;
+      border: 1px solid #d8dee6;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    .mod-card.mod-tbo { border-top: 3px solid #f59e0b; }
+    .mod-card.mod-line { border-top: 3px solid #06c755; }
+    .mod-card.mod-weighted { border-top: 3px solid #6366f1; }
+
+    .mod-head {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e7ecf2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .mod-title-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+    .mod-title { font-size: 13.5px; font-weight: 700; color: #0f172a; }
+    .mod-meta { font-size: 11.5px; color: #64748b; }
+    .head-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .badge-platform {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .badge-tbo { background: #fef3c7; color: #b45309; }
+    .badge-line { background: #dcfce7; color: #15803d; }
+    .badge-weighted { background: #e0e7ff; color: #4338ca; }
 
     .err {
-      margin: 8px 0;
+      margin: 8px 12px;
       padding: 7px 10px;
       background: #fef2f2;
       border-left: 3px solid #dc2626;
       color: #991b1b;
       font-size: 12px;
     }
-    .notice {
-      margin: 6px 0;
-      padding: 5px 10px;
-      background: #fffbeb;
-      border-left: 3px solid #d97706;
-      color: #92400e;
-      font-size: 11.5px;
-    }
+    .empty-msg { padding: 14px 12px; color: #94a3b8; font-size: 12.5px; }
 
-    .table-wrap { width: 100%; overflow-x: visible; }
-    table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: 12.5px; }
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid #e7e5e4;
+    /* 桌面端表格 */
+    .desk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .desk-table th {
       text-align: left;
-      vertical-align: top;
+      padding: 7px 10px;
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .desk-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
       word-break: break-word;
     }
-    th { color: #57534e; font-weight: 600; background: #fafaf9; font-size: 12px; white-space: nowrap; }
+    .desk-table tbody tr:last-child td { border-bottom: none; }
+    .desk-table tbody tr:hover { background: #f8fafc; }
+    .desk-table tr.is-target-row { background: #fffbeb; }
+    .desk-table tr.is-target-row:hover { background: #fef3c7; }
+    .desk-table tr.is-target-row td { color: #9a3412; font-weight: 600; }
     .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    tbody tr:hover { background: #fafaf9; }
-    tr.is-target-row { background: #fef3c7; }
-    tr.is-target-row:hover { background: #fde68a; }
-    tr.is-target-row td { color: #9a3412; font-weight: 600; }
 
-    .award-name { display: block; font-weight: 700; color: #1c1917; }
-    .target-sub { display: block; margin-top: 2px; font-size: 11.5px; font-style: italic; color: #57534e; }
-    .sub { display: block; margin-top: 2px; font-size: 11px; color: #78716c; font-weight: 400; }
-    .tag-target {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 1px 5px;
-      border-radius: 3px;
-      background: #fef3c7;
-      border: 1px solid #fcd34d;
-      color: #92400e;
-      font-size: 10.5px;
-      font-weight: 600;
-      vertical-align: middle;
+    .award-name { display: block; font-weight: 700; color: #0f172a; }
+    .target-sub { display: block; margin-top: 2px; font-size: 11.5px; color: #64748b; }
+    .poll-link { color: #059669; text-decoration: none; }
+    .poll-link:hover { text-decoration: underline; }
+
+    /* 目标高亮框 */
+    .target-box {
+      display: inline-flex;
+      flex-direction: column;
+      background: #fffbeb;
+      border: 1px solid #f6d57a;
+      border-radius: 4px;
+      padding: 4px 8px;
+      min-width: 126px;
     }
-    .gap-main { font-size: 13.5px; font-weight: 700; color: #b91c1c; }
-    .gap-first, .rank-first { font-weight: 700; color: #15803d; }
-    .gap-first { font-size: 12.5px; }
-    .delta-pos { color: #15803d; font-weight: 600; }
-    .delta-neg { color: #b91c1c; font-weight: 600; }
-    .delta-zero { color: #57534e; }
-    .muted { color: #a8a29e; }
+    .target-box.is-first {
+      background: #f0fdf4;
+      border-color: #9be5b4;
+    }
+    .target-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .target-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    .target-subline {
+      margin-top: 2px;
+      font-size: 11px;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 5px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .rank-chip.first { background: #16a34a; color: #ffffff; }
+    .rank-chip.chase { background: #d97706; color: #ffffff; }
+
+    .gap-chip-first {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .gap-num {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #dc2626;
+      font-variant-numeric: tabular-nums;
+    }
+    .lead-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      color: #15803d;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .sub-muted { margin-top: 2px; font-size: 11px; color: #94a3b8; font-variant-numeric: tabular-nums; }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .delta-pill.pos { background: #dcfce7; color: #15803d; }
+    .delta-pill.neg { background: #fee2e2; color: #b91c1c; }
+    .delta-pill.zero { background: #f1f5f9; color: #64748b; }
+    .muted { color: #94a3b8; }
+
+    .opp-line { font-size: 12px; color: #334155; font-variant-numeric: tabular-nums; }
+    .opp-line.secondary { margin-top: 2px; font-size: 11.5px; color: #64748b; }
+    .opp-tag {
+      display: inline-block;
+      margin-right: 3px;
+      font-size: 10.5px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
 
     .bar-bg {
       display: inline-block;
-      width: 68px;
-      height: 6px;
-      background: #e7e5e4;
-      border-radius: 3px;
+      width: 54px;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 2px;
       overflow: hidden;
       vertical-align: middle;
-      margin-left: 6px;
+      margin-left: 5px;
     }
-    .bar-fill { display: block; height: 100%; background: #57534e; }
-    tr.is-target-row .bar-fill { background: #d97706; }
+    .bar-fill { display: block; height: 100%; background: #06c755; }
 
+    /* 50:50 堆叠对比图 */
     .weighted-chart-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      background: #fafaf9;
-      border: 1px solid #e7e5e4;
-      border-radius: 6px;
+      padding: 10px 12px 12px;
+      border-top: 1px solid #eef2f6;
+      background: #fafbfc;
     }
     .chart-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
-    .chart-title { font-size: 13px; font-weight: 700; color: #1c1917; }
-    .chart-legend { display: inline-flex; align-items: center; gap: 14px; font-size: 11.5px; color: #44403c; }
-    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
-    .legend-dot { display: inline-block; width: 11px; height: 11px; border-radius: 2px; }
+    .chart-title { font-size: 12.5px; font-weight: 700; color: #0f172a; }
+    .chart-legend { display: inline-flex; align-items: center; gap: 12px; font-size: 11.5px; color: #64748b; }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
     .dot-tbo { background: #f5b041; }
-    .dot-line { background: #34c77b; }
+    .dot-line { background: #06c755; }
 
-    .stack-row {
-      display: grid;
-      grid-template-columns: 220px 1fr 74px;
-      align-items: center;
-      gap: 10px;
+    .stack-item {
       padding: 5px 8px;
       border-radius: 4px;
-      font-size: 12px;
+      margin-bottom: 5px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
     }
-    .stack-row.is-target { background: #fef3c7; color: #9a3412; font-weight: 700; }
-    .stack-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stack-item:last-child { margin-bottom: 0; }
+    .stack-item.is-target { background: #fffbeb; border-color: #f6d57a; }
+    .stack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .stack-name { font-weight: 700; color: #1e293b; min-width: 0; word-break: break-word; }
+    .stack-item.is-target .stack-name,
+    .stack-item.is-target .stack-total { color: #9a3412; }
+    .stack-total { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .stack-track {
       display: flex;
-      align-items: center;
       width: 100%;
-      height: 20px;
-      background: #f0efed;
+      height: 19px;
+      background: #f1f5f9;
       border-radius: 3px;
       overflow: hidden;
     }
@@ -200,98 +396,165 @@
       align-items: center;
       justify-content: center;
       font-size: 10.5px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
     }
     .seg-tbo { background: #f5b041; color: #422006; }
-    .seg-line { background: #34c77b; color: #052e16; }
-    .stack-total { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .seg-line { background: #06c755; color: #ffffff; }
 
+    /* 页脚原创声明 */
+    .origin-footer {
+      margin-top: 10px;
+      padding: 10px 8px 16px;
+      border-top: 1px solid #d8dee6;
+      text-align: center;
+      font-size: 11.5px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    .origin-footer b { color: #334155; }
+
+    /* 桌面/移动端切换 */
+    .mobile-only { display: none; }
+    .desktop-only { display: block; }
+
+    /* 手机端卡片样式 */
+    .m-list { padding: 8px; }
+    .m-award-card {
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #f59e0b;
+      border-radius: 4px;
+      background: #ffffff;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      min-width: 0;
+    }
+    .m-award-card:last-child { margin-bottom: 0; }
+    .m-award-card.is-first { border-left-color: #16a34a; }
+    .m-award-card.line-card { border-left-color: #06c755; }
+    .m-award-card.line-card.is-first { border-left-color: #16a34a; }
+
+    .m-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+    .m-card-title { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.35; }
+    .m-card-sub { font-size: 12px; color: #64748b; margin-top: 2px; }
+
+    .m-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .m-box {
+      border-radius: 4px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      min-width: 0;
+    }
+    .m-box.target-hl { background: #fffbeb; border-color: #f6d57a; }
+    .m-box.first-hl { background: #f0fdf4; border-color: #9be5b4; }
+    .m-box-label { font-size: 11px; font-weight: 600; color: #64748b; }
+    .m-box.target-hl .m-box-label { color: #92400e; }
+    .m-box.first-hl .m-box-label { color: #166534; }
+    .m-box-val {
+      margin-top: 2px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .m-box-sub { margin-top: 2px; font-size: 11px; color: #64748b; font-variant-numeric: tabular-nums; }
+    .m-opps {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .m-opp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .m-opp-row:first-child { margin-top: 0; }
+    .m-opp-val { color: #334155; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; min-width: 0; word-break: break-word; }
+
+    /* 手机端 50:50 表格卡片化 */
     @media (max-width: 768px) {
-      body { padding: 8px; font-size: 14.5px; }
-      .panel { padding: 12px 12px 20px 12px; border-radius: 8px; }
-      .header { flex-direction: column; align-items: stretch; gap: 10px; }
-      .title { font-size: 17px; }
-      .meta { font-size: 13px; }
-      .controls { flex-direction: column; align-items: stretch; gap: 8px; }
+      .desktop-only { display: none; }
+      .mobile-only { display: block; }
+
+      .page { padding: 8px; }
+      .top-bar { flex-direction: column; align-items: stretch; padding: 10px; gap: 8px; }
+      .site-title { font-size: 16px; }
+      .controls { flex-direction: column; align-items: stretch; gap: 6px; }
+      .ctrl-group { width: 100%; }
+      .ctrl-label { display: none; }
       .seg { display: flex; width: 100%; }
-      .seg button { flex: 1; padding: 9px 6px; font-size: 13.5px; text-align: center; }
-      select, button { padding: 9px 10px; font-size: 14px; min-height: 38px; }
-      .btn-mini { padding: 7px 10px; font-size: 13px; min-height: 36px; }
+      .seg button { flex: 1; padding: 7px 4px; font-size: 12.5px; text-align: center; }
+      button.btn, select { width: 100%; padding: 7px 8px; font-size: 13px; min-height: 36px; }
 
-      .section-head { flex-direction: column; align-items: stretch; gap: 8px; }
-      .section-title { display: block; font-size: 15.5px; }
-      .section-meta { display: block; margin-left: 0; margin-top: 3px; font-size: 13px; line-height: 1.5; }
-      .head-right { flex-direction: column; align-items: stretch; gap: 6px; width: 100%; }
-      .head-right select, .head-right button, #sel-tbo-cat, #sel-line-award { width: 100%; max-width: 100%; }
+      .mod-card { margin-bottom: 10px; }
+      .mod-head { flex-direction: column; align-items: stretch; padding: 9px 10px; gap: 6px; }
+      .mod-title { font-size: 14.5px; }
+      .head-right { width: 100%; flex-direction: column; align-items: stretch; }
+      .chk-wrap { justify-content: center; padding: 6px 8px; font-size: 12.5px; }
 
-      /* 移动端卡片式表格：彻底消除横向滚动、增大字号 */
-      table, tbody, tr, td { display: block; width: 100%; }
-      thead { display: none; }
-      tbody tr {
-        margin-bottom: 10px;
-        border: 1px solid #e7e5e4;
-        border-radius: 8px;
-        background: #ffffff;
-        padding: 10px 12px;
-      }
-      tbody tr.is-target-row {
-        border-color: #f59e0b;
-        background: #fef3c7;
-      }
-      tbody td {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 6px 0;
-        border-bottom: 1px dashed #eceae7;
-        font-size: 14px;
-        text-align: right;
-      }
-      tbody td:last-child { border-bottom: none; padding-bottom: 2px; }
-      tbody td::before {
-        content: attr(data-label);
-        flex-shrink: 0;
-        font-size: 12.5px;
-        font-weight: 600;
-        color: #78716c;
-        text-align: left;
-      }
-      tbody td.cell-primary {
+      .weighted-desk-table, .weighted-desk-table tbody, .weighted-desk-table tr, .weighted-desk-table td {
         display: block;
-        text-align: left;
-        padding-top: 2px;
-        padding-bottom: 8px;
-        border-bottom: 1px solid #e7e5e4;
+        width: 100%;
       }
-      tbody td.cell-primary::before { display: none; }
-      .award-name { font-size: 15px; }
-      .target-sub { font-size: 13.5px; }
-      .sub { font-size: 12.5px; }
-      .gap-main { font-size: 15.5px; }
-      .gap-first { font-size: 14px; }
-      .num { white-space: normal; }
-      .bar-bg { width: 84px; height: 7px; }
-
-      .weighted-chart-box { padding: 10px; }
-      .chart-title { font-size: 14.5px; }
-      .chart-legend { font-size: 12.5px; gap: 10px; }
-      .stack-row {
+      .weighted-desk-table thead { display: none; }
+      .weighted-desk-table tbody { padding: 8px; }
+      .weighted-desk-table tbody tr {
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        padding: 8px 10px;
+        margin-bottom: 7px;
+        background: #ffffff;
+      }
+      .weighted-desk-table tbody tr.is-target-row {
+        background: #fffbeb;
+        border-color: #f6d57a;
+      }
+      .weighted-desk-table tbody td {
         display: flex;
-        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 6px;
-        padding: 8px;
-        margin-bottom: 6px;
-        font-size: 13.5px;
+        padding: 4px 0;
+        border-bottom: 1px dashed #eef2f6;
+        font-size: 13px;
+        text-align: right;
       }
-      .stack-name { flex: 1 1 68%; white-space: normal; line-height: 1.35; }
-      .stack-total { flex: 0 0 auto; font-size: 14px; }
-      .stack-track { flex: 1 0 100%; height: 22px; }
-      .stack-seg { font-size: 11.5px; }
+      .weighted-desk-table tbody td:last-child { border-bottom: none; }
+      .weighted-desk-table tbody td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        color: #64748b;
+        font-weight: 600;
+        text-align: left;
+      }
+      .weighted-desk-table tbody td.cell-primary {
+        display: block;
+        text-align: left;
+        font-size: 14px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .weighted-desk-table tbody td.cell-primary::before { display: none; }
     }
   </style>
 </head>
@@ -302,7 +565,17 @@
     (function () {
       'use strict';
 
+      // 控制台原创声明
+      try {
+        console.log(
+          '%c ONLY4Lena&Lalinett %c 免费公开数据监控看板 · 如遇付费购买或他用请举报 @SoNET_TO ',
+          'background:#0f172a;color:#fbbf24;font-weight:700;padding:4px 8px;border-radius:3px 0 0 3px;',
+          'background:#f1f5f9;color:#0f172a;font-weight:600;padding:4px 8px;border-radius:0 3px 3px 0;'
+        );
+      } catch (_) {}
+
       const DATA_URL = './data/snapshots.json';
+      const OFFICIAL_HOSTS = ['sonde111.github.io'];
 
       const TARGET_AWARDS = [
         { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'YarVNYB' },
@@ -315,16 +588,65 @@
         { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' }
       ];
 
+      const DELTA_WINDOWS = [
+        { key: 'TODAY', label: '今日' },
+        { key: 'H2', label: '2h', hours: 2 },
+        { key: 'H5', label: '5h', hours: 5 },
+        { key: 'H8', label: '8h', hours: 8 },
+        { key: 'H24', label: '24h', hours: 24 }
+      ];
+
       let store = { updatedAt: '', errors: {}, tbo: [], line: [], linePolls: {} };
       let loadError = '';
       let isLoading = false;
 
       let activeTab = 'ALL'; // ALL | TBO | LINE | WEIGHTED
-      let compareMode = 'PREV'; // PREV | YESTERDAY_HOUR
+      let deltaWin = 'TODAY'; // TODAY | H2 | H5 | H8 | H24
       let tboFilter = 'ALL';
       let lineFilter = 'ALL';
       let weightedCategory = 'voting.series.6';
+      let showDetail = false;
       let showAllWeighted = false;
+
+      // 防截图斜纹水印（仅显示 ONLY4LENA + DOM 防删守护）
+      const WM_ID = 'only4lena-wm-overlay';
+      const WM_SVG = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="130">` +
+        `<g transform="rotate(-22 110 65)" fill="#0f172a" fill-opacity="0.065" font-family="Trebuchet MS, Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">` +
+        `<text x="26" y="70">ONLY4LENA</text>` +
+        `</g></svg>`
+      ).replace(/'/g, '%27');
+
+      function ensureWatermark() {
+        let el = document.getElementById(WM_ID);
+        if (!el) {
+          el = document.createElement('div');
+          el.id = WM_ID;
+          document.body.appendChild(el);
+        }
+        el.setAttribute(
+          'style',
+          `position:fixed;inset:0;pointer-events:none;z-index:99999;background-repeat:repeat;background-image:url('data:image/svg+xml,${WM_SVG}');`
+        );
+      }
+
+      function initWatermarkGuard() {
+        ensureWatermark();
+        try {
+          const obs = new MutationObserver(() => {
+            const el = document.getElementById(WM_ID);
+            if (!el || !el.style.backgroundImage || el.style.display === 'none' || el.style.visibility === 'hidden' || el.style.opacity === '0') {
+              ensureWatermark();
+            }
+          });
+          obs.observe(document.body, { childList: true, attributes: true, subtree: true });
+        } catch (_) {}
+      }
+
+      function isUnofficialOrigin() {
+        const host = (window.location.hostname || '').toLowerCase();
+        return !OFFICIAL_HOSTS.includes(host);
+      }
 
       function escapeHtml(str) {
         return String(str ?? '')
@@ -334,33 +656,50 @@
           .replace(/"/g, '&quot;');
       }
 
-      function fmtShortDateTime(dateStr) {
-        if (!dateStr) return '-';
-        const dt = new Date(dateStr);
-        if (Number.isNaN(dt.getTime())) return String(dateStr).slice(0, 19).replace('T', ' ');
+      // 修复 TBO tallied_through 缺少 Z 导致浏览器误按本地时间解析（少 8 小时）
+      function parseUtcDate(dateStr) {
+        if (!dateStr) return null;
+        let s = String(dateStr).trim();
+        if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(s)) {
+          s += 'Z';
+        }
+        const dt = new Date(s);
+        return Number.isNaN(dt.getTime()) ? null : dt;
+      }
+
+      function fmtDateTime(dateStr) {
+        const dt = parseUtcDate(dateStr);
+        if (!dt) return '-';
         const pad = (n) => String(n).padStart(2, '0');
         return `${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}:${pad(dt.getSeconds())}`;
       }
 
-      function getHourKey(dateStr) {
-        const dt = new Date(dateStr || '');
-        if (Number.isNaN(dt.getTime())) return '';
+      function fmtHM(dateStr) {
+        const dt = parseUtcDate(dateStr);
+        if (!dt) return '';
         const pad = (n) => String(n).padStart(2, '0');
-        return `${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:00`;
+        return `${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+      }
+
+      function fmtMDHM(dateStr) {
+        const dt = parseUtcDate(dateStr);
+        if (!dt) return '';
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
       }
 
       function fmtNum(val, isMissing = false) {
         if (val === null || val === undefined || Number.isNaN(Number(val))) return '缺失';
         const text = Number(val).toLocaleString();
-        return isMissing ? `${text}(未收录/0)` : text;
+        return isMissing ? `${text}(0)` : text;
       }
 
-      function fmtDelta(val) {
+      function fmtDeltaPill(val) {
         if (val === null || val === undefined || Number.isNaN(Number(val))) return '<span class="muted">—</span>';
         const n = Number(val);
-        if (n > 0) return `<span class="delta-pos">+${n.toLocaleString()}</span>`;
-        if (n < 0) return `<span class="delta-neg">${n.toLocaleString()}</span>`;
-        return `<span class="delta-zero">0</span>`;
+        if (n > 0) return `<span class="delta-pill pos">+${n.toLocaleString()}</span>`;
+        if (n < 0) return `<span class="delta-pill neg">${n.toLocaleString()}</span>`;
+        return `<span class="delta-pill zero">0</span>`;
       }
 
       function normName(str) {
@@ -377,25 +716,62 @@
         return { items: list.slice(0, end), truncated: end < list.length };
       }
 
-      function findBaseline(snapshots, mode, timeGetter) {
+      // 按时间窗口精确查找基准快照（今日 / 2h / 5h / 8h / 24h）
+      function findBaseline(snapshots, winKey, timeGetter) {
+        const winMeta = DELTA_WINDOWS.find((w) => w.key === winKey) || DELTA_WINDOWS[0];
         if (!Array.isArray(snapshots) || snapshots.length < 2) {
-          return { snap: null, label: mode === 'YESTERDAY_HOUR' ? '暂无昨天同时' : '暂无上一时段' };
+          return { snap: null, headerLabel: winMeta.label, emptyLabel: `暂无${winMeta.label}基准` };
         }
         const latest = snapshots[snapshots.length - 1];
-        if (mode === 'PREV') {
-          const prev = snapshots[snapshots.length - 2];
-          return { snap: prev, label: getHourKey(timeGetter(prev)) || '上一时段' };
+        const latestDt = parseUtcDate(timeGetter(latest));
+        if (!latestDt) {
+          return { snap: null, headerLabel: winMeta.label, emptyLabel: `暂无${winMeta.label}基准` };
         }
-        const latestTime = new Date(timeGetter(latest) || '');
-        if (Number.isNaN(latestTime.getTime())) return { snap: null, label: '暂无昨天同时' };
-        const targetDate = new Date(latestTime.getTime() - 24 * 60 * 60 * 1000);
-        const targetKey = getHourKey(targetDate.toISOString());
-        for (let i = snapshots.length - 2; i >= 0; i--) {
-          if (getHourKey(timeGetter(snapshots[i])) === targetKey) {
-            return { snap: snapshots[i], label: targetKey };
+
+        if (winKey === 'TODAY') {
+          const startOfDay = new Date(latestDt.getFullYear(), latestDt.getMonth(), latestDt.getDate(), 0, 0, 0, 0).getTime();
+          // 优先找今天 00:00 之前最近一条（跨日零点基准，限 2 小时内），否则取今天最早一条（且不是最新那一条）
+          let beforeMidnight = null;
+          let earliestToday = null;
+          for (let i = 0; i < snapshots.length - 1; i++) {
+            const dt = parseUtcDate(timeGetter(snapshots[i]));
+            if (!dt) continue;
+            const ms = dt.getTime();
+            if (ms < startOfDay && startOfDay - ms <= 2 * 3600 * 1000) {
+              beforeMidnight = snapshots[i];
+            } else if (ms >= startOfDay && !earliestToday) {
+              earliestToday = snapshots[i];
+            }
+          }
+          const chosen = beforeMidnight || earliestToday;
+          if (!chosen) {
+            return { snap: null, headerLabel: '今日', emptyLabel: '暂无今日更早快照' };
+          }
+          const hm = fmtHM(timeGetter(chosen));
+          return { snap: chosen, headerLabel: hm ? `今日自 ${hm}` : '今日', emptyLabel: '—' };
+        }
+
+        const hours = winMeta.hours || 2;
+        const targetMs = latestDt.getTime() - hours * 3600 * 1000;
+        const maxDiffMs = Math.max(45 * 60 * 1000, hours * 3600 * 1000 * 0.45);
+        let best = null;
+        let bestDiff = Infinity;
+
+        for (let i = 0; i < snapshots.length - 1; i++) {
+          const dt = parseUtcDate(timeGetter(snapshots[i]));
+          if (!dt) continue;
+          const diff = Math.abs(dt.getTime() - targetMs);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            best = snapshots[i];
           }
         }
-        return { snap: null, label: `暂无昨天同时 (${targetKey})` };
+
+        if (!best || bestDiff > maxDiffMs) {
+          return { snap: null, headerLabel: `近 ${hours}h`, emptyLabel: `暂无 ${hours}h 前快照` };
+        }
+        const tStr = hours >= 24 ? fmtMDHM(timeGetter(best)) : fmtHM(timeGetter(best));
+        return { snap: best, headerLabel: tStr ? `较 ${tStr}` : `近 ${hours}h`, emptyLabel: '—' };
       }
 
       async function loadData() {
@@ -406,7 +782,7 @@
 
         try {
           const resp = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}（请先在 GitHub Actions 手动运行一次抓数任务）`);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}（请先在 GitHub Actions 运行一次抓数任务）`);
           const data = await resp.json();
           store = {
             updatedAt: data.updatedAt || '',
@@ -423,87 +799,10 @@
         }
       }
 
-      function renderTboSection() {
-        const snaps = store.tbo;
-        const latest = snaps[snaps.length - 1] || null;
-        const baseline = findBaseline(snaps, compareMode, (s) => s.talliedThrough || s.recordedAt);
-        const baseMap = new Map();
-        if (baseline.snap?.rows) baseline.snap.rows.forEach((br) => baseMap.set(br.category, br));
-
-        const filterOpts = [
-          `<option value="ALL" ${tboFilter === 'ALL' ? 'selected' : ''}>全部 8 项</option>`,
-          ...TARGET_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${tboFilter === aw.category ? 'selected' : ''}>${escapeHtml(aw.awardName)}</option>`)
-        ].join('');
-
-        const rows = latest ? latest.rows.filter((r) => tboFilter === 'ALL' || r.category === tboFilter) : [];
-
-        const tbodyHtml = rows.map((r) => {
-          const titleCell = `<span class="award-name">${escapeHtml(r.awardName)}</span><span class="target-sub">${escapeHtml(r.targetLabel)}</span>`;
-          if (r.dataIncomplete) {
-            return `<tr><td>${titleCell}</td><td colspan="5" class="muted">${escapeHtml(r.incompleteReason)}</td></tr>`;
-          }
-          const { firstPlace: first, target, previous: prev, gaps, isFirst } = r;
-          const base = baseline.snap ? baseMap.get(r.category) : null;
-
-          const gapCell = isFirst
-            ? `<span class="gap-first">已第一</span><span class="sub">无需追赶</span>`
-            : `<span class="gap-main">${gaps.totalGap.toLocaleString()}</span><span class="sub">Tally ${gaps.tallyGap.toLocaleString()} / Free ${gaps.freeTallyGap.toLocaleString()}</span>`;
-
-          const rankHtml = isFirst ? `<span class="rank-first">#1</span>` : `<b>#${target.rank}</b>`;
-          const targetCell = `${rankHtml}<span class="muted">/${target.totalCount}</span> · <b>${fmtNum(target.total)}</b><span class="sub">Tally ${fmtNum(target.tally, target.tallyMissing)} / Free ${fmtNum(target.freeTally, target.freeTallyMissing)}</span>`;
-          const prevCell = isFirst
-            ? `<span class="muted">—</span>`
-            : `<b>#${prev.rank}</b> ${escapeHtml(prev.name)} · <b>${fmtNum(prev.total)}</b><span class="sub">Tally ${fmtNum(prev.tally, prev.tallyMissing)} / Free ${fmtNum(prev.freeTally, prev.freeTallyMissing)}</span>`;
-
-          let deltaCell = `<span class="muted">${escapeHtml(baseline.label)}</span>`;
-          if (base?.target) {
-            deltaCell = `ΔTotal ${fmtDelta(target.total - base.target.total)}<span class="sub">ΔTally ${fmtDelta(target.tally - base.target.tally)} / ΔFree ${fmtDelta(target.freeTally - base.target.freeTally)}</span>`;
-          }
-          const firstCell = `${escapeHtml(first.name)}<span class="sub">Total ${fmtNum(first.total)}</span>`;
-          const deltaLabel = compareMode === 'PREV' ? '增量 Δ（较上一时段）' : '增量 Δ（较昨天同时）';
-          return `<tr><td class="cell-primary" data-label="奖项 / 目标">${titleCell}</td><td data-label="距前一名差距"><div>${gapCell}</div></td><td data-label="目标当前"><div>${targetCell}</div></td><td data-label="目标前一名"><div>${prevCell}</div></td><td data-label="${deltaLabel}"><div>${deltaCell}</div></td><td data-label="第一名"><div>${firstCell}</div></td></tr>`;
-        }).join('');
-
-        return `
-          <div class="section">
-            <div class="section-head">
-              <div>
-                <span class="section-title">TBO Awards（8 个目标奖项）</span>
-                <span class="section-meta">
-                  v<b>${escapeHtml(String(latest?.version ?? '-'))}</b> ·
-                  官网统计截止 <b>${escapeHtml(fmtShortDateTime(latest?.talliedThrough))}</b> ·
-                  快照 ${snaps.length} 条
-                </span>
-              </div>
-              <select id="sel-tbo-cat">${filterOpts}</select>
-            </div>
-            ${store.errors?.tbo ? `<div class="err">最近一次后台抓取 TBO 异常（当前展示上次成功快照）：${escapeHtml(store.errors.tbo)}</div>` : ''}
-            ${latest ? `
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>奖项 / 目标</th>
-                      <th>距前一名差距</th>
-                      <th>目标当前</th>
-                      <th>目标前一名</th>
-                      <th>增量 Δ（${compareMode === 'PREV' ? '较上一时段' : '较昨天同时'}）</th>
-                      <th>第一名</th>
-                    </tr>
-                  </thead>
-                  <tbody>${tbodyHtml}</tbody>
-                </table>
-              </div>
-            ` : `<div class="muted" style="padding:12px 0;">暂无 TBO 快照数据</div>`}
-          </div>
-        `;
-      }
-
       function getLineSnapsForAward(awardMeta) {
         if (!awardMeta?.lineEntityId) return [];
         const list = store.linePolls?.[awardMeta.lineEntityId];
-        if (Array.isArray(list) && list.length > 0) return list;
-        return [];
+        return Array.isArray(list) ? list : [];
       }
 
       function matchTboCandidateForLineOption(optionName, tboCandidates) {
@@ -533,126 +832,12 @@
         return hit?.name || optionName;
       }
 
-      function renderLineSection() {
-        const latestTbo = store.tbo[store.tbo.length - 1] || null;
-        const filterOpts = [
-          `<option value="ALL" ${lineFilter === 'ALL' ? 'selected' : ''}>全部 8 项</option>`,
-          ...TARGET_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${lineFilter === aw.category ? 'selected' : ''}>${escapeHtml(aw.awardName)}</option>`)
-        ].join('');
-
-        const awards = TARGET_AWARDS.filter((aw) => lineFilter === 'ALL' || aw.category === lineFilter);
-        const allSnapCounts = TARGET_AWARDS.map((aw) => getLineSnapsForAward(aw).length);
-        const maxSnaps = Math.max(0, ...allSnapCounts);
-        const hasAnyLineData = maxSnaps > 0;
-        const deltaLabel = compareMode === 'PREV' ? '增量 Δ（较上一时段）' : '增量 Δ（较昨天同时）';
-
-        const tbodyHtml = awards.map((aw) => {
-          const pollId = aw.lineEntityId;
-          const linePageUrl = `https://today.line.me/th/v3/poll/${pollId}`;
-          const titleCell = `
-            <span class="award-name">${escapeHtml(aw.awardName)}</span>
-            <span class="target-sub">${escapeHtml(aw.targetLabel)} · <a href="${linePageUrl}" target="_blank" rel="noopener" style="color:#57534e;font-style:normal;">投票页↗</a></span>
-          `;
-
-          const snaps = getLineSnapsForAward(aw);
-          const latest = snaps[snaps.length - 1] || null;
-          if (!latest || !Array.isArray(latest.options) || !latest.options.length) {
-            const errMsg = store.errors?.linePolls?.[pollId] || '暂无 LINE 快照数据';
-            return `<tr><td class="cell-primary" data-label="奖项 / 目标">${titleCell}</td><td colspan="5" class="muted">${escapeHtml(errMsg)}</td></tr>`;
-          }
-
-          const tboRow = latestTbo?.rows?.find((r) => r.category === aw.category) || null;
-          const tboCandidates = Array.isArray(tboRow?.allCandidates) ? tboRow.allCandidates : [];
-
-          let targetIdx = latest.options.findIndex((o) => matchTboCandidateForLineOption(o.name, tboCandidates)?.isTarget);
-          if (targetIdx === -1) {
-            const tboTargetCand = tboCandidates.find((c) => c.isTarget);
-            const fallbackHit = matchLineOption(
-              { name: aw.targetLabel, nameTh: tboTargetCand?.nameTh || '' },
-              latest.options
-            );
-            if (fallbackHit) targetIdx = latest.options.findIndex((o) => o.id === fallbackHit.id);
-          }
-
-          if (targetIdx === -1) {
-            return `<tr><td class="cell-primary" data-label="奖项 / 目标">${titleCell}</td><td colspan="5" class="muted">未在 LINE 选项中匹配到目标候选人</td></tr>`;
-          }
-
-          const totalVotes = latest.totalVotes || 0;
-          const targetOpt = latest.options[targetIdx];
-          const targetRank = targetIdx + 1;
-          const isFirst = targetRank === 1;
-          const prevOpt = !isFirst ? latest.options[targetIdx - 1] : null;
-          const firstOpt = latest.options[0];
-
-          const pctOf = (v) => (totalVotes > 0 ? ((v / totalVotes) * 100).toFixed(2) : '0.00');
-          const targetPct = pctOf(targetOpt.votes);
-
-          const gapCell = isFirst
-            ? `<span class="gap-first">已第一</span><span class="sub">无需追赶</span>`
-            : `<span class="gap-main">${(prevOpt.votes - targetOpt.votes).toLocaleString()}</span>${targetRank > 2 ? `<span class="sub">距第 1 名 ${(firstOpt.votes - targetOpt.votes).toLocaleString()}</span>` : `<span class="sub">差第 1 名 ${(prevOpt.votes - targetOpt.votes).toLocaleString()}</span>`}`;
-
-          const rankHtml = isFirst ? `<span class="rank-first">#1</span>` : `<b>#${targetRank}</b>`;
-          const targetCell = `${rankHtml}<span class="muted">/${latest.options.length}</span> · <b>${targetOpt.votes.toLocaleString()}</b><span class="sub">${targetPct}% <span class="bar-bg"><span class="bar-fill" style="width:${Math.min(100, Number(targetPct))}%"></span></span></span>`;
-
-          const prevDisplayName = prevOpt ? getLineOptionDisplayName(prevOpt.name, tboCandidates) : '';
-          const prevCell = isFirst
-            ? `<span class="muted">—</span>`
-            : `<span title="${escapeHtml(prevOpt.name)}"><b>#${targetRank - 1}</b> ${escapeHtml(prevDisplayName)} · <b>${prevOpt.votes.toLocaleString()}</b></span><span class="sub">${pctOf(prevOpt.votes)}%（总票 ${totalVotes.toLocaleString()}）</span>`;
-
-          const baseline = findBaseline(snaps, compareMode, (s) => s.recordedAt);
-          const baseOpt = baseline.snap?.options?.find((o) => o.id === targetOpt.id) || null;
-          let deltaCell = `<span class="muted">${escapeHtml(baseline.label)}</span>`;
-          if (baseOpt) {
-            deltaCell = `Δ ${fmtDelta(targetOpt.votes - baseOpt.votes)}`;
-          }
-
-          const firstDisplayName = getLineOptionDisplayName(firstOpt.name, tboCandidates);
-          const firstCell = `<span title="${escapeHtml(firstOpt.name)}">${escapeHtml(firstDisplayName)}</span><span class="sub">${firstOpt.votes.toLocaleString()} · ${pctOf(firstOpt.votes)}%</span>`;
-
-          return `<tr><td class="cell-primary" data-label="奖项 / 目标">${titleCell}</td><td data-label="距前一名差距"><div>${gapCell}</div></td><td data-label="目标当前"><div>${targetCell}</div></td><td data-label="目标前一名"><div>${prevCell}</div></td><td data-label="${deltaLabel}"><div>${deltaCell}</div></td><td data-label="第一名"><div>${firstCell}</div></td></tr>`;
-        }).join('');
-
-        return `
-          <div class="section">
-            <div class="section-head">
-              <div>
-                <span class="section-title">LINE TODAY 投票（8 个目标奖项）</span>
-                <span class="section-meta">
-                  已关联全部 8 项 · 快照 ${maxSnaps} 条
-                </span>
-              </div>
-              <select id="sel-line-award">${filterOpts}</select>
-            </div>
-            ${store.errors?.line ? `<div class="err">最近一次后台抓取 LINE 异常（当前展示上次成功快照）：${escapeHtml(store.errors.line)}</div>` : ''}
-            ${hasAnyLineData ? `
-              <div class="table-wrap">
-                <table class="line-table">
-                  <thead>
-                    <tr>
-                      <th>奖项 / 目标</th>
-                      <th>距前一名差距</th>
-                      <th>目标当前</th>
-                      <th>目标前一名</th>
-                      <th>${deltaLabel}</th>
-                      <th>第一名</th>
-                    </tr>
-                  </thead>
-                  <tbody>${tbodyHtml}</tbody>
-                </table>
-              </div>
-            ` : `<div class="muted" style="padding:12px 0;">暂无 LINE 快照数据</div>`}
-          </div>
-        `;
-      }
-
       function matchLineOption(candidate, lineOptions) {
         if (!Array.isArray(lineOptions) || !lineOptions.length) return null;
         const rawNames = typeof candidate === 'string'
           ? [candidate]
           : [candidate?.name, candidate?.nameTh].filter(Boolean);
 
-        // 1. 完整归一化精确或包含匹配（英文名 & 泰文名）
         for (const raw of rawNames) {
           const targetNorm = normName(raw);
           if (!targetNorm) continue;
@@ -663,7 +848,6 @@
           if (hit) return hit;
         }
 
-        // 2. 分词匹配（兼容 "Lina - Lalina Schuett"、"Lina Lalina / Mew Natcha" 等格式）
         for (const raw of rawNames) {
           const tokens = String(raw)
             .split(/[\s\-/()·,:：]+/)
@@ -684,6 +868,370 @@
         return null;
       }
 
+      // 兼容旧快照：如果 row.next 不存在，直接从 row.allCandidates 推算后一名与领先差
+      function resolveTboNext(r) {
+        if (r.next) return { next: r.next, leadGap: r.leadGap ?? (r.target.total - r.next.total) };
+        if (Array.isArray(r.allCandidates) && r.target) {
+          const idx = r.allCandidates.findIndex((c) => c.isTarget || c.id === r.candidateId);
+          if (idx !== -1 && idx + 1 < r.allCandidates.length) {
+            const nxt = r.allCandidates[idx + 1];
+            return { next: { ...nxt, rank: idx + 2 }, leadGap: r.target.total - nxt.total };
+          }
+        }
+        return { next: null, leadGap: null };
+      }
+
+      function renderTboSection() {
+        const snaps = store.tbo;
+        const latest = snaps[snaps.length - 1] || null;
+        const baseline = findBaseline(snaps, deltaWin, (s) => s.talliedThrough || s.recordedAt);
+        const baseMap = new Map();
+        if (baseline.snap?.rows) baseline.snap.rows.forEach((br) => baseMap.set(br.category, br));
+
+        const filterOpts = [
+          `<option value="ALL" ${tboFilter === 'ALL' ? 'selected' : ''}>全部 8 项</option>`,
+          ...TARGET_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${tboFilter === aw.category ? 'selected' : ''}>${escapeHtml(aw.awardName)}</option>`)
+        ].join('');
+
+        const rows = latest ? latest.rows.filter((r) => tboFilter === 'ALL' || r.category === tboFilter) : [];
+
+        // 桌面端 6 列：奖项/目标、目标当前（高亮）、增量 Δ、追赶/领先差距、前一名/后一名、第一名
+        const deskTbody = rows.map((r) => {
+          const titleCell = `<span class="award-name">${escapeHtml(r.awardName)}</span><span class="target-sub">${escapeHtml(r.targetLabel)}</span>`;
+          if (r.dataIncomplete) {
+            return `<tr><td>${titleCell}</td><td colspan="5" class="muted">${escapeHtml(r.incompleteReason)}</td></tr>`;
+          }
+          const { firstPlace: first, target, previous: prev, gaps, isFirst } = r;
+          const { next, leadGap } = resolveTboNext(r);
+          const base = baseline.snap ? baseMap.get(r.category) : null;
+
+          const targetBox = `
+            <div class="target-box ${isFirst ? 'is-first' : ''}">
+              <div class="target-top">
+                <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${target.rank}/${target.totalCount}</span>
+                <span class="target-val">${fmtNum(target.total)}</span>
+              </div>
+              ${showDetail ? `<div class="target-subline">T ${fmtNum(target.tally, target.tallyMissing)} · F ${fmtNum(target.freeTally, target.freeTallyMissing)}</div>` : ''}
+            </div>
+          `;
+
+          let deltaCell = `<span class="muted">${escapeHtml(baseline.emptyLabel)}</span>`;
+          if (base?.target) {
+            const dTotal = target.total - base.target.total;
+            const dTally = target.tally - base.target.tally;
+            const dFree = target.freeTally - base.target.freeTally;
+            deltaCell = `${fmtDeltaPill(dTotal)}${showDetail ? `<div class="sub-muted">T ${dTally >= 0 ? '+' : ''}${dTally.toLocaleString()} / F ${dFree >= 0 ? '+' : ''}${dFree.toLocaleString()}</div>` : ''}`;
+          }
+
+          let gapCell = '';
+          if (isFirst) {
+            gapCell = next
+              ? `<span class="gap-chip-first">✓ 领先 +${leadGap.toLocaleString()}</span><div class="sub-muted">距后一名 #2</div>`
+              : `<span class="gap-chip-first">✓ 已第 1</span>`;
+          } else {
+            gapCell = `<div class="gap-num">-${gaps.totalGap.toLocaleString()}</div>`;
+            if (next) gapCell += `<div class="lead-sub">领先后名 +${leadGap.toLocaleString()}</div>`;
+          }
+
+          let oppCell = '';
+          if (!isFirst && prev) {
+            oppCell += `<div class="opp-line"><span class="opp-tag">前</span>#${prev.rank} ${escapeHtml(prev.name)} · <b>${fmtNum(prev.total)}</b></div>`;
+          }
+          if (next) {
+            oppCell += `<div class="opp-line ${!isFirst ? 'secondary' : ''}"><span class="opp-tag">后</span>#${next.rank} ${escapeHtml(next.name)} · <b>${fmtNum(next.total)}</b></div>`;
+          }
+          if (!oppCell) oppCell = '<span class="muted">—</span>';
+
+          const firstCell = `<div class="opp-line">${escapeHtml(first.name)}</div><div class="sub-muted">${fmtNum(first.total)}</div>`;
+
+          return `<tr><td>${titleCell}</td><td>${targetBox}</td><td>${deltaCell}</td><td>${gapCell}</td><td>${oppCell}</td><td>${firstCell}</td></tr>`;
+        }).join('');
+
+        // 手机端紧凑 2×2 卡片
+        const mobCards = rows.map((r) => {
+          if (r.dataIncomplete) {
+            return `<div class="m-award-card"><div class="m-card-title">${escapeHtml(r.awardName)}</div><div class="m-card-sub">${escapeHtml(r.incompleteReason)}</div></div>`;
+          }
+          const { firstPlace: first, target, previous: prev, gaps, isFirst } = r;
+          const { next, leadGap } = resolveTboNext(r);
+          const base = baseline.snap ? baseMap.get(r.category) : null;
+          const deltaHtml = base?.target
+            ? fmtDeltaPill(target.total - base.target.total)
+            : `<span class="muted" style="font-size:11px;">${escapeHtml(baseline.emptyLabel)}</span>`;
+
+          return `
+            <div class="m-award-card ${isFirst ? 'is-first' : ''}">
+              <div class="m-card-head">
+                <div style="min-width:0;">
+                  <div class="m-card-title">${escapeHtml(r.awardName)}</div>
+                  <div class="m-card-sub">${escapeHtml(r.targetLabel)}</div>
+                </div>
+                <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${target.rank}/${target.totalCount}</span>
+              </div>
+              <div class="m-grid-2">
+                <div class="m-box ${isFirst ? 'first-hl' : 'target-hl'}">
+                  <div class="m-box-label">${isFirst ? '目标总票（领先）' : '目标总票'}</div>
+                  <div class="m-box-val">${fmtNum(target.total)}</div>
+                  ${showDetail ? `<div class="m-box-sub">T ${fmtNum(target.tally)} / F ${fmtNum(target.freeTally)}</div>` : ''}
+                </div>
+                <div class="m-box">
+                  <div class="m-box-label">${isFirst ? '领先优势' : '追赶差距'} / ${escapeHtml(baseline.headerLabel)}</div>
+                  <div class="m-box-val">
+                    ${isFirst
+                      ? (next ? `<span style="color:#15803d;">+${leadGap.toLocaleString()}</span>` : `<span style="color:#15803d;">✓ 第1</span>`)
+                      : `<span style="color:#dc2626;">-${gaps.totalGap.toLocaleString()}</span>`}
+                    ${deltaHtml}
+                  </div>
+                  ${!isFirst && next ? `<div class="m-box-sub" style="color:#15803d;font-weight:600;">领先后名 +${leadGap.toLocaleString()}</div>` : ''}
+                </div>
+              </div>
+              <div class="m-opps">
+                ${!isFirst && prev ? `<div class="m-opp-row"><span>前一名 #${prev.rank}</span><span class="m-opp-val">${escapeHtml(prev.name)} · ${fmtNum(prev.total)}</span></div>` : ''}
+                ${next ? `<div class="m-opp-row"><span>后一名 #${next.rank}</span><span class="m-opp-val">${escapeHtml(next.name)} · ${fmtNum(next.total)}</span></div>` : ''}
+                ${target.rank > 2 ? `<div class="m-opp-row"><span>第一名</span><span class="m-opp-val">${escapeHtml(first.name)} · ${fmtNum(first.total)}</span></div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="mod-card mod-tbo">
+            <div class="mod-head">
+              <div class="mod-title-wrap">
+                <span class="badge-platform badge-tbo">TBO 官网</span>
+                <span class="mod-title">TBO Awards（8 个目标奖项）</span>
+                <span class="mod-meta">v<b>${escapeHtml(String(latest?.version ?? '-'))}</b> · 截止 <b>${escapeHtml(fmtDateTime(latest?.talliedThrough))}</b> · 快照 ${snaps.length} 条</span>
+              </div>
+              <div class="head-right">
+                <label class="chk-wrap"><input id="chk-detail" type="checkbox" ${showDetail ? 'checked' : ''} /><span>Tally/Free 明细</span></label>
+                <select id="sel-tbo-cat">${filterOpts}</select>
+              </div>
+            </div>
+            ${store.errors?.tbo ? `<div class="err">最近一次后台抓取 TBO 异常（当前展示上次成功快照）：${escapeHtml(store.errors.tbo)}</div>` : ''}
+            ${latest ? `
+              <div class="desktop-only">
+                <table class="desk-table">
+                  <thead>
+                    <tr>
+                      <th>奖项 / 目标</th>
+                      <th>目标当前（高亮）</th>
+                      <th>增量 Δ（${escapeHtml(baseline.headerLabel)}）</th>
+                      <th>追赶 / 领先差距</th>
+                      <th>前一名 / 后一名</th>
+                      <th>第一名</th>
+                    </tr>
+                  </thead>
+                  <tbody>${deskTbody}</tbody>
+                </table>
+              </div>
+              <div class="mobile-only m-list">${mobCards}</div>
+            ` : `<div class="empty-msg">暂无 TBO 快照数据</div>`}
+          </div>
+        `;
+      }
+
+      function renderLineSection() {
+        const latestTbo = store.tbo[store.tbo.length - 1] || null;
+        const filterOpts = [
+          `<option value="ALL" ${lineFilter === 'ALL' ? 'selected' : ''}>全部 8 项</option>`,
+          ...TARGET_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${lineFilter === aw.category ? 'selected' : ''}>${escapeHtml(aw.awardName)}</option>`)
+        ].join('');
+
+        const awards = TARGET_AWARDS.filter((aw) => lineFilter === 'ALL' || aw.category === lineFilter);
+        const allSnapCounts = TARGET_AWARDS.map((aw) => getLineSnapsForAward(aw).length);
+        const maxSnaps = Math.max(0, ...allSnapCounts);
+        const hasAnyLineData = maxSnaps > 0;
+
+        // 取有数据的第一个 poll 的基准标签展示在表头
+        const refAward = TARGET_AWARDS.find((aw) => getLineSnapsForAward(aw).length >= 2) || TARGET_AWARDS[0];
+        const headerBase = findBaseline(getLineSnapsForAward(refAward), deltaWin, (s) => s.recordedAt);
+
+        const parsedRows = awards.map((aw) => {
+          const pollId = aw.lineEntityId;
+          const linePageUrl = `https://today.line.me/th/v3/poll/${pollId}`;
+          const snaps = getLineSnapsForAward(aw);
+          const latest = snaps[snaps.length - 1] || null;
+          if (!latest || !Array.isArray(latest.options) || !latest.options.length) {
+            return { aw, linePageUrl, error: store.errors?.linePolls?.[pollId] || '暂无 LINE 快照数据' };
+          }
+
+          const tboRow = latestTbo?.rows?.find((r) => r.category === aw.category) || null;
+          const tboCandidates = Array.isArray(tboRow?.allCandidates) ? tboRow.allCandidates : [];
+
+          let targetIdx = latest.options.findIndex((o) => matchTboCandidateForLineOption(o.name, tboCandidates)?.isTarget);
+          if (targetIdx === -1) {
+            const tboTargetCand = tboCandidates.find((c) => c.isTarget);
+            const fallbackHit = matchLineOption({ name: aw.targetLabel, nameTh: tboTargetCand?.nameTh || '' }, latest.options);
+            if (fallbackHit) targetIdx = latest.options.findIndex((o) => o.id === fallbackHit.id);
+          }
+          if (targetIdx === -1) {
+            return { aw, linePageUrl, error: '未在 LINE 选项中匹配到目标候选人' };
+          }
+
+          const totalVotes = latest.totalVotes || 0;
+          const pctOf = (v) => (totalVotes > 0 ? ((v / totalVotes) * 100).toFixed(2) : '0.00');
+          const targetOpt = latest.options[targetIdx];
+          const targetRank = targetIdx + 1;
+          const isFirst = targetRank === 1;
+          const prevOpt = !isFirst ? latest.options[targetIdx - 1] : null;
+          const nextOpt = targetIdx + 1 < latest.options.length ? latest.options[targetIdx + 1] : null;
+          const firstOpt = latest.options[0];
+          const baseline = findBaseline(snaps, deltaWin, (s) => s.recordedAt);
+          const baseOpt = baseline.snap?.options?.find((o) => o.id === targetOpt.id) || null;
+
+          return {
+            aw,
+            linePageUrl,
+            tboCandidates,
+            totalVotes,
+            totalCount: latest.options.length,
+            pctOf,
+            targetOpt,
+            targetRank,
+            isFirst,
+            prevOpt,
+            nextOpt,
+            firstOpt,
+            gapPrev: prevOpt ? prevOpt.votes - targetOpt.votes : 0,
+            leadGap: nextOpt ? targetOpt.votes - nextOpt.votes : null,
+            baseline,
+            deltaVal: baseOpt ? targetOpt.votes - baseOpt.votes : null
+          };
+        });
+
+        // 桌面端 6 列：奖项/目标、目标当前（高亮）、增量 Δ、追赶/领先差距、前一名/后一名、第一名
+        const deskTbody = parsedRows.map((item) => {
+          const titleCell = `<span class="award-name">${escapeHtml(item.aw.awardName)}</span><span class="target-sub">${escapeHtml(item.aw.targetLabel)} · <a class="poll-link" href="${item.linePageUrl}" target="_blank" rel="noopener">投票页↗</a></span>`;
+          if (item.error) {
+            return `<tr><td>${titleCell}</td><td colspan="5" class="muted">${escapeHtml(item.error)}</td></tr>`;
+          }
+          const { tboCandidates, pctOf, targetOpt, targetRank, totalCount, isFirst, prevOpt, nextOpt, firstOpt, gapPrev, leadGap, baseline, deltaVal } = item;
+          const tPct = pctOf(targetOpt.votes);
+
+          const targetBox = `
+            <div class="target-box ${isFirst ? 'is-first' : ''}">
+              <div class="target-top">
+                <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${targetRank}/${totalCount}</span>
+                <span class="target-val">${targetOpt.votes.toLocaleString()}</span>
+              </div>
+              <div class="target-subline">${tPct}%<span class="bar-bg"><span class="bar-fill" style="width:${Math.min(100, Number(tPct))}%"></span></span></div>
+            </div>
+          `;
+
+          const deltaCell = deltaVal !== null
+            ? fmtDeltaPill(deltaVal)
+            : `<span class="muted">${escapeHtml(baseline.emptyLabel)}</span>`;
+
+          let gapCell = '';
+          if (isFirst) {
+            gapCell = nextOpt
+              ? `<span class="gap-chip-first">✓ 领先 +${leadGap.toLocaleString()}</span><div class="sub-muted">距后一名 #2</div>`
+              : `<span class="gap-chip-first">✓ 已第 1</span>`;
+          } else {
+            gapCell = `<div class="gap-num">-${gapPrev.toLocaleString()}</div>`;
+            if (nextOpt) gapCell += `<div class="lead-sub">领先后名 +${leadGap.toLocaleString()}</div>`;
+          }
+
+          let oppCell = '';
+          if (!isFirst && prevOpt) {
+            const pName = getLineOptionDisplayName(prevOpt.name, tboCandidates);
+            oppCell += `<div class="opp-line" title="${escapeHtml(prevOpt.name)}"><span class="opp-tag">前</span>#${targetRank - 1} ${escapeHtml(pName)} · <b>${prevOpt.votes.toLocaleString()}</b></div>`;
+          }
+          if (nextOpt) {
+            const nName = getLineOptionDisplayName(nextOpt.name, tboCandidates);
+            oppCell += `<div class="opp-line ${!isFirst ? 'secondary' : ''}" title="${escapeHtml(nextOpt.name)}"><span class="opp-tag">后</span>#${targetRank + 1} ${escapeHtml(nName)} · <b>${nextOpt.votes.toLocaleString()}</b></div>`;
+          }
+          if (!oppCell) oppCell = '<span class="muted">—</span>';
+
+          const fName = getLineOptionDisplayName(firstOpt.name, tboCandidates);
+          const firstCell = `<div class="opp-line" title="${escapeHtml(firstOpt.name)}">${escapeHtml(fName)}</div><div class="sub-muted">${firstOpt.votes.toLocaleString()} · ${pctOf(firstOpt.votes)}%</div>`;
+
+          return `<tr><td>${titleCell}</td><td>${targetBox}</td><td>${deltaCell}</td><td>${gapCell}</td><td>${oppCell}</td><td>${firstCell}</td></tr>`;
+        }).join('');
+
+        // 手机端紧凑 2×2 卡片
+        const mobCards = parsedRows.map((item) => {
+          if (item.error) {
+            return `<div class="m-award-card line-card"><div class="m-card-title">${escapeHtml(item.aw.awardName)}</div><div class="m-card-sub">${escapeHtml(item.error)}</div></div>`;
+          }
+          const { aw, linePageUrl, tboCandidates, pctOf, targetOpt, targetRank, totalCount, isFirst, prevOpt, nextOpt, firstOpt, gapPrev, leadGap, baseline, deltaVal } = item;
+          const deltaHtml = deltaVal !== null
+            ? fmtDeltaPill(deltaVal)
+            : `<span class="muted" style="font-size:11px;">${escapeHtml(baseline.emptyLabel)}</span>`;
+          const pName = prevOpt ? getLineOptionDisplayName(prevOpt.name, tboCandidates) : '';
+          const nName = nextOpt ? getLineOptionDisplayName(nextOpt.name, tboCandidates) : '';
+          const fName = getLineOptionDisplayName(firstOpt.name, tboCandidates);
+
+          return `
+            <div class="m-award-card line-card ${isFirst ? 'is-first' : ''}">
+              <div class="m-card-head">
+                <div style="min-width:0;">
+                  <div class="m-card-title">${escapeHtml(aw.awardName)}</div>
+                  <div class="m-card-sub">${escapeHtml(aw.targetLabel)} · <a class="poll-link" href="${linePageUrl}" target="_blank" rel="noopener">投票页↗</a></div>
+                </div>
+                <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${targetRank}/${totalCount}</span>
+              </div>
+              <div class="m-grid-2">
+                <div class="m-box ${isFirst ? 'first-hl' : 'target-hl'}">
+                  <div class="m-box-label">LINE 目标票数</div>
+                  <div class="m-box-val">${targetOpt.votes.toLocaleString()}</div>
+                  <div class="m-box-sub">${pctOf(targetOpt.votes)}%</div>
+                </div>
+                <div class="m-box">
+                  <div class="m-box-label">${isFirst ? '领先优势' : '追赶差距'} / ${escapeHtml(baseline.headerLabel)}</div>
+                  <div class="m-box-val">
+                    ${isFirst
+                      ? (nextOpt ? `<span style="color:#15803d;">+${leadGap.toLocaleString()}</span>` : `<span style="color:#15803d;">✓ 第1</span>`)
+                      : `<span style="color:#dc2626;">-${gapPrev.toLocaleString()}</span>`}
+                    ${deltaHtml}
+                  </div>
+                  ${!isFirst && nextOpt ? `<div class="m-box-sub" style="color:#15803d;font-weight:600;">领先后名 +${leadGap.toLocaleString()}</div>` : ''}
+                </div>
+              </div>
+              <div class="m-opps">
+                ${!isFirst && prevOpt ? `<div class="m-opp-row"><span>前一名 #${targetRank - 1}</span><span class="m-opp-val">${escapeHtml(pName)} · ${prevOpt.votes.toLocaleString()}</span></div>` : ''}
+                ${nextOpt ? `<div class="m-opp-row"><span>后一名 #${targetRank + 1}</span><span class="m-opp-val">${escapeHtml(nName)} · ${nextOpt.votes.toLocaleString()}</span></div>` : ''}
+                ${targetRank > 2 ? `<div class="m-opp-row"><span>第一名</span><span class="m-opp-val">${escapeHtml(fName)} · ${firstOpt.votes.toLocaleString()}</span></div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="mod-card mod-line">
+            <div class="mod-head">
+              <div class="mod-title-wrap">
+                <span class="badge-platform badge-line">LINE TODAY</span>
+                <span class="mod-title">LINE TODAY 投票（8 个目标奖项）</span>
+                <span class="mod-meta">已关联全部 8 项 · 快照 ${maxSnaps} 条</span>
+              </div>
+              <div class="head-right">
+                <select id="sel-line-award">${filterOpts}</select>
+              </div>
+            </div>
+            ${store.errors?.line ? `<div class="err">最近一次后台抓取 LINE 异常（当前展示上次成功快照）：${escapeHtml(store.errors.line)}</div>` : ''}
+            ${hasAnyLineData ? `
+              <div class="desktop-only">
+                <table class="desk-table">
+                  <thead>
+                    <tr>
+                      <th>奖项 / 目标</th>
+                      <th>目标当前（高亮）</th>
+                      <th>增量 Δ（${escapeHtml(headerBase.headerLabel)}）</th>
+                      <th>追赶 / 领先差距</th>
+                      <th>前一名 / 后一名</th>
+                      <th>第一名</th>
+                    </tr>
+                  </thead>
+                  <tbody>${deskTbody}</tbody>
+                </table>
+              </div>
+              <div class="mobile-only m-list">${mobCards}</div>
+            ` : `<div class="empty-msg">暂无 LINE 快照数据</div>`}
+          </div>
+        `;
+      }
+
       function renderWeightedSection() {
         const latestTbo = store.tbo[store.tbo.length - 1] || null;
         const awardMeta = TARGET_AWARDS.find((a) => a.category === weightedCategory) || TARGET_AWARDS[3];
@@ -693,8 +1241,7 @@
         const hasLineBound = Boolean(awardMeta.lineEntityId);
 
         const awardOpts = TARGET_AWARDS.map((aw) => {
-          const suffix = aw.lineEntityId ? '（已关联 LINE）' : '（仅官网）';
-          return `<option value="${escapeHtml(aw.category)}" ${aw.category === awardMeta.category ? 'selected' : ''}>${escapeHtml(aw.awardName)} | ${escapeHtml(aw.targetLabel)} ${suffix}</option>`;
+          return `<option value="${escapeHtml(aw.category)}" ${aw.category === awardMeta.category ? 'selected' : ''}>${escapeHtml(aw.awardName)} | ${escapeHtml(aw.targetLabel)}</option>`;
         }).join('');
 
         let allItems = [];
@@ -747,63 +1294,59 @@
           const tboW = (it.tboWeighted / maxScore) * 100;
           const lineW = (it.lineWeighted / maxScore) * 100;
           return `
-            <div class="stack-row ${it.isTarget ? 'is-target' : ''}">
-              <div class="stack-name" title="${escapeHtml(it.name)}">${idx + 1}. ${escapeHtml(it.name)}</div>
+            <div class="stack-item ${it.isTarget ? 'is-target' : ''}">
+              <div class="stack-head">
+                <span class="stack-name">${it.isTarget ? '★ ' : ''}${idx + 1}. ${escapeHtml(it.name)}</span>
+                <span class="stack-total">${it.totalScore.toFixed(2)}%</span>
+              </div>
               <div class="stack-track">
                 ${tboW > 0 ? `<div class="stack-seg seg-tbo" style="width:${tboW.toFixed(2)}%">${tboW >= 11 ? it.tboWeighted.toFixed(2) : ''}</div>` : ''}
                 ${lineW > 0 ? `<div class="stack-seg seg-line" style="width:${lineW.toFixed(2)}%">${lineW >= 11 ? it.lineWeighted.toFixed(2) : ''}</div>` : ''}
               </div>
-              <div class="stack-total">${it.totalScore.toFixed(2)}%</div>
             </div>
           `;
         }).join('');
 
         return `
-          <div class="section">
-            <div class="section-head">
-              <div>
-                <span class="section-title">50:50 加权总分榜 · ${escapeHtml(awardMeta.awardName)}</span>
-                <span class="section-meta">
-                  截止 <b>${escapeHtml(fmtShortDateTime(latestTbo?.talliedThrough))}</b>
-                  ${allItems.length ? ` · 显示前 ${displayItems.length} / 共 ${allItems.length} 名` : ''}
-                </span>
+          <div class="mod-card mod-weighted">
+            <div class="mod-head">
+              <div class="mod-title-wrap">
+                <span class="badge-platform badge-weighted">50:50 综合</span>
+                <span class="mod-title">50:50 加权总分榜 · ${escapeHtml(awardMeta.awardName)}</span>
+                <span class="mod-meta">截止 <b>${escapeHtml(fmtDateTime(latestTbo?.talliedThrough))}</b>${allItems.length ? ` · 显示前 ${displayItems.length}/${allItems.length} 名` : ''}</span>
               </div>
               <div class="head-right">
-                ${canToggleWeighted ? `<button id="btn-toggle-weighted" class="btn-mini">${showAllWeighted ? '收起至目标后一名' : '展开全部'}</button>` : ''}
+                ${canToggleWeighted ? `<button id="btn-toggle-weighted" class="btn btn-mini">${showAllWeighted ? '收起至目标后一名' : '展开全部'}</button>` : ''}
                 <select id="sel-weighted-cat">${awardOpts}</select>
               </div>
             </div>
 
-            ${!hasLineBound ? `<div class="notice">该奖项暂未绑定 LINE TODAY 投票链接，当前仅计入官网×50%得分。</div>` : ''}
-
             ${displayItems.length ? `
-              <div class="table-wrap">
-                <table class="weighted-table">
-                  <thead>
-                    <tr>
-                      <th>排名 / 入围候选</th>
-                      <th class="num">官网(%)</th>
-                      <th class="num">LINE(%)</th>
-                      <th class="num">官网×50%</th>
-                      <th class="num">LINE×50%</th>
-                      <th class="num">总得分(%)</th>
-                    </tr>
-                  </thead>
-                  <tbody>${tableRowsHtml}</tbody>
-                </table>
-              </div>
+              <table class="desk-table weighted-desk-table">
+                <thead>
+                  <tr>
+                    <th>排名 / 入围候选</th>
+                    <th class="num">官网(%)</th>
+                    <th class="num">LINE(%)</th>
+                    <th class="num">官网×50%</th>
+                    <th class="num">LINE×50%</th>
+                    <th class="num">总得分(%)</th>
+                  </tr>
+                </thead>
+                <tbody>${tableRowsHtml}</tbody>
+              </table>
 
               <div class="weighted-chart-box">
                 <div class="chart-header">
                   <span class="chart-title">50:50 加权总分对比</span>
                   <div class="chart-legend">
                     <span class="legend-item"><span class="legend-dot dot-tbo"></span>官网 (50%)</span>
-                    <span class="legend-item"><span class="legend-dot dot-line"></span>LINE TODAY (50%)</span>
+                    <span class="legend-item"><span class="legend-dot dot-line"></span>LINE (50%)</span>
                   </div>
                 </div>
                 <div>${barsHtml}</div>
               </div>
-            ` : `<div class="muted" style="padding:14px 0;">暂无加权数据</div>`}
+            ` : `<div class="empty-msg">暂无加权数据</div>`}
           </div>
         `;
       }
@@ -821,31 +1364,43 @@
           bodyHtml = renderWeightedSection();
         }
 
+        const winBtns = DELTA_WINDOWS.map((w) =>
+          `<button class="${deltaWin === w.key ? 'active' : ''}" data-win="${w.key}">${w.label}</button>`
+        ).join('');
+
+        const unofficialBanner = isUnofficialOrigin()
+          ? `<div class="unofficial-banner"><b>⚠️ 非官方地址警示：</b>当前并非官方发布地址（<code>sonde111.github.io/Lalinett-VoteBoard</code>）。本工具为免费公开数据看板，<b>ONLY4Lena&amp;Lalinett</b>，如遇付费购买或他用请举报 <b>@SoNET_TO</b>！</div>`
+          : '';
+
         app.innerHTML = `
-          <div class="panel">
-            <div class="header">
+          <div class="page">
+            ${unofficialBanner}
+            <div class="top-bar">
               <div>
-                <h1 class="title">Lalinett-VoteBoard · TBO & LINE 监控面板</h1>
-                <div class="meta">
-                  后台定时更新（GitHub Actions） · 数据更新时间 <b>${escapeHtml(fmtShortDateTime(store.updatedAt))}</b>
-                </div>
+                <h1 class="site-title">Lalinett-VoteBoard · TBO & LINE 监控面板</h1>
+                <div class="site-meta">GitHub Actions 自动更新 · 最近更新 <b>${escapeHtml(fmtDateTime(store.updatedAt))}</b>（本地时间）</div>
               </div>
               <div class="controls">
-                <div class="seg">
-                  <button class="${activeTab === 'ALL' ? 'active' : ''}" data-tab="ALL">全部</button>
-                  <button class="${activeTab === 'TBO' ? 'active' : ''}" data-tab="TBO">TBO</button>
-                  <button class="${activeTab === 'LINE' ? 'active' : ''}" data-tab="LINE">LINE</button>
-                  <button class="${activeTab === 'WEIGHTED' ? 'active' : ''}" data-tab="WEIGHTED">50:50 加权</button>
+                <div class="ctrl-group">
+                  <div class="seg">
+                    <button class="${activeTab === 'ALL' ? 'active' : ''}" data-tab="ALL">全部</button>
+                    <button class="${activeTab === 'TBO' ? 'active' : ''}" data-tab="TBO">TBO</button>
+                    <button class="${activeTab === 'LINE' ? 'active' : ''}" data-tab="LINE">LINE</button>
+                    <button class="${activeTab === 'WEIGHTED' ? 'active' : ''}" data-tab="WEIGHTED">50:50</button>
+                  </div>
                 </div>
-                <div class="seg">
-                  <button class="${compareMode === 'PREV' ? 'active' : ''}" data-cmp="PREV">较上一时段</button>
-                  <button class="${compareMode === 'YESTERDAY_HOUR' ? 'active' : ''}" data-cmp="YESTERDAY_HOUR">较昨天同时</button>
+                <div class="ctrl-group">
+                  <span class="ctrl-label">增长口径</span>
+                  <div class="seg">${winBtns}</div>
                 </div>
-                <button id="btn-refresh">${isLoading ? '读取中...' : '刷新页面数据'}</button>
+                <button id="btn-refresh" class="btn">${isLoading ? '读取中...' : '刷新'}</button>
               </div>
             </div>
-            ${loadError ? `<div class="err">数据加载失败：${escapeHtml(loadError)}</div>` : ''}
+            ${loadError ? `<div class="err" style="margin:0 0 10px 0;">数据加载失败：${escapeHtml(loadError)}</div>` : ''}
             ${bodyHtml}
+            <div class="origin-footer">
+              <b>ONLY4Lena&amp;Lalinett</b> · 免费公开数据监控看板 · 如遇付费购买或他用请举报 <b>@SoNET_TO</b>
+            </div>
           </div>
         `;
 
@@ -855,13 +1410,17 @@
             renderUI();
           });
         });
-        document.querySelectorAll('[data-cmp]').forEach((btn) => {
+        document.querySelectorAll('[data-win]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            compareMode = btn.getAttribute('data-cmp') || 'PREV';
+            deltaWin = btn.getAttribute('data-win') || 'TODAY';
             renderUI();
           });
         });
         document.getElementById('btn-refresh')?.addEventListener('click', loadData);
+        document.getElementById('chk-detail')?.addEventListener('change', (e) => {
+          showDetail = Boolean(e.target.checked);
+          renderUI();
+        });
         document.getElementById('sel-tbo-cat')?.addEventListener('change', (e) => {
           tboFilter = e.target.value || 'ALL';
           renderUI();
@@ -881,6 +1440,7 @@
         });
       }
 
+      initWatermarkGuard();
       renderUI();
       loadData();
     })();

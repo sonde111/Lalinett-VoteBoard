@@ -675,10 +675,10 @@
       const OFFICIAL_HOSTS = ['sonde111.github.io'];
 
       const TARGET_AWARDS = [
-        { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lena - Lalina Schuett', lineEntityId: 'YarVNYB' },
+        { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lalina Schuett', lineEntityId: 'YarVNYB' },
         { id: 'award_2', awardName: 'Outstanding Thai Series on the Global Stage', category: 'voting.series.8', targetLabel: 'PLS Love', lineEntityId: '0M23E0z' },
         { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', targetLabel: 'Lena Lalina / Miu Natcha', lineEntityId: 'MLGrkM3' },
-        { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', targetLabel: 'Lena - Lalina Schuett', lineEntityId: 'MLGrk00' },
+        { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', targetLabel: 'Lalina Schuett', lineEntityId: 'MLGrk00' },
         { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', targetLabel: 'Her in frame', lineEntityId: 'vXJY8W3' },
         { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', targetLabel: 'Her in frame', lineEntityId: 'wJXNGq5' },
         { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' },
@@ -785,9 +785,10 @@
           .replace(/"/g, '&quot;');
       }
 
-      // 修正 TBO 官网接口拼写（Lina -> Lena，Mew Natcha / Mew - Natcha -> Miu）
+      // 修正 TBO 官网接口拼写（Lina/Lena - Lalina Schuett -> Lalina Schuett，Mew -> Miu）
       function fixDisplayName(str) {
         return String(str ?? '')
+          .replace(/\b(?:Lina|Lena)\s*-\s*Lalina Schuett\b/gi, 'Lalina Schuett')
           .replace(/\bLina Lalina\s*\/\s*Mew Natcha\b/gi, 'Lena Lalina / Miu Natcha')
           .replace(/\bMew\s*-\s*Natcha\b/gi, 'Miu - Natcha')
           .replace(/\bMew Natcha\b/gi, 'Miu Natcha')

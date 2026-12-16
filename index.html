@@ -702,7 +702,7 @@
       let deltaWin = 'TODAY'; // TODAY | H2 | H5 | H8 | H24
       let tboFilter = 'ALL';
       let lineFilter = 'ALL';
-      let weightedCategory = 'voting.series.6';
+      let weightedCategory = 'ALL';
       let showDetail = false;
       let showAllWeighted = false;
       let toastDismissed = false;
@@ -1433,17 +1433,11 @@
         `;
       }
 
-      function renderWeightedSection() {
-        const latestTbo = store.tbo[store.tbo.length - 1] || null;
-        const awardMeta = TARGET_AWARDS.find((a) => a.category === weightedCategory) || TARGET_AWARDS[3];
-        const lineSnaps = getLineSnapsForAward(awardMeta);
+      function computeWeightedAward(aw, latestTbo) {
+        const lineSnaps = getLineSnapsForAward(aw);
         const latestLine = lineSnaps[lineSnaps.length - 1] || null;
-        const awardRow = latestTbo?.rows?.find((r) => r.category === awardMeta.category) || null;
-        const hasLineBound = Boolean(awardMeta.lineEntityId);
-
-        const awardOpts = TARGET_AWARDS.map((aw) => {
-          return `<option value="${escapeHtml(aw.category)}" ${aw.category === awardMeta.category ? 'selected' : ''}>${escapeHtml(aw.awardName)} | ${escapeHtml(aw.targetLabel)}</option>`;
-        }).join('');
+        const awardRow = latestTbo?.rows?.find((r) => r.category === aw.category) || null;
+        const hasLineBound = Boolean(aw.lineEntityId);
 
         let allItems = [];
         if (awardRow && Array.isArray(awardRow.allCandidates) && awardRow.allCandidates.length > 0) {
@@ -1469,8 +1463,148 @@
             };
           });
         }
-
         allItems.sort((a, b) => b.totalScore - a.totalScore);
+        const targetIdx = allItems.findIndex((x) => x.isTarget);
+        const target = targetIdx !== -1 ? allItems[targetIdx] : null;
+        const rank = targetIdx !== -1 ? targetIdx + 1 : null;
+        const isFirst = rank === 1;
+        const prev = targetIdx > 0 ? allItems[targetIdx - 1] : null;
+        const next = targetIdx !== -1 && targetIdx + 1 < allItems.length ? allItems[targetIdx + 1] : null;
+        const first = allItems[0] || null;
+        return { aw, allItems, target, rank, isFirst, prev, next, first };
+      }
+
+      function renderWeightedSection() {
+        const latestTbo = store.tbo[store.tbo.length - 1] || null;
+        const awardOpts = [
+          `<option value="ALL" ${weightedCategory === 'ALL' ? 'selected' : ''}>全部 8 项</option>`,
+          ...TARGET_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${aw.category === weightedCategory ? 'selected' : ''}>${escapeHtml(aw.awardName)} | ${escapeHtml(aw.targetLabel)}</option>`)
+        ].join('');
+
+        // 全部 8 项总览视图（与上方 TBO / LINE 风格一致）
+        if (weightedCategory === 'ALL') {
+          const computed = TARGET_AWARDS.map((aw) => computeWeightedAward(aw, latestTbo));
+          const hasAny = computed.some((x) => x.target);
+
+          const deskTbody = computed.map((item) => {
+            const { aw, allItems, target, rank, isFirst, prev, next, first } = item;
+            const titleCell = `
+              <span class="award-name">${escapeHtml(aw.awardName)}</span>
+              <span class="target-sub">${escapeHtml(aw.targetLabel)} · <a href="#" class="poll-link" data-weighted-drill="${escapeHtml(aw.category)}" style="color:#4f46e5;">看全榜 ▸</a></span>
+            `;
+            if (!target) {
+              return `<tr><td>${titleCell}</td><td colspan="5" class="muted">暂无加权数据</td></tr>`;
+            }
+            const targetBox = `
+              <div class="target-box ${isFirst ? 'is-first' : ''}">
+                <div class="target-top">
+                  <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${rank}/${allItems.length}</span>
+                  <span class="target-val">${target.totalScore.toFixed(2)}%</span>
+                </div>
+                <div class="target-subline">官网 ${target.tboWeighted.toFixed(2)} + LINE ${target.hasLineVal ? target.lineWeighted.toFixed(2) : '—'}</div>
+              </div>
+            `;
+            const splitCell = `
+              <div class="opp-line">官网 <b>${target.tboPct.toFixed(2)}%</b> <span class="muted">(×50%=${target.tboWeighted.toFixed(2)})</span></div>
+              <div class="opp-line secondary">LINE <b>${target.hasLineVal ? target.linePct.toFixed(2) + '%' : '—'}</b> <span class="muted">(×50%=${target.hasLineVal ? target.lineWeighted.toFixed(2) : '—'})</span></div>
+            `;
+            let gapCell = '';
+            if (isFirst) {
+              gapCell = next
+                ? `<span class="gap-chip-first">✓ 领先 +${(target.totalScore - next.totalScore).toFixed(2)}%</span><div class="sub-muted">距后一名 #2</div>`
+                : `<span class="gap-chip-first">✓ 已第 1</span>`;
+            } else {
+              gapCell = `<div class="gap-num">-${(prev.totalScore - target.totalScore).toFixed(2)}%</div>`;
+              if (next) gapCell += `<div class="lead-sub">领先后名 +${(target.totalScore - next.totalScore).toFixed(2)}%</div>`;
+            }
+            let oppCell = '';
+            if (!isFirst && prev) {
+              oppCell += `<div class="opp-line"><span class="opp-tag">前</span>#${rank - 1} ${escapeHtml(prev.name)} · <b>${prev.totalScore.toFixed(2)}%</b></div>`;
+            }
+            if (next) {
+              oppCell += `<div class="opp-line ${!isFirst ? 'secondary' : ''}"><span class="opp-tag">后</span>#${rank + 1} ${escapeHtml(next.name)} · <b>${next.totalScore.toFixed(2)}%</b></div>`;
+            }
+            if (!oppCell) oppCell = '<span class="muted">—</span>';
+            const firstCell = `<div class="opp-line">${escapeHtml(first.name)}</div><div class="sub-muted">${first.totalScore.toFixed(2)}%</div>`;
+            return `<tr><td>${titleCell}</td><td>${targetBox}</td><td>${splitCell}</td><td>${gapCell}</td><td>${oppCell}</td><td>${firstCell}</td></tr>`;
+          }).join('');
+
+          const mobCards = computed.map((item) => {
+            const { aw, allItems, target, rank, isFirst, prev, next, first } = item;
+            if (!target) {
+              return `<div class="m-award-card" style="border-left-color:#6366f1;"><div class="m-card-title">${escapeHtml(aw.awardName)}</div><div class="m-card-sub">暂无加权数据</div></div>`;
+            }
+            return `
+              <div class="m-award-card ${isFirst ? 'is-first' : ''}" style="border-left-color:${isFirst ? '#16a34a' : '#6366f1'};">
+                <div class="m-card-head">
+                  <div style="min-width:0;">
+                    <div class="m-card-title">${escapeHtml(aw.awardName)}</div>
+                    <div class="m-card-sub">${escapeHtml(aw.targetLabel)} · <a href="#" class="poll-link" data-weighted-drill="${escapeHtml(aw.category)}" style="color:#4f46e5;">看全榜 ▸</a></div>
+                  </div>
+                  <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${rank}/${allItems.length}</span>
+                </div>
+                <div class="m-grid-2">
+                  <div class="m-box ${isFirst ? 'first-hl' : 'target-hl'}">
+                    <div class="m-box-label">50:50 综合总分</div>
+                    <div class="m-box-val">${target.totalScore.toFixed(2)}%</div>
+                    <div class="m-box-sub">官网 ${target.tboWeighted.toFixed(2)} + LINE ${target.hasLineVal ? target.lineWeighted.toFixed(2) : '—'}</div>
+                  </div>
+                  <div class="m-box">
+                    <div class="m-box-label">${isFirst ? '领先优势' : '追赶差距'}</div>
+                    <div class="m-box-val">
+                      ${isFirst
+                        ? (next ? `<span style="color:#15803d;">+${(target.totalScore - next.totalScore).toFixed(2)}%</span>` : `<span style="color:#15803d;">✓ 第1</span>`)
+                        : `<span style="color:#dc2626;">-${(prev.totalScore - target.totalScore).toFixed(2)}%</span>`}
+                    </div>
+                    ${!isFirst && next ? `<div class="m-box-sub" style="color:#15803d;font-weight:600;">领先后名 +${(target.totalScore - next.totalScore).toFixed(2)}%</div>` : ''}
+                  </div>
+                </div>
+                <div class="m-opps">
+                  ${!isFirst && prev ? `<div class="m-opp-row"><span>前一名 #${rank - 1}</span><span class="m-opp-val">${escapeHtml(prev.name)} · ${prev.totalScore.toFixed(2)}%</span></div>` : ''}
+                  ${next ? `<div class="m-opp-row"><span>后一名 #${rank + 1}</span><span class="m-opp-val">${escapeHtml(next.name)} · ${next.totalScore.toFixed(2)}%</span></div>` : ''}
+                  ${rank > 2 ? `<div class="m-opp-row"><span>第一名</span><span class="m-opp-val">${escapeHtml(first.name)} · ${first.totalScore.toFixed(2)}%</span></div>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="mod-card mod-weighted">
+              <div class="mod-head">
+                <div class="mod-title-wrap">
+                  <span class="badge-platform badge-weighted">50:50 综合</span>
+                  <span class="mod-title">50:50 加权总分榜（全部 8 个目标奖项）</span>
+                  <span class="mod-meta">截止 <b>${escapeHtml(fmtDateTime(latestTbo?.talliedThrough))}</b> · 点「看全榜 ▸」或右上角可切单项柱状图</span>
+                </div>
+                <div class="head-right">
+                  <select id="sel-weighted-cat">${awardOpts}</select>
+                </div>
+              </div>
+              ${hasAny ? `
+                <div class="desktop-only">
+                  <table class="desk-table">
+                    <thead>
+                      <tr>
+                        <th>奖项 / 目标</th>
+                        <th>综合当前（高亮）</th>
+                        <th>官网 50% / LINE 50%</th>
+                        <th>追赶 / 领先差距</th>
+                        <th>前一名 / 后一名</th>
+                        <th>第一名</th>
+                      </tr>
+                    </thead>
+                    <tbody>${deskTbody}</tbody>
+                  </table>
+                </div>
+                <div class="mobile-only m-list">${mobCards}</div>
+              ` : `<div class="empty-msg">暂无加权数据</div>`}
+            </div>
+          `;
+        }
+
+        // 单项详细榜单 + 堆叠对比图
+        const awardMeta = TARGET_AWARDS.find((a) => a.category === weightedCategory) || TARGET_AWARDS[3];
+        const { allItems } = computeWeightedAward(awardMeta, latestTbo);
         const sliced = sliceToAfterTarget(allItems, (x) => x.isTarget, showAllWeighted);
         const displayItems = sliced.items;
         const canToggleWeighted = allItems.length > 0 && (sliced.truncated || showAllWeighted);
@@ -1721,9 +1855,17 @@
           renderUI(false);
         });
         document.getElementById('sel-weighted-cat')?.addEventListener('change', (e) => {
-          weightedCategory = e.target.value || 'voting.series.6';
+          weightedCategory = e.target.value || 'ALL';
           showAllWeighted = false;
           renderUI(false);
+        });
+        document.querySelectorAll('[data-weighted-drill]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            weightedCategory = a.getAttribute('data-weighted-drill') || 'ALL';
+            showAllWeighted = false;
+            renderUI(false);
+          });
         });
         document.getElementById('btn-toggle-weighted')?.addEventListener('click', () => {
           showAllWeighted = !showAllWeighted;

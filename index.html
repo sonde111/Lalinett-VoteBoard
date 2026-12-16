@@ -327,6 +327,17 @@
       color: #94a3b8;
       font-weight: 600;
     }
+    .opp-delta {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .opp-delta.pos { color: #15803d; }
+    .opp-delta.neg { color: #dc2626; }
+    .opp-delta.zero { color: #94a3b8; }
 
     .bar-bg {
       display: inline-block;
@@ -702,6 +713,28 @@
         return `<span class="delta-pill zero">0</span>`;
       }
 
+      function fmtOppDelta(val) {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return '';
+        const n = Number(val);
+        if (n > 0) return `<span class="opp-delta pos">Δ+${n.toLocaleString()}</span>`;
+        if (n < 0) return `<span class="opp-delta neg">Δ${n.toLocaleString()}</span>`;
+        return `<span class="opp-delta zero">Δ0</span>`;
+      }
+
+      function findBaseTboCandidateTotal(baseRow, cand) {
+        if (!baseRow || !cand) return null;
+        if (cand.id && baseRow.scores && Object.prototype.hasOwnProperty.call(baseRow.scores, cand.id)) {
+          return Number(baseRow.scores[cand.id]);
+        }
+        if (Array.isArray(baseRow.allCandidates)) {
+          const hit = baseRow.allCandidates.find((c) => (cand.id && c.id === cand.id) || c.name === cand.name);
+          if (hit && Number.isFinite(Number(hit.total))) return Number(hit.total);
+        }
+        const slots = [baseRow.previous, baseRow.next, baseRow.firstPlace, baseRow.target].filter(Boolean);
+        const slotHit = slots.find((s) => (cand.id && s.id === cand.id) || s.name === cand.name);
+        return slotHit && Number.isFinite(Number(slotHit.total)) ? Number(slotHit.total) : null;
+      }
+
       function normName(str) {
         return String(str || '').toLowerCase().replace(/[^a-z0-9\u0e00-\u0e7f\u4e00-\u9fa5]/g, '');
       }
@@ -935,10 +968,14 @@
 
           let oppCell = '';
           if (!isFirst && prev) {
-            oppCell += `<div class="opp-line"><span class="opp-tag">前</span>#${prev.rank} ${escapeHtml(prev.name)} · <b>${fmtNum(prev.total)}</b></div>`;
+            const basePrevTotal = findBaseTboCandidateTotal(base, prev);
+            const prevDeltaHtml = basePrevTotal !== null ? fmtOppDelta(prev.total - basePrevTotal) : '';
+            oppCell += `<div class="opp-line"><span class="opp-tag">前</span>#${prev.rank} ${escapeHtml(prev.name)} · <b>${fmtNum(prev.total)}</b>${prevDeltaHtml}</div>`;
           }
           if (next) {
-            oppCell += `<div class="opp-line ${!isFirst ? 'secondary' : ''}"><span class="opp-tag">后</span>#${next.rank} ${escapeHtml(next.name)} · <b>${fmtNum(next.total)}</b></div>`;
+            const baseNextTotal = findBaseTboCandidateTotal(base, next);
+            const nextDeltaHtml = baseNextTotal !== null ? fmtOppDelta(next.total - baseNextTotal) : '';
+            oppCell += `<div class="opp-line ${!isFirst ? 'secondary' : ''}"><span class="opp-tag">后</span>#${next.rank} ${escapeHtml(next.name)} · <b>${fmtNum(next.total)}</b>${nextDeltaHtml}</div>`;
           }
           if (!oppCell) oppCell = '<span class="muted">—</span>';
 
@@ -958,6 +995,11 @@
           const deltaHtml = base?.target
             ? fmtDeltaPill(target.total - base.target.total)
             : `<span class="muted" style="font-size:11px;">${escapeHtml(baseline.emptyLabel)}</span>`;
+
+          const basePrevTotal = prev ? findBaseTboCandidateTotal(base, prev) : null;
+          const prevDeltaHtml = basePrevTotal !== null ? fmtOppDelta(prev.total - basePrevTotal) : '';
+          const baseNextTotal = next ? findBaseTboCandidateTotal(base, next) : null;
+          const nextDeltaHtml = baseNextTotal !== null ? fmtOppDelta(next.total - baseNextTotal) : '';
 
           return `
             <div class="m-award-card ${isFirst ? 'is-first' : ''}">
@@ -986,8 +1028,8 @@
                 </div>
               </div>
               <div class="m-opps">
-                ${!isFirst && prev ? `<div class="m-opp-row"><span>前一名 #${prev.rank}</span><span class="m-opp-val">${escapeHtml(prev.name)} · ${fmtNum(prev.total)}</span></div>` : ''}
-                ${next ? `<div class="m-opp-row"><span>后一名 #${next.rank}</span><span class="m-opp-val">${escapeHtml(next.name)} · ${fmtNum(next.total)}</span></div>` : ''}
+                ${!isFirst && prev ? `<div class="m-opp-row"><span>前一名 #${prev.rank}</span><span class="m-opp-val">${escapeHtml(prev.name)} · ${fmtNum(prev.total)}${prevDeltaHtml}</span></div>` : ''}
+                ${next ? `<div class="m-opp-row"><span>后一名 #${next.rank}</span><span class="m-opp-val">${escapeHtml(next.name)} · ${fmtNum(next.total)}${nextDeltaHtml}</span></div>` : ''}
                 ${target.rank > 2 ? `<div class="m-opp-row"><span>第一名</span><span class="m-opp-val">${escapeHtml(first.name)} · ${fmtNum(first.total)}</span></div>` : ''}
               </div>
             </div>
@@ -1078,6 +1120,8 @@
           const firstOpt = latest.options[0];
           const baseline = findBaseline(snaps, deltaWin, (s) => s.recordedAt);
           const baseOpt = baseline.snap?.options?.find((o) => o.id === targetOpt.id) || null;
+          const basePrevOpt = prevOpt ? (baseline.snap?.options?.find((o) => o.id === prevOpt.id) || null) : null;
+          const baseNextOpt = nextOpt ? (baseline.snap?.options?.find((o) => o.id === nextOpt.id) || null) : null;
 
           return {
             aw,
@@ -1095,7 +1139,9 @@
             gapPrev: prevOpt ? prevOpt.votes - targetOpt.votes : 0,
             leadGap: nextOpt ? targetOpt.votes - nextOpt.votes : null,
             baseline,
-            deltaVal: baseOpt ? targetOpt.votes - baseOpt.votes : null
+            deltaVal: baseOpt ? targetOpt.votes - baseOpt.votes : null,
+            prevDeltaVal: basePrevOpt ? prevOpt.votes - basePrevOpt.votes : null,
+            nextDeltaVal: baseNextOpt ? nextOpt.votes - baseNextOpt.votes : null
           };
         });
 
@@ -1105,7 +1151,7 @@
           if (item.error) {
             return `<tr><td>${titleCell}</td><td colspan="5" class="muted">${escapeHtml(item.error)}</td></tr>`;
           }
-          const { tboCandidates, pctOf, targetOpt, targetRank, totalCount, isFirst, prevOpt, nextOpt, firstOpt, gapPrev, leadGap, baseline, deltaVal } = item;
+          const { tboCandidates, pctOf, targetOpt, targetRank, totalCount, isFirst, prevOpt, nextOpt, firstOpt, gapPrev, leadGap, baseline, deltaVal, prevDeltaVal, nextDeltaVal } = item;
           const tPct = pctOf(targetOpt.votes);
 
           const targetBox = `
@@ -1135,11 +1181,11 @@
           let oppCell = '';
           if (!isFirst && prevOpt) {
             const pName = getLineOptionDisplayName(prevOpt.name, tboCandidates);
-            oppCell += `<div class="opp-line" title="${escapeHtml(prevOpt.name)}"><span class="opp-tag">前</span>#${targetRank - 1} ${escapeHtml(pName)} · <b>${prevOpt.votes.toLocaleString()}</b></div>`;
+            oppCell += `<div class="opp-line" title="${escapeHtml(prevOpt.name)}"><span class="opp-tag">前</span>#${targetRank - 1} ${escapeHtml(pName)} · <b>${prevOpt.votes.toLocaleString()}</b>${fmtOppDelta(prevDeltaVal)}</div>`;
           }
           if (nextOpt) {
             const nName = getLineOptionDisplayName(nextOpt.name, tboCandidates);
-            oppCell += `<div class="opp-line ${!isFirst ? 'secondary' : ''}" title="${escapeHtml(nextOpt.name)}"><span class="opp-tag">后</span>#${targetRank + 1} ${escapeHtml(nName)} · <b>${nextOpt.votes.toLocaleString()}</b></div>`;
+            oppCell += `<div class="opp-line ${!isFirst ? 'secondary' : ''}" title="${escapeHtml(nextOpt.name)}"><span class="opp-tag">后</span>#${targetRank + 1} ${escapeHtml(nName)} · <b>${nextOpt.votes.toLocaleString()}</b>${fmtOppDelta(nextDeltaVal)}</div>`;
           }
           if (!oppCell) oppCell = '<span class="muted">—</span>';
 
@@ -1154,7 +1200,7 @@
           if (item.error) {
             return `<div class="m-award-card line-card"><div class="m-card-title">${escapeHtml(item.aw.awardName)}</div><div class="m-card-sub">${escapeHtml(item.error)}</div></div>`;
           }
-          const { aw, linePageUrl, tboCandidates, pctOf, targetOpt, targetRank, totalCount, isFirst, prevOpt, nextOpt, firstOpt, gapPrev, leadGap, baseline, deltaVal } = item;
+          const { aw, linePageUrl, tboCandidates, pctOf, targetOpt, targetRank, totalCount, isFirst, prevOpt, nextOpt, firstOpt, gapPrev, leadGap, baseline, deltaVal, prevDeltaVal, nextDeltaVal } = item;
           const deltaHtml = deltaVal !== null
             ? fmtDeltaPill(deltaVal)
             : `<span class="muted" style="font-size:11px;">${escapeHtml(baseline.emptyLabel)}</span>`;
@@ -1189,8 +1235,8 @@
                 </div>
               </div>
               <div class="m-opps">
-                ${!isFirst && prevOpt ? `<div class="m-opp-row"><span>前一名 #${targetRank - 1}</span><span class="m-opp-val">${escapeHtml(pName)} · ${prevOpt.votes.toLocaleString()}</span></div>` : ''}
-                ${nextOpt ? `<div class="m-opp-row"><span>后一名 #${targetRank + 1}</span><span class="m-opp-val">${escapeHtml(nName)} · ${nextOpt.votes.toLocaleString()}</span></div>` : ''}
+                ${!isFirst && prevOpt ? `<div class="m-opp-row"><span>前一名 #${targetRank - 1}</span><span class="m-opp-val">${escapeHtml(pName)} · ${prevOpt.votes.toLocaleString()}${fmtOppDelta(prevDeltaVal)}</span></div>` : ''}
+                ${nextOpt ? `<div class="m-opp-row"><span>后一名 #${targetRank + 1}</span><span class="m-opp-val">${escapeHtml(nName)} · ${nextOpt.votes.toLocaleString()}${fmtOppDelta(nextDeltaVal)}</span></div>` : ''}
                 ${targetRank > 2 ? `<div class="m-opp-row"><span>第一名</span><span class="m-opp-val">${escapeHtml(fName)} · ${firstOpt.votes.toLocaleString()}</span></div>` : ''}
               </div>
             </div>

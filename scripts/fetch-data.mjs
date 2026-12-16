@@ -159,6 +159,9 @@ async function fetchTboSnapshot() {
     const prev = !isFirst ? enriched[targetIndex - 1] : null;
     const next = targetIndex + 1 < enriched.length ? enriched[targetIndex + 1] : null;
 
+    const scores = {};
+    for (const c of enriched) scores[c.id] = c.total;
+
     return {
       awardName: aw.awardName,
       category: aw.category,
@@ -171,6 +174,7 @@ async function fetchTboSnapshot() {
       previous: prev ? { ...prev, rank: targetRank - 1 } : null,
       next: next ? { ...next, rank: targetRank + 1 } : null,
       leadGap: next ? target.total - next.total : null,
+      scores,
       gaps: prev
         ? {
             tallyGap: prev.tally - target.tally,

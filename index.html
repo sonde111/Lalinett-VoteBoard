@@ -689,8 +689,10 @@
         { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', targetLabel: 'Her in frame', lineEntityId: 'vXJY8W3' },
         { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', targetLabel: 'Her in frame', lineEntityId: 'wJXNGq5' },
         { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' },
-        { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' }
+        { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' },
+        { id: 'award_9', awardName: 'Original Movie Song of the Year', category: 'voting.movie.5', targetLabel: 'Her in frame · Timeless - Aheye 4EVE' }
       ];
+      const LINE_AWARDS = TARGET_AWARDS.filter((aw) => Boolean(aw.lineEntityId));
 
       const DELTA_WINDOWS = [
         { key: 'TODAY', label: '今日' },
@@ -1067,7 +1069,7 @@
         if (baseline.snap?.rows) baseline.snap.rows.forEach((br) => baseMap.set(br.category, br));
 
         const filterOpts = [
-          `<option value="ALL" ${tboFilter === 'ALL' ? 'selected' : ''}>全部 8 项</option>`,
+          `<option value="ALL" ${tboFilter === 'ALL' ? 'selected' : ''}>全部 ${TARGET_AWARDS.length} 项</option>`,
           ...TARGET_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${tboFilter === aw.category ? 'selected' : ''}>${escapeHtml(aw.awardName)}</option>`)
         ].join('');
 
@@ -1194,7 +1196,7 @@
             <div class="mod-head">
               <div class="mod-title-wrap">
                 <span class="badge-platform badge-tbo">TBO 官网</span>
-                <span class="mod-title">TBO Awards（8 个目标奖项）</span>
+                <span class="mod-title">TBO Awards（${TARGET_AWARDS.length} 个目标奖项）</span>
                 <span class="mod-meta">v<b>${escapeHtml(String(latest?.version ?? '-'))}</b> · 截止 <b>${escapeHtml(fmtDateTime(latest?.talliedThrough))}</b> · 快照 ${snaps.length} 条</span>
               </div>
               <div class="head-right">
@@ -1228,17 +1230,17 @@
       function renderLineSection() {
         const latestTbo = store.tbo[store.tbo.length - 1] || null;
         const filterOpts = [
-          `<option value="ALL" ${lineFilter === 'ALL' ? 'selected' : ''}>全部 8 项</option>`,
-          ...TARGET_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${lineFilter === aw.category ? 'selected' : ''}>${escapeHtml(aw.awardName)}</option>`)
+          `<option value="ALL" ${lineFilter === 'ALL' ? 'selected' : ''}>全部 ${LINE_AWARDS.length} 项</option>`,
+          ...LINE_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${lineFilter === aw.category ? 'selected' : ''}>${escapeHtml(aw.awardName)}</option>`)
         ].join('');
 
-        const awards = TARGET_AWARDS.filter((aw) => lineFilter === 'ALL' || aw.category === lineFilter);
-        const allSnapCounts = TARGET_AWARDS.map((aw) => getLineSnapsForAward(aw).length);
+        const awards = LINE_AWARDS.filter((aw) => lineFilter === 'ALL' || aw.category === lineFilter);
+        const allSnapCounts = LINE_AWARDS.map((aw) => getLineSnapsForAward(aw).length);
         const maxSnaps = Math.max(0, ...allSnapCounts);
         const hasAnyLineData = maxSnaps > 0;
 
         // 取有数据的第一个 poll 的基准标签展示在表头
-        const refAward = TARGET_AWARDS.find((aw) => getLineSnapsForAward(aw).length >= 2) || TARGET_AWARDS[0];
+        const refAward = LINE_AWARDS.find((aw) => getLineSnapsForAward(aw).length >= 2) || LINE_AWARDS[0];
         const headerBase = findBaseline(getLineSnapsForAward(refAward), deltaWin, (s) => s.recordedAt);
 
         const parsedRows = awards.map((aw) => {
@@ -1484,13 +1486,13 @@
       function renderWeightedSection() {
         const latestTbo = store.tbo[store.tbo.length - 1] || null;
         const awardOpts = [
-          `<option value="ALL" ${weightedCategory === 'ALL' ? 'selected' : ''}>全部 8 项</option>`,
-          ...TARGET_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${aw.category === weightedCategory ? 'selected' : ''}>${escapeHtml(aw.awardName)} | ${escapeHtml(aw.targetLabel)}</option>`)
+          `<option value="ALL" ${weightedCategory === 'ALL' ? 'selected' : ''}>全部 ${LINE_AWARDS.length} 项</option>`,
+          ...LINE_AWARDS.map((aw) => `<option value="${escapeHtml(aw.category)}" ${aw.category === weightedCategory ? 'selected' : ''}>${escapeHtml(aw.awardName)} | ${escapeHtml(aw.targetLabel)}</option>`)
         ].join('');
 
         // 全部 8 项总览视图（与上方 TBO / LINE 风格一致）
         if (weightedCategory === 'ALL') {
-          const computed = TARGET_AWARDS.map((aw) => computeWeightedAward(aw, latestTbo));
+          const computed = LINE_AWARDS.map((aw) => computeWeightedAward(aw, latestTbo));
           const hasAny = computed.some((x) => x.target);
 
           const deskTbody = computed.map((item) => {
@@ -1718,7 +1720,7 @@
           }
         }
         // 2. LINE 名次上升
-        for (const aw of TARGET_AWARDS) {
+        for (const aw of LINE_AWARDS) {
           const snaps = getLineSnapsForAward(aw);
           const latest = snaps[snaps.length - 1] || null;
           if (!latest?.options?.length) continue;

@@ -307,8 +307,10 @@
         { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', targetLabel: 'Her in frame', lineEntityId: 'vXJY8W3' },
         { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', targetLabel: 'Her in frame', lineEntityId: 'wJXNGq5' },
         { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' },
-        { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' }
+        { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' },
+        { id: 'award_9', awardName: 'Original Movie Song of the Year', category: 'voting.movie.5', targetLabel: 'Her in frame · Timeless - Aheye 4EVE' }
       ];
+      const LINE_AWARDS = TARGET_AWARDS.filter((aw) => Boolean(aw.lineEntityId));
 
       // 候选人折线配色（目标固定使用醒目琥珀橙 #d97706，其余候选人依次分配高区分度颜色）
       const TARGET_COLOR = '#d97706';
@@ -817,7 +819,9 @@
 
       function renderUI() {
         const app = document.getElementById('app');
-        const aw = TARGET_AWARDS.find((a) => a.category === selectedCat) || TARGET_AWARDS[3];
+        const activeList = platform === 'LINE' ? LINE_AWARDS : TARGET_AWARDS;
+        const aw = activeList.find((a) => a.category === selectedCat) || activeList[3] || activeList[0];
+        selectedCat = aw.category;
         const { points: rawPoints, series: rawSeries } = buildSeriesData(aw);
 
         // 切换平台或奖项时，默认勾选前 4 名 + 我们的目标（也可一键全选全部 8 人）
@@ -832,7 +836,7 @@
 
         const { points: dispPoints, series: dispSeries } = computeDisplaySeries(rawPoints, rawSeries);
 
-        const awardOpts = TARGET_AWARDS.map((a) =>
+        const awardOpts = activeList.map((a) =>
           `<option value="${escapeHtml(a.category)}" ${a.category === aw.category ? 'selected' : ''}>${escapeHtml(a.awardName)} | ${escapeHtml(a.targetLabel)}</option>`
         ).join('');
 

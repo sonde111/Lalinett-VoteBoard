@@ -585,7 +585,8 @@
         );
       } catch (_) {}
 
-      const DATA_URL = './data/snapshots.json';
+      const PRIMARY_DATA_URL = 'https://lalinett-voteboard-api.lalinett-hub.workers.dev/snapshots.json';
+      const FALLBACK_DATA_URL = './data/snapshots.json';
       const OFFICIAL_HOSTS = ['sonde111.github.io'];
 
       const TARGET_AWARDS = [
@@ -815,8 +816,17 @@
         renderUI();
 
         try {
-          const resp = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}（请先在 GitHub Actions 运行一次抓数任务）`);
+          let resp = null;
+          try {
+            resp = await fetch(`${PRIMARY_DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+            if (!resp.ok) resp = null;
+          } catch (_) {
+            resp = null;
+          }
+          if (!resp) {
+            resp = await fetch(`${FALLBACK_DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+          }
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}（数据接口暂不可用，请稍后刷新）`);
           const data = await resp.json();
           store = {
             updatedAt: data.updatedAt || '',

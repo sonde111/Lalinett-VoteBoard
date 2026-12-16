@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lalinett-voteboard-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-16",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "triggers": {
+    "crons": ["*/10 * * * *"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "VOTE_KV",
+      "id": "0a9e857fb25b46ca888e6f2b94c4f134"
+    }
+  ]
+}

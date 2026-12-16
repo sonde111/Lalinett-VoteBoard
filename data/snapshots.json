@@ -1,6 +1,6 @@
 {
   "_notice": "ONLY4Lena&Lalinett | 免费公开数据监控看板 | 如遇付费购买或他用请举报@SoNET_TO",
-  "updatedAt": "2026-12-16T07:28:01.829Z",
+  "updatedAt": "2026-12-16T18:22:48.653Z",
   "errors": {},
   "tbo": [
     {
@@ -1135,97 +1135,7 @@
             "tallyGap": 3948,
             "freeTallyGap": 26760,
             "totalGap": 30708
-          },
-          "allCandidates": [
-            {
-              "id": "6b13a895ae130e8308c84164",
-              "name": "Mew - Natcha Techamongkalapiwat",
-              "nameTh": "หมิว - ณัชชา เตชะมงคลาภิวัฒน์",
-              "tally": 31755,
-              "freeTally": 350930,
-              "total": 382685,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c84163",
-              "name": "Charlotte Austin",
-              "nameTh": "ชาล็อต ออสติน",
-              "tally": 110743,
-              "freeTally": 162470,
-              "total": 273213,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c84169",
-              "name": "Auau - Thanapoom Sethasitthikul",
-              "nameTh": "อู่อู๋ - ธนภูมิ เศรษฐสิทธิกุล",
-              "tally": 11062,
-              "freeTally": 69470,
-              "total": 80532,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c8416a",
-              "name": "Bank - Artit Tangwiboonpanit",
-              "nameTh": "แบงค์ - อาทิตย์ ตั้งวิบูลย์พาณิชย์",
-              "tally": 6940,
-              "freeTally": 68360,
-              "total": 75300,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c84166",
-              "name": "Lina - Lalina Schuett",
-              "nameTh": "ลีน่า - ลลินา ชูเอ็ทท์",
-              "tally": 2992,
-              "freeTally": 41600,
-              "total": 44592,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": true
-            },
-            {
-              "id": "6b13a895ae130e8308c84165",
-              "name": "Save - Worapong Waloh",
-              "nameTh": "เซฟ - วรพงษ์ วาเลาะ",
-              "tally": 745,
-              "freeTally": 10950,
-              "total": 11695,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c84168",
-              "name": "James - Supamongkon Wongwisut",
-              "nameTh": "เจมส์ - ศุภมงคล วงศ์วิสุทธิ์",
-              "tally": 3375,
-              "freeTally": 2510,
-              "total": 5885,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c84167",
-              "name": "Tee - Bunyakiet Wongsajam",
-              "nameTh": "ตี๋ - บุญยเกียรติ วงค์ษาแจ่ม",
-              "tally": 165,
-              "freeTally": 2425,
-              "total": 2590,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            }
-          ]
+          }
         },
         {
           "awardName": "Outstanding Thai Series on the Global Stage",
@@ -1282,97 +1192,7 @@
             "6b13a895ae130e8308c84161": 9992,
             "6b13a895ae130e8308c84162": 3135
           },
-          "gaps": null,
-          "allCandidates": [
-            {
-              "id": "6b13a895ae130e8308c8415b",
-              "name": "PLS Love",
-              "nameTh": "รักได้ไหม",
-              "tally": 12669,
-              "freeTally": 388310,
-              "total": 400979,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": true
-            },
-            {
-              "id": "6b13a895ae130e8308c84160",
-              "name": "The Water",
-              "nameTh": "นทีร้อยเล่ห์",
-              "tally": 3602,
-              "freeTally": 114240,
-              "total": 117842,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c8415d",
-              "name": "Mr. Fanboy",
-              "nameTh": "รักสุดใจนายแฟนบอย",
-              "tally": 4240,
-              "freeTally": 68650,
-              "total": 72890,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c8415e",
-              "name": "Fool in Love",
-              "nameTh": "คนโง่รักเข(ล)า",
-              "tally": 711,
-              "freeTally": 53405,
-              "total": 54116,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c8415f",
-              "name": "Duang with You",
-              "nameTh": "ด้วงกับเธอ",
-              "tally": 16775,
-              "freeTally": 30965,
-              "total": 47740,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c8415c",
-              "name": "Nour",
-              "nameTh": "นูร์",
-              "tally": 8310,
-              "freeTally": 13375,
-              "total": 21685,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c84161",
-              "name": "Khom Khlang",
-              "nameTh": "ข่มขลัง",
-              "tally": 582,
-              "freeTally": 9410,
-              "total": 9992,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c84162",
-              "name": "In Love Forever",
-              "nameTh": "วาดฝันวันวิวาห์",
-              "tally": 90,
-              "freeTally": 3045,
-              "total": 3135,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            }
-          ]
+          "gaps": null
         },
         {
           "awardName": "Couple of the Year",
@@ -1429,97 +1249,7 @@
             "6b13a895a62e28ee11499d05": 15821,
             "6b13a895ae130e8308c84152": 3853
           },
-          "gaps": null,
-          "allCandidates": [
-            {
-              "id": "6b13a895ae130e8308c8414f",
-              "name": "Lina Lalina / Mew Natcha",
-              "nameTh": "ลีน่า ลลินา / หมิว ณัชชา",
-              "tally": 199982,
-              "freeTally": 407370,
-              "total": 607352,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": true
-            },
-            {
-              "id": "6b13a895a62e28ee11499d03",
-              "name": "Yin Anan / War Wanarat",
-              "nameTh": "หยิ่น อานันท์ / วอร์ วนรัตน์",
-              "tally": 42231,
-              "freeTally": 85450,
-              "total": 127681,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c84151",
-              "name": "Engfa Waraha / Charlotte Austin",
-              "nameTh": "อิงฟ้า วราหะ / ชาร์ล็อต ออสติน",
-              "tally": 9736,
-              "freeTally": 116000,
-              "total": 125736,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499d04",
-              "name": "Auau Thanapoom / Save Worapong",
-              "nameTh": "อู่อู๋ ธนภูมิ / เซฟ วรพงษ์",
-              "tally": 6594,
-              "freeTally": 77740,
-              "total": 84334,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c84150",
-              "name": "Bank Artit / Copter Nuntapong",
-              "nameTh": "แบงค์ อาทิตย์ / คอปเตอร์ นันทพงศ์",
-              "tally": 7608,
-              "freeTally": 58710,
-              "total": 66318,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499d06",
-              "name": "Teetee Wanpichit / Por Supakarn",
-              "nameTh": "ตี๋ตี๋ วันพิชิต / ป๋อ ศุภการ",
-              "tally": 21164,
-              "freeTally": 36700,
-              "total": 57864,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499d05",
-              "name": "Bint Sireethorn / Puinune Warangsiri",
-              "nameTh": "บิ๊นท์ สิรีธร / ปุยนุ่น วรางค์ศิริ",
-              "tally": 1691,
-              "freeTally": 14130,
-              "total": 15821,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895ae130e8308c84152",
-              "name": "Tee Bunyakiet / Heng Tatpong",
-              "nameTh": "ตี๋ บุญยเกียรติ / เฮง ทัตพงศ์",
-              "tally": 608,
-              "freeTally": 3245,
-              "total": 3853,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            }
-          ]
+          "gaps": null
         },
         {
           "awardName": "Series Actress of the Year 2026",
@@ -1591,97 +1321,7 @@
             "tallyGap": 277239,
             "freeTallyGap": -232085,
             "totalGap": 45154
-          },
-          "allCandidates": [
-            {
-              "id": "6b13a895a62e28ee11499cfe",
-              "name": "Engfa Waraha",
-              "nameTh": "อิงฟ้า วราหะ",
-              "tally": 402335,
-              "freeTally": 54105,
-              "total": 456440,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cfb",
-              "name": "Charlotte Austin",
-              "nameTh": "ชาล็อต ออสติน",
-              "tally": 298921,
-              "freeTally": 154025,
-              "total": 452946,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cfd",
-              "name": "Lina - Lalina Schuett",
-              "nameTh": "ลีน่า - ลลินา ชูเอ็ทท์",
-              "tally": 21682,
-              "freeTally": 386110,
-              "total": 407792,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": true
-            },
-            {
-              "id": "6b13a895a62e28ee11499d00",
-              "name": "Bint - Sireethorn Leearamwat",
-              "nameTh": "บิ๊นท์ - สิรีธร ลีห์อร่ามวัฒน์",
-              "tally": 11758,
-              "freeTally": 13070,
-              "total": 24828,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cff",
-              "name": "Puinune - Warangsiri Thanajarasworapat",
-              "nameTh": "ปุยนุ่น - วรางค์ศิริ ธนจรัสวรภัทร์",
-              "tally": 11706,
-              "freeTally": 5235,
-              "total": 16941,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499d01",
-              "name": "Orm Kornnaphat Sethratanapong",
-              "nameTh": "ออม กรณ์นภัส เศรษฐรัตนพงศ์",
-              "tally": 9590,
-              "freeTally": 2855,
-              "total": 12445,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cfc",
-              "name": "Lingling - Sirilak Kwong",
-              "nameTh": "หลิงหลิง - ศิริลักษณ์ คอง",
-              "tally": 1190,
-              "freeTally": 7770,
-              "total": 8960,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499d02",
-              "name": "Earnearn - Fatima Dechawaleekul",
-              "nameTh": "เอินเอิน - ฟาติมา เดชะวลีกุล",
-              "tally": 1260,
-              "freeTally": 2075,
-              "total": 3335,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            }
-          ]
+          }
         },
         {
           "awardName": "Thai Movie of the Year",
@@ -1738,97 +1378,7 @@
             "6b13a895a62e28ee11499ca9": 2352,
             "6b13a895a62e28ee11499caa": 1185
           },
-          "gaps": null,
-          "allCandidates": [
-            {
-              "id": "6b13a895a62e28ee11499ca5",
-              "name": "Her in frame",
-              "nameTh": "เธอในภาพนั้น",
-              "tally": 3603,
-              "freeTally": 328715,
-              "total": 332318,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": true
-            },
-            {
-              "id": "6b13a895a62e28ee11499ca8",
-              "name": "Possessed",
-              "nameTh": "ผีเข้า",
-              "tally": 1929,
-              "freeTally": 209625,
-              "total": 211554,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499ca3",
-              "name": "Inherit",
-              "nameTh": "คุณยายวรนาฏ",
-              "tally": 2354,
-              "freeTally": 90260,
-              "total": 92614,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499ca7",
-              "name": "The Stain",
-              "nameTh": "ราคี",
-              "tally": 868,
-              "freeTally": 41865,
-              "total": 42733,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499ca4",
-              "name": "Henry's First Dates",
-              "nameTh": "จีบซ้ำซ้ำ เฮนรี่จำไม่ได้",
-              "tally": 0,
-              "freeTally": 3275,
-              "total": 3275,
-              "tallyMissing": true,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499ca6",
-              "name": "TAME",
-              "nameTh": "TAME เลี้ยงไม่เชื่อง",
-              "tally": 92,
-              "freeTally": 2420,
-              "total": 2512,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499ca9",
-              "name": "Our House",
-              "nameTh": "ข้างบ้าน",
-              "tally": 22,
-              "freeTally": 2330,
-              "total": 2352,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499caa",
-              "name": "In the Name of Love",
-              "nameTh": "อัศจรรย์วันทอง",
-              "tally": 0,
-              "freeTally": 1185,
-              "total": 1185,
-              "tallyMissing": true,
-              "freeTallyMissing": false,
-              "isTarget": false
-            }
-          ]
+          "gaps": null
         },
         {
           "awardName": "Ensemble Cast of the Year",
@@ -1885,97 +1435,7 @@
             "6b13a895a62e28ee11499cd2": 255,
             "6b13a895a62e28ee11499cd1": 190
           },
-          "gaps": null,
-          "allCandidates": [
-            {
-              "id": "6b13a895a62e28ee11499ccc",
-              "name": "Her in frame",
-              "nameTh": "เธอในภาพนั้น",
-              "tally": 213,
-              "freeTally": 226390,
-              "total": 226603,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": true
-            },
-            {
-              "id": "6b13a895a62e28ee11499ccf",
-              "name": "Inherit",
-              "nameTh": "คุณยายวรนาฏ",
-              "tally": 110,
-              "freeTally": 85795,
-              "total": 85905,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499ccb",
-              "name": "The Stain",
-              "nameTh": "ราคี",
-              "tally": 12,
-              "freeTally": 35190,
-              "total": 35202,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499ccd",
-              "name": "Henry's First Dates",
-              "nameTh": "จีบซ้ำซ้ำ เฮนรี่จำไม่ได้",
-              "tally": 0,
-              "freeTally": 1800,
-              "total": 1800,
-              "tallyMissing": true,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cce",
-              "name": "TAME",
-              "nameTh": "TAME เลี้ยงไม่เชื่อง",
-              "tally": 5,
-              "freeTally": 1430,
-              "total": 1435,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cd0",
-              "name": "Death Whisperer: Saming the Werebeast",
-              "nameTh": "ธี่หยด สมิงเขาขวาง",
-              "tally": 0,
-              "freeTally": 425,
-              "total": 425,
-              "tallyMissing": true,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cd2",
-              "name": "The Confession",
-              "nameTh": "คำสารภาพของหมอผี",
-              "tally": 0,
-              "freeTally": 255,
-              "total": 255,
-              "tallyMissing": true,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cd1",
-              "name": "Our House",
-              "nameTh": "ข้างบ้าน",
-              "tally": 10,
-              "freeTally": 180,
-              "total": 190,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            }
-          ]
+          "gaps": null
         },
         {
           "awardName": "Girl Love Series of the Year",
@@ -2032,97 +1492,7 @@
             "6b13a895a62e28ee11499cef": 9828,
             "6b13a895a62e28ee11499cee": 5248
           },
-          "gaps": null,
-          "allCandidates": [
-            {
-              "id": "6b13a895a62e28ee11499ced",
-              "name": "PLS Love",
-              "nameTh": "รักได้ไหม",
-              "tally": 287187,
-              "freeTally": 429685,
-              "total": 716872,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": true
-            },
-            {
-              "id": "6b13a895a62e28ee11499cf1",
-              "name": "Fulfill",
-              "nameTh": "รักเติมเต็ม",
-              "tally": 475460,
-              "freeTally": 214860,
-              "total": 690320,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cec",
-              "name": "The Water",
-              "nameTh": "นทีร้อยเล่ห์",
-              "tally": 4413,
-              "freeTally": 120020,
-              "total": 124433,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cf2",
-              "name": "Broken of love",
-              "nameTh": "หัวใจช้ำรัก",
-              "tally": 33282,
-              "freeTally": 5175,
-              "total": 38457,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499ceb",
-              "name": "Khom Khlang",
-              "nameTh": "ข่มขลัง",
-              "tally": 10585,
-              "freeTally": 22675,
-              "total": 33260,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cf0",
-              "name": "Hometown Romance",
-              "nameTh": "คุณแฟนบ้านนอก",
-              "tally": 10840,
-              "freeTally": 10510,
-              "total": 21350,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cef",
-              "name": "The Fire",
-              "nameTh": "โซ่รักอัคนี",
-              "tally": 3113,
-              "freeTally": 6715,
-              "total": 9828,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            },
-            {
-              "id": "6b13a895a62e28ee11499cee",
-              "name": "In Love Forever",
-              "nameTh": "วาดฝันวันวิวาห์",
-              "tally": 428,
-              "freeTally": 4820,
-              "total": 5248,
-              "tallyMissing": false,
-              "freeTallyMissing": false,
-              "isTarget": false
-            }
-          ]
+          "gaps": null
         },
         {
           "awardName": "Lalina Schuett · Actress of the Year",
@@ -2179,15 +1549,1298 @@
             "6b13a895a62e28ee11499cba": 3055,
             "6b13a895a62e28ee11499cb7": 1703
           },
+          "gaps": null
+        }
+      ]
+    },
+    {
+      "recordedAt": "2026-12-16T18:22:47.712Z",
+      "talliedThrough": "2026-12-16T18:20:19.519000",
+      "version": 1074,
+      "rows": [
+        {
+          "awardName": "Outstanding Rising Star Award",
+          "category": "voting.series.9",
+          "targetLabel": "Lalina Schuett",
+          "candidateId": "6b13a895ae130e8308c84166",
+          "dataIncomplete": false,
+          "isFirst": false,
+          "firstPlace": {
+            "id": "6b13a895ae130e8308c84164",
+            "name": "Mew - Natcha Techamongkalapiwat",
+            "nameTh": "หมิว - ณัชชา เตชะมงคลาภิวัฒน์",
+            "tally": 33742,
+            "freeTally": 380775,
+            "total": 414517,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false
+          },
+          "target": {
+            "id": "6b13a895ae130e8308c84166",
+            "name": "Lalina Schuett",
+            "nameTh": "ลีน่า - ลลินา ชูเอ็ทท์",
+            "tally": 3063,
+            "freeTally": 48205,
+            "total": 51268,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 5,
+            "totalCount": 8
+          },
+          "previous": {
+            "id": "6b13a895ae130e8308c8416a",
+            "name": "Bank - Artit Tangwiboonpanit",
+            "nameTh": "แบงค์ - อาทิตย์ ตั้งวิบูลย์พาณิชย์",
+            "tally": 6940,
+            "freeTally": 68635,
+            "total": 75575,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 4
+          },
+          "next": {
+            "id": "6b13a895ae130e8308c84165",
+            "name": "Save - Worapong Waloh",
+            "nameTh": "เซฟ - วรพงษ์ วาเลาะ",
+            "tally": 745,
+            "freeTally": 11050,
+            "total": 11795,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 6
+          },
+          "leadGap": 39473,
+          "scores": {
+            "6b13a895ae130e8308c84164": 414517,
+            "6b13a895ae130e8308c84163": 275774,
+            "6b13a895ae130e8308c84169": 81757,
+            "6b13a895ae130e8308c8416a": 75575,
+            "6b13a895ae130e8308c84166": 51268,
+            "6b13a895ae130e8308c84165": 11795,
+            "6b13a895ae130e8308c84168": 5905,
+            "6b13a895ae130e8308c84167": 2695
+          },
+          "tallyScores": {
+            "6b13a895ae130e8308c84164": 33742,
+            "6b13a895ae130e8308c84163": 113099,
+            "6b13a895ae130e8308c84169": 11062,
+            "6b13a895ae130e8308c8416a": 6940,
+            "6b13a895ae130e8308c84166": 3063,
+            "6b13a895ae130e8308c84165": 745,
+            "6b13a895ae130e8308c84168": 3375,
+            "6b13a895ae130e8308c84167": 165
+          },
+          "freeScores": {
+            "6b13a895ae130e8308c84164": 380775,
+            "6b13a895ae130e8308c84163": 162675,
+            "6b13a895ae130e8308c84169": 70695,
+            "6b13a895ae130e8308c8416a": 68635,
+            "6b13a895ae130e8308c84166": 48205,
+            "6b13a895ae130e8308c84165": 11050,
+            "6b13a895ae130e8308c84168": 2530,
+            "6b13a895ae130e8308c84167": 2530
+          },
+          "gaps": {
+            "tallyGap": 3877,
+            "freeTallyGap": 20430,
+            "totalGap": 24307
+          },
+          "allCandidates": [
+            {
+              "id": "6b13a895ae130e8308c84164",
+              "name": "Mew - Natcha Techamongkalapiwat",
+              "nameTh": "หมิว - ณัชชา เตชะมงคลาภิวัฒน์",
+              "tally": 33742,
+              "freeTally": 380775,
+              "total": 414517,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84163",
+              "name": "Charlotte Austin",
+              "nameTh": "ชาล็อต ออสติน",
+              "tally": 113099,
+              "freeTally": 162675,
+              "total": 275774,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84169",
+              "name": "Auau - Thanapoom Sethasitthikul",
+              "nameTh": "อู่อู๋ - ธนภูมิ เศรษฐสิทธิกุล",
+              "tally": 11062,
+              "freeTally": 70695,
+              "total": 81757,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c8416a",
+              "name": "Bank - Artit Tangwiboonpanit",
+              "nameTh": "แบงค์ - อาทิตย์ ตั้งวิบูลย์พาณิชย์",
+              "tally": 6940,
+              "freeTally": 68635,
+              "total": 75575,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84166",
+              "name": "Lina - Lalina Schuett",
+              "nameTh": "ลีน่า - ลลินา ชูเอ็ทท์",
+              "tally": 3063,
+              "freeTally": 48205,
+              "total": 51268,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895ae130e8308c84165",
+              "name": "Save - Worapong Waloh",
+              "nameTh": "เซฟ - วรพงษ์ วาเลาะ",
+              "tally": 745,
+              "freeTally": 11050,
+              "total": 11795,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84168",
+              "name": "James - Supamongkon Wongwisut",
+              "nameTh": "เจมส์ - ศุภมงคล วงศ์วิสุทธิ์",
+              "tally": 3375,
+              "freeTally": 2530,
+              "total": 5905,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84167",
+              "name": "Tee - Bunyakiet Wongsajam",
+              "nameTh": "ตี๋ - บุญยเกียรติ วงค์ษาแจ่ม",
+              "tally": 165,
+              "freeTally": 2530,
+              "total": 2695,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Outstanding Thai Series on the Global Stage",
+          "category": "voting.series.8",
+          "targetLabel": "PLS Love",
+          "candidateId": "6b13a895ae130e8308c8415b",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895ae130e8308c8415b",
+            "name": "PLS Love",
+            "nameTh": "รักได้ไหม",
+            "tally": 12798,
+            "freeTally": 424260,
+            "total": 437058,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895ae130e8308c8415b",
+            "name": "PLS Love",
+            "nameTh": "รักได้ไหม",
+            "tally": 12798,
+            "freeTally": 424260,
+            "total": 437058,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "next": {
+            "id": "6b13a895ae130e8308c84160",
+            "name": "The Water",
+            "nameTh": "นทีร้อยเล่ห์",
+            "tally": 3617,
+            "freeTally": 114570,
+            "total": 118187,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 2
+          },
+          "leadGap": 318871,
+          "scores": {
+            "6b13a895ae130e8308c8415b": 437058,
+            "6b13a895ae130e8308c84160": 118187,
+            "6b13a895ae130e8308c8415d": 74165,
+            "6b13a895ae130e8308c8415e": 54301,
+            "6b13a895ae130e8308c8415f": 47825,
+            "6b13a895ae130e8308c8415c": 21725,
+            "6b13a895ae130e8308c84161": 10032,
+            "6b13a895ae130e8308c84162": 3145
+          },
+          "tallyScores": {
+            "6b13a895ae130e8308c8415b": 12798,
+            "6b13a895ae130e8308c84160": 3617,
+            "6b13a895ae130e8308c8415d": 4240,
+            "6b13a895ae130e8308c8415e": 711,
+            "6b13a895ae130e8308c8415f": 16775,
+            "6b13a895ae130e8308c8415c": 8310,
+            "6b13a895ae130e8308c84161": 582,
+            "6b13a895ae130e8308c84162": 90
+          },
+          "freeScores": {
+            "6b13a895ae130e8308c8415b": 424260,
+            "6b13a895ae130e8308c84160": 114570,
+            "6b13a895ae130e8308c8415d": 69925,
+            "6b13a895ae130e8308c8415e": 53590,
+            "6b13a895ae130e8308c8415f": 31050,
+            "6b13a895ae130e8308c8415c": 13415,
+            "6b13a895ae130e8308c84161": 9450,
+            "6b13a895ae130e8308c84162": 3055
+          },
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895ae130e8308c8415b",
+              "name": "PLS Love",
+              "nameTh": "รักได้ไหม",
+              "tally": 12798,
+              "freeTally": 424260,
+              "total": 437058,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895ae130e8308c84160",
+              "name": "The Water",
+              "nameTh": "นทีร้อยเล่ห์",
+              "tally": 3617,
+              "freeTally": 114570,
+              "total": 118187,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c8415d",
+              "name": "Mr. Fanboy",
+              "nameTh": "รักสุดใจนายแฟนบอย",
+              "tally": 4240,
+              "freeTally": 69925,
+              "total": 74165,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c8415e",
+              "name": "Fool in Love",
+              "nameTh": "คนโง่รักเข(ล)า",
+              "tally": 711,
+              "freeTally": 53590,
+              "total": 54301,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c8415f",
+              "name": "Duang with You",
+              "nameTh": "ด้วงกับเธอ",
+              "tally": 16775,
+              "freeTally": 31050,
+              "total": 47825,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c8415c",
+              "name": "Nour",
+              "nameTh": "นูร์",
+              "tally": 8310,
+              "freeTally": 13415,
+              "total": 21725,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84161",
+              "name": "Khom Khlang",
+              "nameTh": "ข่มขลัง",
+              "tally": 582,
+              "freeTally": 9450,
+              "total": 10032,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84162",
+              "name": "In Love Forever",
+              "nameTh": "วาดฝันวันวิวาห์",
+              "tally": 90,
+              "freeTally": 3055,
+              "total": 3145,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Couple of the Year",
+          "category": "voting.series.4",
+          "targetLabel": "Lena Lalina / Miu Natcha",
+          "candidateId": "6b13a895ae130e8308c8414f",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895ae130e8308c8414f",
+            "name": "Lina Lalina / Mew Natcha",
+            "nameTh": "ลีน่า ลลินา / หมิว ณัชชา",
+            "tally": 200653,
+            "freeTally": 443220,
+            "total": 643873,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895ae130e8308c8414f",
+            "name": "Lena Lalina / Miu Natcha",
+            "nameTh": "ลีน่า ลลินา / หมิว ณัชชา",
+            "tally": 200653,
+            "freeTally": 443220,
+            "total": 643873,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "next": {
+            "id": "6b13a895a62e28ee11499d03",
+            "name": "Yin Anan / War Wanarat",
+            "nameTh": "หยิ่น อานันท์ / วอร์ วนรัตน์",
+            "tally": 42730,
+            "freeTally": 85655,
+            "total": 128385,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 2
+          },
+          "leadGap": 515488,
+          "scores": {
+            "6b13a895ae130e8308c8414f": 643873,
+            "6b13a895a62e28ee11499d03": 128385,
+            "6b13a895ae130e8308c84151": 126114,
+            "6b13a895a62e28ee11499d04": 85729,
+            "6b13a895ae130e8308c84150": 66583,
+            "6b13a895a62e28ee11499d06": 57979,
+            "6b13a895a62e28ee11499d05": 15876,
+            "6b13a895ae130e8308c84152": 3908
+          },
+          "tallyScores": {
+            "6b13a895ae130e8308c8414f": 200653,
+            "6b13a895a62e28ee11499d03": 42730,
+            "6b13a895ae130e8308c84151": 9824,
+            "6b13a895a62e28ee11499d04": 6594,
+            "6b13a895ae130e8308c84150": 7608,
+            "6b13a895a62e28ee11499d06": 21164,
+            "6b13a895a62e28ee11499d05": 1691,
+            "6b13a895ae130e8308c84152": 608
+          },
+          "freeScores": {
+            "6b13a895ae130e8308c8414f": 443220,
+            "6b13a895a62e28ee11499d03": 85655,
+            "6b13a895ae130e8308c84151": 116290,
+            "6b13a895a62e28ee11499d04": 79135,
+            "6b13a895ae130e8308c84150": 58975,
+            "6b13a895a62e28ee11499d06": 36815,
+            "6b13a895a62e28ee11499d05": 14185,
+            "6b13a895ae130e8308c84152": 3300
+          },
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895ae130e8308c8414f",
+              "name": "Lina Lalina / Mew Natcha",
+              "nameTh": "ลีน่า ลลินา / หมิว ณัชชา",
+              "tally": 200653,
+              "freeTally": 443220,
+              "total": 643873,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499d03",
+              "name": "Yin Anan / War Wanarat",
+              "nameTh": "หยิ่น อานันท์ / วอร์ วนรัตน์",
+              "tally": 42730,
+              "freeTally": 85655,
+              "total": 128385,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84151",
+              "name": "Engfa Waraha / Charlotte Austin",
+              "nameTh": "อิงฟ้า วราหะ / ชาร์ล็อต ออสติน",
+              "tally": 9824,
+              "freeTally": 116290,
+              "total": 126114,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499d04",
+              "name": "Auau Thanapoom / Save Worapong",
+              "nameTh": "อู่อู๋ ธนภูมิ / เซฟ วรพงษ์",
+              "tally": 6594,
+              "freeTally": 79135,
+              "total": 85729,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84150",
+              "name": "Bank Artit / Copter Nuntapong",
+              "nameTh": "แบงค์ อาทิตย์ / คอปเตอร์ นันทพงศ์",
+              "tally": 7608,
+              "freeTally": 58975,
+              "total": 66583,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499d06",
+              "name": "Teetee Wanpichit / Por Supakarn",
+              "nameTh": "ตี๋ตี๋ วันพิชิต / ป๋อ ศุภการ",
+              "tally": 21164,
+              "freeTally": 36815,
+              "total": 57979,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499d05",
+              "name": "Bint Sireethorn / Puinune Warangsiri",
+              "nameTh": "บิ๊นท์ สิรีธร / ปุยนุ่น วรางค์ศิริ",
+              "tally": 1691,
+              "freeTally": 14185,
+              "total": 15876,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895ae130e8308c84152",
+              "name": "Tee Bunyakiet / Heng Tatpong",
+              "nameTh": "ตี๋ บุญยเกียรติ / เฮง ทัตพงศ์",
+              "tally": 608,
+              "freeTally": 3300,
+              "total": 3908,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Series Actress of the Year 2026",
+          "category": "voting.series.6",
+          "targetLabel": "Lalina Schuett",
+          "candidateId": "6b13a895a62e28ee11499cfd",
+          "dataIncomplete": false,
+          "isFirst": false,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499cfe",
+            "name": "Engfa Waraha",
+            "nameTh": "อิงฟ้า วราหะ",
+            "tally": 406558,
+            "freeTally": 56910,
+            "total": 463468,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499cfd",
+            "name": "Lalina Schuett",
+            "nameTh": "ลีน่า - ลลินา ชูเอ็ทท์",
+            "tally": 23254,
+            "freeTally": 422690,
+            "total": 445944,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 3,
+            "totalCount": 8
+          },
+          "previous": {
+            "id": "6b13a895a62e28ee11499cfb",
+            "name": "Charlotte Austin",
+            "nameTh": "ชาล็อต ออสติน",
+            "tally": 301610,
+            "freeTally": 154270,
+            "total": 455880,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 2
+          },
+          "next": {
+            "id": "6b13a895a62e28ee11499d00",
+            "name": "Bint - Sireethorn Leearamwat",
+            "nameTh": "บิ๊นท์ - สิรีธร ลีห์อร่ามวัฒน์",
+            "tally": 11763,
+            "freeTally": 13095,
+            "total": 24858,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 4
+          },
+          "leadGap": 421086,
+          "scores": {
+            "6b13a895a62e28ee11499cfe": 463468,
+            "6b13a895a62e28ee11499cfb": 455880,
+            "6b13a895a62e28ee11499cfd": 445944,
+            "6b13a895a62e28ee11499d00": 24858,
+            "6b13a895a62e28ee11499cff": 16946,
+            "6b13a895a62e28ee11499d01": 12435,
+            "6b13a895a62e28ee11499cfc": 9060,
+            "6b13a895a62e28ee11499d02": 3335
+          },
+          "tallyScores": {
+            "6b13a895a62e28ee11499cfe": 406558,
+            "6b13a895a62e28ee11499cfb": 301610,
+            "6b13a895a62e28ee11499cfd": 23254,
+            "6b13a895a62e28ee11499d00": 11763,
+            "6b13a895a62e28ee11499cff": 11706,
+            "6b13a895a62e28ee11499d01": 9590,
+            "6b13a895a62e28ee11499cfc": 1190,
+            "6b13a895a62e28ee11499d02": 1260
+          },
+          "freeScores": {
+            "6b13a895a62e28ee11499cfe": 56910,
+            "6b13a895a62e28ee11499cfb": 154270,
+            "6b13a895a62e28ee11499cfd": 422690,
+            "6b13a895a62e28ee11499d00": 13095,
+            "6b13a895a62e28ee11499cff": 5240,
+            "6b13a895a62e28ee11499d01": 2845,
+            "6b13a895a62e28ee11499cfc": 7870,
+            "6b13a895a62e28ee11499d02": 2075
+          },
+          "gaps": {
+            "tallyGap": 278356,
+            "freeTallyGap": -268420,
+            "totalGap": 9936
+          },
+          "allCandidates": [
+            {
+              "id": "6b13a895a62e28ee11499cfe",
+              "name": "Engfa Waraha",
+              "nameTh": "อิงฟ้า วราหะ",
+              "tally": 406558,
+              "freeTally": 56910,
+              "total": 463468,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cfb",
+              "name": "Charlotte Austin",
+              "nameTh": "ชาล็อต ออสติน",
+              "tally": 301610,
+              "freeTally": 154270,
+              "total": 455880,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cfd",
+              "name": "Lina - Lalina Schuett",
+              "nameTh": "ลีน่า - ลลินา ชูเอ็ทท์",
+              "tally": 23254,
+              "freeTally": 422690,
+              "total": 445944,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499d00",
+              "name": "Bint - Sireethorn Leearamwat",
+              "nameTh": "บิ๊นท์ - สิรีธร ลีห์อร่ามวัฒน์",
+              "tally": 11763,
+              "freeTally": 13095,
+              "total": 24858,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cff",
+              "name": "Puinune - Warangsiri Thanajarasworapat",
+              "nameTh": "ปุยนุ่น - วรางค์ศิริ ธนจรัสวรภัทร์",
+              "tally": 11706,
+              "freeTally": 5240,
+              "total": 16946,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499d01",
+              "name": "Orm Kornnaphat Sethratanapong",
+              "nameTh": "ออม กรณ์นภัส เศรษฐรัตนพงศ์",
+              "tally": 9590,
+              "freeTally": 2845,
+              "total": 12435,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cfc",
+              "name": "Lingling - Sirilak Kwong",
+              "nameTh": "หลิงหลิง - ศิริลักษณ์ คอง",
+              "tally": 1190,
+              "freeTally": 7870,
+              "total": 9060,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499d02",
+              "name": "Earnearn - Fatima Dechawaleekul",
+              "nameTh": "เอินเอิน - ฟาติมา เดชะวลีกุล",
+              "tally": 1260,
+              "freeTally": 2075,
+              "total": 3335,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Thai Movie of the Year",
+          "category": "voting.movie.0",
+          "targetLabel": "Her in frame",
+          "candidateId": "6b13a895a62e28ee11499ca5",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499ca5",
+            "name": "Her in frame",
+            "nameTh": "เธอในภาพนั้น",
+            "tally": 3635,
+            "freeTally": 363930,
+            "total": 367565,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499ca5",
+            "name": "Her in frame",
+            "nameTh": "เธอในภาพนั้น",
+            "tally": 3635,
+            "freeTally": 363930,
+            "total": 367565,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "next": {
+            "id": "6b13a895a62e28ee11499ca8",
+            "name": "Possessed",
+            "nameTh": "ผีเข้า",
+            "tally": 1929,
+            "freeTally": 211560,
+            "total": 213489,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 2
+          },
+          "leadGap": 154076,
+          "scores": {
+            "6b13a895a62e28ee11499ca5": 367565,
+            "6b13a895a62e28ee11499ca8": 213489,
+            "6b13a895a62e28ee11499ca3": 92809,
+            "6b13a895a62e28ee11499ca7": 44518,
+            "6b13a895a62e28ee11499ca4": 3335,
+            "6b13a895a62e28ee11499ca6": 2517,
+            "6b13a895a62e28ee11499ca9": 2357,
+            "6b13a895a62e28ee11499caa": 1190
+          },
+          "tallyScores": {
+            "6b13a895a62e28ee11499ca5": 3635,
+            "6b13a895a62e28ee11499ca8": 1929,
+            "6b13a895a62e28ee11499ca3": 2354,
+            "6b13a895a62e28ee11499ca7": 868,
+            "6b13a895a62e28ee11499ca4": 0,
+            "6b13a895a62e28ee11499ca6": 92,
+            "6b13a895a62e28ee11499ca9": 22,
+            "6b13a895a62e28ee11499caa": 0
+          },
+          "freeScores": {
+            "6b13a895a62e28ee11499ca5": 363930,
+            "6b13a895a62e28ee11499ca8": 211560,
+            "6b13a895a62e28ee11499ca3": 90455,
+            "6b13a895a62e28ee11499ca7": 43650,
+            "6b13a895a62e28ee11499ca4": 3335,
+            "6b13a895a62e28ee11499ca6": 2425,
+            "6b13a895a62e28ee11499ca9": 2335,
+            "6b13a895a62e28ee11499caa": 1190
+          },
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895a62e28ee11499ca5",
+              "name": "Her in frame",
+              "nameTh": "เธอในภาพนั้น",
+              "tally": 3635,
+              "freeTally": 363930,
+              "total": 367565,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca8",
+              "name": "Possessed",
+              "nameTh": "ผีเข้า",
+              "tally": 1929,
+              "freeTally": 211560,
+              "total": 213489,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca3",
+              "name": "Inherit",
+              "nameTh": "คุณยายวรนาฏ",
+              "tally": 2354,
+              "freeTally": 90455,
+              "total": 92809,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca7",
+              "name": "The Stain",
+              "nameTh": "ราคี",
+              "tally": 868,
+              "freeTally": 43650,
+              "total": 44518,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca4",
+              "name": "Henry's First Dates",
+              "nameTh": "จีบซ้ำซ้ำ เฮนรี่จำไม่ได้",
+              "tally": 0,
+              "freeTally": 3335,
+              "total": 3335,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca6",
+              "name": "TAME",
+              "nameTh": "TAME เลี้ยงไม่เชื่อง",
+              "tally": 92,
+              "freeTally": 2425,
+              "total": 2517,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ca9",
+              "name": "Our House",
+              "nameTh": "ข้างบ้าน",
+              "tally": 22,
+              "freeTally": 2335,
+              "total": 2357,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499caa",
+              "name": "In the Name of Love",
+              "nameTh": "อัศจรรย์วันทอง",
+              "tally": 0,
+              "freeTally": 1190,
+              "total": 1190,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Ensemble Cast of the Year",
+          "category": "voting.movie.6",
+          "targetLabel": "Her in frame",
+          "candidateId": "6b13a895a62e28ee11499ccc",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499ccc",
+            "name": "Her in frame",
+            "nameTh": "เธอในภาพนั้น",
+            "tally": 243,
+            "freeTally": 256665,
+            "total": 256908,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499ccc",
+            "name": "Her in frame",
+            "nameTh": "เธอในภาพนั้น",
+            "tally": 243,
+            "freeTally": 256665,
+            "total": 256908,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "next": {
+            "id": "6b13a895a62e28ee11499ccf",
+            "name": "Inherit",
+            "nameTh": "คุณยายวรนาฏ",
+            "tally": 110,
+            "freeTally": 85825,
+            "total": 85935,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 2
+          },
+          "leadGap": 170973,
+          "scores": {
+            "6b13a895a62e28ee11499ccc": 256908,
+            "6b13a895a62e28ee11499ccf": 85935,
+            "6b13a895a62e28ee11499ccb": 36587,
+            "6b13a895a62e28ee11499ccd": 1820,
+            "6b13a895a62e28ee11499cce": 1435,
+            "6b13a895a62e28ee11499cd0": 430,
+            "6b13a895a62e28ee11499cd2": 260,
+            "6b13a895a62e28ee11499cd1": 190
+          },
+          "tallyScores": {
+            "6b13a895a62e28ee11499ccc": 243,
+            "6b13a895a62e28ee11499ccf": 110,
+            "6b13a895a62e28ee11499ccb": 12,
+            "6b13a895a62e28ee11499ccd": 0,
+            "6b13a895a62e28ee11499cce": 5,
+            "6b13a895a62e28ee11499cd0": 0,
+            "6b13a895a62e28ee11499cd2": 0,
+            "6b13a895a62e28ee11499cd1": 10
+          },
+          "freeScores": {
+            "6b13a895a62e28ee11499ccc": 256665,
+            "6b13a895a62e28ee11499ccf": 85825,
+            "6b13a895a62e28ee11499ccb": 36575,
+            "6b13a895a62e28ee11499ccd": 1820,
+            "6b13a895a62e28ee11499cce": 1430,
+            "6b13a895a62e28ee11499cd0": 430,
+            "6b13a895a62e28ee11499cd2": 260,
+            "6b13a895a62e28ee11499cd1": 180
+          },
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895a62e28ee11499ccc",
+              "name": "Her in frame",
+              "nameTh": "เธอในภาพนั้น",
+              "tally": 243,
+              "freeTally": 256665,
+              "total": 256908,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499ccf",
+              "name": "Inherit",
+              "nameTh": "คุณยายวรนาฏ",
+              "tally": 110,
+              "freeTally": 85825,
+              "total": 85935,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ccb",
+              "name": "The Stain",
+              "nameTh": "ราคี",
+              "tally": 12,
+              "freeTally": 36575,
+              "total": 36587,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ccd",
+              "name": "Henry's First Dates",
+              "nameTh": "จีบซ้ำซ้ำ เฮนรี่จำไม่ได้",
+              "tally": 0,
+              "freeTally": 1820,
+              "total": 1820,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cce",
+              "name": "TAME",
+              "nameTh": "TAME เลี้ยงไม่เชื่อง",
+              "tally": 5,
+              "freeTally": 1430,
+              "total": 1435,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd0",
+              "name": "Death Whisperer: Saming the Werebeast",
+              "nameTh": "ธี่หยด สมิงเขาขวาง",
+              "tally": 0,
+              "freeTally": 430,
+              "total": 430,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd2",
+              "name": "The Confession",
+              "nameTh": "คำสารภาพของหมอผี",
+              "tally": 0,
+              "freeTally": 260,
+              "total": 260,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd1",
+              "name": "Our House",
+              "nameTh": "ข้างบ้าน",
+              "tally": 10,
+              "freeTally": 180,
+              "total": 190,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Girl Love Series of the Year",
+          "category": "voting.series.3",
+          "targetLabel": "PLS Love",
+          "candidateId": "6b13a895a62e28ee11499ced",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499ced",
+            "name": "PLS Love",
+            "nameTh": "รักได้ไหม",
+            "tally": 288297,
+            "freeTally": 467070,
+            "total": 755367,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499ced",
+            "name": "PLS Love",
+            "nameTh": "รักได้ไหม",
+            "tally": 288297,
+            "freeTally": 467070,
+            "total": 755367,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "next": {
+            "id": "6b13a895a62e28ee11499cf1",
+            "name": "Fulfill",
+            "nameTh": "รักเติมเต็ม",
+            "tally": 476070,
+            "freeTally": 216810,
+            "total": 692880,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 2
+          },
+          "leadGap": 62487,
+          "scores": {
+            "6b13a895a62e28ee11499ced": 755367,
+            "6b13a895a62e28ee11499cf1": 692880,
+            "6b13a895a62e28ee11499cec": 125029,
+            "6b13a895a62e28ee11499cf2": 38457,
+            "6b13a895a62e28ee11499ceb": 33700,
+            "6b13a895a62e28ee11499cf0": 21440,
+            "6b13a895a62e28ee11499cef": 9838,
+            "6b13a895a62e28ee11499cee": 5258
+          },
+          "tallyScores": {
+            "6b13a895a62e28ee11499ced": 288297,
+            "6b13a895a62e28ee11499cf1": 476070,
+            "6b13a895a62e28ee11499cec": 4414,
+            "6b13a895a62e28ee11499cf2": 33282,
+            "6b13a895a62e28ee11499ceb": 10895,
+            "6b13a895a62e28ee11499cf0": 10895,
+            "6b13a895a62e28ee11499cef": 3113,
+            "6b13a895a62e28ee11499cee": 428
+          },
+          "freeScores": {
+            "6b13a895a62e28ee11499ced": 467070,
+            "6b13a895a62e28ee11499cf1": 216810,
+            "6b13a895a62e28ee11499cec": 120615,
+            "6b13a895a62e28ee11499cf2": 5175,
+            "6b13a895a62e28ee11499ceb": 22805,
+            "6b13a895a62e28ee11499cf0": 10545,
+            "6b13a895a62e28ee11499cef": 6725,
+            "6b13a895a62e28ee11499cee": 4830
+          },
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895a62e28ee11499ced",
+              "name": "PLS Love",
+              "nameTh": "รักได้ไหม",
+              "tally": 288297,
+              "freeTally": 467070,
+              "total": 755367,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499cf1",
+              "name": "Fulfill",
+              "nameTh": "รักเติมเต็ม",
+              "tally": 476070,
+              "freeTally": 216810,
+              "total": 692880,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cec",
+              "name": "The Water",
+              "nameTh": "นทีร้อยเล่ห์",
+              "tally": 4414,
+              "freeTally": 120615,
+              "total": 125029,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cf2",
+              "name": "Broken of love",
+              "nameTh": "หัวใจช้ำรัก",
+              "tally": 33282,
+              "freeTally": 5175,
+              "total": 38457,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499ceb",
+              "name": "Khom Khlang",
+              "nameTh": "ข่มขลัง",
+              "tally": 10895,
+              "freeTally": 22805,
+              "total": 33700,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cf0",
+              "name": "Hometown Romance",
+              "nameTh": "คุณแฟนบ้านนอก",
+              "tally": 10895,
+              "freeTally": 10545,
+              "total": 21440,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cef",
+              "name": "The Fire",
+              "nameTh": "โซ่รักอัคนี",
+              "tally": 3113,
+              "freeTally": 6725,
+              "total": 9838,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cee",
+              "name": "In Love Forever",
+              "nameTh": "วาดฝันวันวิวาห์",
+              "tally": 428,
+              "freeTally": 4830,
+              "total": 5258,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Lalina Schuett · Actress of the Year",
+          "category": "voting.movie.2",
+          "targetLabel": "Her in frame / Lalina Schuett",
+          "candidateId": "6b13a895a62e28ee11499cb3",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499cb3",
+            "name": "Lalina Schuett",
+            "nameTh": "ลลินา ชูเอ็ทท์",
+            "tally": 75688,
+            "freeTally": 426425,
+            "total": 502113,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499cb3",
+            "name": "Her in frame / Lalina Schuett",
+            "nameTh": "ลลินา ชูเอ็ทท์",
+            "tally": 75688,
+            "freeTally": 426425,
+            "total": 502113,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "next": {
+            "id": "6b13a895a62e28ee11499cb5",
+            "name": "Engfa Waraha",
+            "nameTh": "อิงฟ้า วราหะ",
+            "tally": 402182,
+            "freeTally": 60885,
+            "total": 463067,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 2
+          },
+          "leadGap": 39046,
+          "scores": {
+            "6b13a895a62e28ee11499cb3": 502113,
+            "6b13a895a62e28ee11499cb5": 463067,
+            "6b13a895a62e28ee11499cb8": 251582,
+            "6b13a895a62e28ee11499cb4": 7268,
+            "6b13a895a62e28ee11499cb6": 5248,
+            "6b13a895a62e28ee11499cb9": 5125,
+            "6b13a895a62e28ee11499cba": 3060,
+            "6b13a895a62e28ee11499cb7": 1703
+          },
+          "tallyScores": {
+            "6b13a895a62e28ee11499cb3": 75688,
+            "6b13a895a62e28ee11499cb5": 402182,
+            "6b13a895a62e28ee11499cb8": 34572,
+            "6b13a895a62e28ee11499cb4": 3823,
+            "6b13a895a62e28ee11499cb6": 2643,
+            "6b13a895a62e28ee11499cb9": 1045,
+            "6b13a895a62e28ee11499cba": 1390,
+            "6b13a895a62e28ee11499cb7": 618
+          },
+          "freeScores": {
+            "6b13a895a62e28ee11499cb3": 426425,
+            "6b13a895a62e28ee11499cb5": 60885,
+            "6b13a895a62e28ee11499cb8": 217010,
+            "6b13a895a62e28ee11499cb4": 3445,
+            "6b13a895a62e28ee11499cb6": 2605,
+            "6b13a895a62e28ee11499cb9": 4080,
+            "6b13a895a62e28ee11499cba": 1670,
+            "6b13a895a62e28ee11499cb7": 1085
+          },
           "gaps": null,
           "allCandidates": [
             {
               "id": "6b13a895a62e28ee11499cb3",
               "name": "Lalina Schuett",
               "nameTh": "ลลินา ชูเอ็ทท์",
-              "tally": 73925,
-              "freeTally": 389260,
-              "total": 463185,
+              "tally": 75688,
+              "freeTally": 426425,
+              "total": 502113,
               "tallyMissing": false,
               "freeTallyMissing": false,
               "isTarget": true
@@ -2196,9 +2849,9 @@
               "id": "6b13a895a62e28ee11499cb5",
               "name": "Engfa Waraha",
               "nameTh": "อิงฟ้า วราหะ",
-              "tally": 402142,
-              "freeTally": 57955,
-              "total": 460097,
+              "tally": 402182,
+              "freeTally": 60885,
+              "total": 463067,
               "tallyMissing": false,
               "freeTallyMissing": false,
               "isTarget": false
@@ -2208,8 +2861,8 @@
               "name": "Eisaya Hosuwan",
               "nameTh": "อิษยา ฮอสุวรรณ",
               "tally": 34572,
-              "freeTally": 215135,
-              "total": 249707,
+              "freeTally": 217010,
+              "total": 251582,
               "tallyMissing": false,
               "freeTallyMissing": false,
               "isTarget": false
@@ -2219,8 +2872,8 @@
               "name": "Nicha Yontararak",
               "nameTh": "ณิชา ยนตรรักษ์",
               "tally": 3823,
-              "freeTally": 3420,
-              "total": 7243,
+              "freeTally": 3445,
+              "total": 7268,
               "tallyMissing": false,
               "freeTallyMissing": false,
               "isTarget": false
@@ -2252,8 +2905,8 @@
               "name": "Jorin Khumpiraphan",
               "nameTh": "โจริญ คัมภีรพันธุ์",
               "tally": 1390,
-              "freeTally": 1665,
-              "total": 3055,
+              "freeTally": 1670,
+              "total": 3060,
               "tallyMissing": false,
               "freeTallyMissing": false,
               "isTarget": false
@@ -2266,6 +2919,173 @@
               "freeTally": 1085,
               "total": 1703,
               "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            }
+          ]
+        },
+        {
+          "awardName": "Original Movie Song of the Year",
+          "category": "voting.movie.5",
+          "targetLabel": "Her in frame · Timeless - Aheye 4EVE",
+          "candidateId": "6b13a895a62e28ee11499cd4",
+          "dataIncomplete": false,
+          "isFirst": true,
+          "firstPlace": {
+            "id": "6b13a895a62e28ee11499cd4",
+            "name": "Timeless - Aheye 4EVE",
+            "nameTh": "Timeless คนเดียวที่รักเสมอ - อ๊ะอาย 4EVE",
+            "tally": 162,
+            "freeTally": 122830,
+            "total": 122992,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true
+          },
+          "target": {
+            "id": "6b13a895a62e28ee11499cd4",
+            "name": "Her in frame · Timeless - Aheye 4EVE",
+            "nameTh": "Timeless คนเดียวที่รักเสมอ - อ๊ะอาย 4EVE",
+            "tally": 162,
+            "freeTally": 122830,
+            "total": 122992,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": true,
+            "rank": 1,
+            "totalCount": 8
+          },
+          "previous": null,
+          "next": {
+            "id": "6b13a895a62e28ee11499cd8",
+            "name": "Tayaat Asoon - Palmy",
+            "nameTh": "ทายาทอสูร - Palmy",
+            "tally": 162,
+            "freeTally": 84140,
+            "total": 84302,
+            "tallyMissing": false,
+            "freeTallyMissing": false,
+            "isTarget": false,
+            "rank": 2
+          },
+          "leadGap": 38690,
+          "scores": {
+            "6b13a895a62e28ee11499cd4": 122992,
+            "6b13a895a62e28ee11499cd8": 84302,
+            "6b13a895a62e28ee11499cd5": 43610,
+            "6b13a895a62e28ee11499cd3": 1595,
+            "6b13a895a62e28ee11499cd9": 1055,
+            "6b13a895a62e28ee11499cd7": 940,
+            "6b13a895a62e28ee11499cda": 880,
+            "6b13a895a62e28ee11499cd6": 820
+          },
+          "tallyScores": {
+            "6b13a895a62e28ee11499cd4": 162,
+            "6b13a895a62e28ee11499cd8": 162,
+            "6b13a895a62e28ee11499cd5": 255,
+            "6b13a895a62e28ee11499cd3": 10,
+            "6b13a895a62e28ee11499cd9": 0,
+            "6b13a895a62e28ee11499cd7": 0,
+            "6b13a895a62e28ee11499cda": 0,
+            "6b13a895a62e28ee11499cd6": 0
+          },
+          "freeScores": {
+            "6b13a895a62e28ee11499cd4": 122830,
+            "6b13a895a62e28ee11499cd8": 84140,
+            "6b13a895a62e28ee11499cd5": 43355,
+            "6b13a895a62e28ee11499cd3": 1585,
+            "6b13a895a62e28ee11499cd9": 1055,
+            "6b13a895a62e28ee11499cd7": 940,
+            "6b13a895a62e28ee11499cda": 880,
+            "6b13a895a62e28ee11499cd6": 820
+          },
+          "gaps": null,
+          "allCandidates": [
+            {
+              "id": "6b13a895a62e28ee11499cd4",
+              "name": "Timeless - Aheye 4EVE",
+              "nameTh": "Timeless คนเดียวที่รักเสมอ - อ๊ะอาย 4EVE",
+              "tally": 162,
+              "freeTally": 122830,
+              "total": 122992,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": true
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd8",
+              "name": "Tayaat Asoon - Palmy",
+              "nameTh": "ทายาทอสูร - Palmy",
+              "tally": 162,
+              "freeTally": 84140,
+              "total": 84302,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd5",
+              "name": "Malee - Engfa Waraha",
+              "nameTh": "มาลี - อิงฟ้า วราหะ",
+              "tally": 255,
+              "freeTally": 43355,
+              "total": 43610,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd3",
+              "name": "Rak Na Tae Wa - Nadech Kugimiya",
+              "nameTh": "รักนะ แต่ว่า - ณเดชน์ คูกิมิยะ",
+              "tally": 10,
+              "freeTally": 1585,
+              "total": 1595,
+              "tallyMissing": false,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd9",
+              "name": "Nok Noi - BOWKYLION",
+              "nameTh": "นกน้อย - BOWKYLION",
+              "tally": 0,
+              "freeTally": 1055,
+              "total": 1055,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd7",
+              "name": "Prayer for Isara - Salin",
+              "nameTh": "Prayer for Isara - Salin",
+              "tally": 0,
+              "freeTally": 940,
+              "total": 940,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cda",
+              "name": "Pawang Jit - Prang Prangthip",
+              "nameTh": "ภวังค์จิต - ปราง ปรางทิพย์",
+              "tally": 0,
+              "freeTally": 880,
+              "total": 880,
+              "tallyMissing": true,
+              "freeTallyMissing": false,
+              "isTarget": false
+            },
+            {
+              "id": "6b13a895a62e28ee11499cd6",
+              "name": "Hak E-Lee Der - Snack Atcharee",
+              "nameTh": "ฮักอีหลีเด้อ - สแน็ก อัจฉรีย์",
+              "tally": 0,
+              "freeTally": 820,
+              "total": 820,
+              "tallyMissing": true,
               "freeTallyMissing": false,
               "isTarget": false
             }
@@ -2426,6 +3246,56 @@
             "votes": 202
           }
         ]
+      },
+      {
+        "recordedAt": "2026-12-16T18:22:48.544Z",
+        "pollId": "YarVNYB",
+        "title": "โหวต Outstanding Rising Star Award",
+        "source": "api",
+        "dataTimeUnix": 1797445101874,
+        "totalVotes": 44454,
+        "options": [
+          {
+            "id": "0",
+            "name": "ชาล็อต ออสติน",
+            "votes": 19494
+          },
+          {
+            "id": "1",
+            "name": "หมิว - ณัชชา เตชะมงคลาภิวัฒน์",
+            "votes": 14568
+          },
+          {
+            "id": "7",
+            "name": "แบงค์ - อาทิตย์ ตั้งวิบูลย์พาณิชย์",
+            "votes": 4219
+          },
+          {
+            "id": "6",
+            "name": "อู่อู๋ - ธนภูมิ เศรษฐสิทธิกุล",
+            "votes": 2925
+          },
+          {
+            "id": "3",
+            "name": "ลีน่า - ลลินา ชูเอ็ทท์",
+            "votes": 2083
+          },
+          {
+            "id": "2",
+            "name": "เซฟ - วรพงษ์ วาเลาะ",
+            "votes": 624
+          },
+          {
+            "id": "5",
+            "name": "เจมส์ - ศุภมงคล วงศ์วิสุทธิ์",
+            "votes": 292
+          },
+          {
+            "id": "4",
+            "name": "ตี๋ - บุญยเกียรติ วงค์ษาแจ่ม",
+            "votes": 249
+          }
+        ]
       }
     ],
     "vXJNj83": [
@@ -2576,6 +3446,56 @@
             "id": "4",
             "name": "โซ่รักอัคนี (The Fire)",
             "votes": 573
+          }
+        ]
+      },
+      {
+        "recordedAt": "2026-12-16T18:22:48.560Z",
+        "pollId": "vXJNj83",
+        "title": "โหวตซีรีส์ไทยแห่งปี (GL) (Thai Series of the Year - GL)",
+        "source": "api",
+        "dataTimeUnix": 1797445106831,
+        "totalVotes": 52288,
+        "options": [
+          {
+            "id": "3",
+            "name": "วาดฝันวันวิวาห์ (In Love Forever)",
+            "votes": 16882
+          },
+          {
+            "id": "2",
+            "name": "รักได้ไหม (PLS Love)",
+            "votes": 16141
+          },
+          {
+            "id": "1",
+            "name": "นทีร้อยเล่ห์ (The Water)",
+            "votes": 8261
+          },
+          {
+            "id": "0",
+            "name": "ข่มขลัง (Khom Khlang)",
+            "votes": 4319
+          },
+          {
+            "id": "6",
+            "name": "รักเติมเต็ม (Fulfill)",
+            "votes": 4016
+          },
+          {
+            "id": "7",
+            "name": "หัวใจช้ำรัก (Broken of love)",
+            "votes": 1180
+          },
+          {
+            "id": "5",
+            "name": "คุณแฟนบ้านนอก (Hometown Romance)",
+            "votes": 883
+          },
+          {
+            "id": "4",
+            "name": "โซ่รักอัคนี (The Fire)",
+            "votes": 606
           }
         ]
       }
@@ -2730,6 +3650,56 @@
             "votes": 370
           }
         ]
+      },
+      {
+        "recordedAt": "2026-12-16T18:22:48.543Z",
+        "pollId": "0M23E0z",
+        "title": "โหวต Outstanding Thai Series on the Global Stage",
+        "source": "api",
+        "dataTimeUnix": 1797445293106,
+        "totalVotes": 56636,
+        "options": [
+          {
+            "id": "7",
+            "name": "วาดฝันวันวิวาห์ (In Love Forever)",
+            "votes": 17808
+          },
+          {
+            "id": "0",
+            "name": "รักได้ไหม (PLS Love)",
+            "votes": 15097
+          },
+          {
+            "id": "5",
+            "name": "นทีร้อยเล่ห์ (The Water)",
+            "votes": 10908
+          },
+          {
+            "id": "4",
+            "name": "ด้วงกับเธอ (Duang with You)",
+            "votes": 4385
+          },
+          {
+            "id": "3",
+            "name": "คนโง่รักเข(ล)า (Fool in Love)",
+            "votes": 3878
+          },
+          {
+            "id": "6",
+            "name": "ข่มขลัง (Khom Khlang)",
+            "votes": 3287
+          },
+          {
+            "id": "2",
+            "name": "รักสุดใจนายแฟนบอย (Mr. Fanboy)",
+            "votes": 882
+          },
+          {
+            "id": "1",
+            "name": "นูร์ (Nour)",
+            "votes": 391
+          }
+        ]
       }
     ],
     "MLGrk00": [
@@ -2880,6 +3850,56 @@
             "id": "7",
             "name": "เอินเอิน - ฟาติมา เดชะวลีกุล",
             "votes": 490
+          }
+        ]
+      },
+      {
+        "recordedAt": "2026-12-16T18:22:48.554Z",
+        "pollId": "MLGrk00",
+        "title": "โหวตนักแสดงหญิง ประเภทซีรีส์แห่งปี (Actress in a Series of the Year)",
+        "source": "api",
+        "dataTimeUnix": 1797445226806,
+        "totalVotes": 60215,
+        "options": [
+          {
+            "id": "0",
+            "name": "ชาล็อต ออสติน",
+            "votes": 18647
+          },
+          {
+            "id": "2",
+            "name": "ลีน่า - ลลินา ชูเอ็ทท์",
+            "votes": 14855
+          },
+          {
+            "id": "1",
+            "name": "หลิงหลิง - ศิริลักษณ์ คอง",
+            "votes": 10246
+          },
+          {
+            "id": "6",
+            "name": "ออม กรณ์นภัส เศรษฐรัตนพงศ์",
+            "votes": 7117
+          },
+          {
+            "id": "3",
+            "name": "อิงฟ้า วราหะ",
+            "votes": 3987
+          },
+          {
+            "id": "5",
+            "name": "บิ๊นท์ - สิรีธร ลีห์อร่ามวัฒน์",
+            "votes": 3718
+          },
+          {
+            "id": "4",
+            "name": "ปุยนุ่น - วรางค์ศิริ ธนจรัสวรภัทร์",
+            "votes": 1104
+          },
+          {
+            "id": "7",
+            "name": "เอินเอิน - ฟาติมา เดชะวลีกุล",
+            "votes": 541
           }
         ]
       }
@@ -3034,6 +4054,56 @@
             "votes": 238
           }
         ]
+      },
+      {
+        "recordedAt": "2026-12-16T18:22:48.560Z",
+        "pollId": "MLGrkM3",
+        "title": "โหวตคู่นักแสดงแห่งปี  (Couple of the Year - Best Couple)",
+        "source": "api",
+        "dataTimeUnix": 1797445288232,
+        "totalVotes": 51984,
+        "options": [
+          {
+            "id": "4",
+            "name": "ลีน่า - ลลินา ชูเอ็ทท์ หมิว - ณัชชา เตชะมงคลาภิวัฒน์",
+            "votes": 15296
+          },
+          {
+            "id": "6",
+            "name": "อิงฟ้า วราหะ ชาร์ล็อต ออสติน",
+            "votes": 10589
+          },
+          {
+            "id": "0",
+            "name": "หยิ่น - อานันท์ ว่อง วอร์ - วนรัตน์ รัศมีรัตน์",
+            "votes": 9369
+          },
+          {
+            "id": "5",
+            "name": "แบงค์ - อาทิตย์ ตั้งวิบูลย์พาณิชย์ คอปเตอร์ - นันทพงศ์ วงศ์สกุลยง",
+            "votes": 4814
+          },
+          {
+            "id": "3",
+            "name": "ตี๋ตี๋ - วันพิชิต นิมิตภาคภูมิ ป๋อ - ศุภการ จิรโชติกุล",
+            "votes": 4781
+          },
+          {
+            "id": "1",
+            "name": "อู่อู๋ - ธนภูมิ เศรษฐสิทธิกุล เซฟ - วรพงษ์ วาเลาะ",
+            "votes": 3427
+          },
+          {
+            "id": "2",
+            "name": "บิ๊นท์ - สิรีธร ลีห์อร่ามวัฒน์ ปุยนุ่น - วรางค์ศิริ ธนจรัสวรภัทร์",
+            "votes": 3411
+          },
+          {
+            "id": "7",
+            "name": "ตี๋ - บุญยเกียรติ วงค์ษาแจ่ม เฮง - ทัตพงศ์ โรจน์แสงเรือง",
+            "votes": 297
+          }
+        ]
       }
     ],
     "wJXNGq5": [
@@ -3184,6 +4254,56 @@
             "id": "6",
             "name": "ข้างบ้าน (Our House)",
             "votes": 89
+          }
+        ]
+      },
+      {
+        "recordedAt": "2026-12-16T18:22:48.653Z",
+        "pollId": "wJXNGq5",
+        "title": "โหวตนักแสดงกลุ่มแห่งปี",
+        "source": "api",
+        "dataTimeUnix": 1797445214502,
+        "totalVotes": 14254,
+        "options": [
+          {
+            "id": "1",
+            "name": "เธอในภาพนั้น (Her in frame)",
+            "votes": 9637
+          },
+          {
+            "id": "0",
+            "name": "ราคี (The Stain)",
+            "votes": 2274
+          },
+          {
+            "id": "4",
+            "name": "คุณยายวรนาฏ (Inherit)",
+            "votes": 1734
+          },
+          {
+            "id": "5",
+            "name": "ธี่หยด สมิงเขาขวาง",
+            "votes": 148
+          },
+          {
+            "id": "3",
+            "name": "TAME เลี้ยงไม่เชื่อง",
+            "votes": 142
+          },
+          {
+            "id": "2",
+            "name": "จีบซ้ำซ้ำ เฮนรี่จำไม่ได้",
+            "votes": 118
+          },
+          {
+            "id": "7",
+            "name": "คำสารภาพของหมอผี",
+            "votes": 102
+          },
+          {
+            "id": "6",
+            "name": "ข้างบ้าน (Our House)",
+            "votes": 99
           }
         ]
       }
@@ -3338,6 +4458,56 @@
             "votes": 138
           }
         ]
+      },
+      {
+        "recordedAt": "2026-12-16T18:22:48.596Z",
+        "pollId": "mWvQ1Ee",
+        "title": "โหวตนักแสดงนำหญิง ประเภท ภาพยนตร์แห่งปี",
+        "source": "api",
+        "dataTimeUnix": 1797444744252,
+        "totalVotes": 23459,
+        "options": [
+          {
+            "id": "0",
+            "name": "ลลินา ชูเอ็ทท์ - Her in frame เธอในภาพนั้น",
+            "votes": 12915
+          },
+          {
+            "id": "2",
+            "name": "อิงฟ้า วราหะ - ราคี (The Stain)",
+            "votes": 5379
+          },
+          {
+            "id": "5",
+            "name": "อิษยา ฮอสุวรรณ - ผีเข้า",
+            "votes": 3038
+          },
+          {
+            "id": "1",
+            "name": "ณิชา ยนตรรักษ์ - จีบซ้ำซ้ำ เฮนรี่จำไม่ได้",
+            "votes": 829
+          },
+          {
+            "id": "4",
+            "name": "ศรัณย์รัชต์ เผือกพิพัฒน์ - ข้างบ้าน (Our House)",
+            "votes": 631
+          },
+          {
+            "id": "3",
+            "name": "พิมพ์มาดา ใจสักเสริญ - TAME เลี้ยงไม่เชื่อง",
+            "votes": 276
+          },
+          {
+            "id": "6",
+            "name": "อัจฉรีย์ ศรีสุข - อีแหล่ แอรี่ เกาหลี โอปป้า",
+            "votes": 239
+          },
+          {
+            "id": "7",
+            "name": "โจริญ คัมภีรพันธุ์ - เทอม 4",
+            "votes": 152
+          }
+        ]
       }
     ],
     "vXJY8W3": [
@@ -3488,6 +4658,56 @@
             "id": "7",
             "name": "อัศจรรย์วันทอง (In the Name of Love)",
             "votes": 154
+          }
+        ]
+      },
+      {
+        "recordedAt": "2026-12-16T18:22:48.448Z",
+        "pollId": "vXJY8W3",
+        "title": "โหวตภาพยนตร์ไทยแห่งปี",
+        "source": "api",
+        "dataTimeUnix": 1797445263536,
+        "totalVotes": 18902,
+        "options": [
+          {
+            "id": "2",
+            "name": "เธอในภาพนั้น (Her in Frame)",
+            "votes": 10749
+          },
+          {
+            "id": "4",
+            "name": "ราคี (The Stain)",
+            "votes": 3005
+          },
+          {
+            "id": "5",
+            "name": "ผีเข้า (Possessed)",
+            "votes": 2497
+          },
+          {
+            "id": "0",
+            "name": "คุณยายวรนาฏ (Inherit)",
+            "votes": 1942
+          },
+          {
+            "id": "3",
+            "name": "TAME เลี้ยงไม่เชื่อง",
+            "votes": 205
+          },
+          {
+            "id": "6",
+            "name": "ข้างบ้าน (Our House)",
+            "votes": 174
+          },
+          {
+            "id": "1",
+            "name": "จีบซ้ำซ้ำ เฮนรี่จำไม่ได้ (Henry's First Dates)",
+            "votes": 168
+          },
+          {
+            "id": "7",
+            "name": "อัศจรรย์วันทอง (In the Name of Love)",
+            "votes": 162
           }
         ]
       }

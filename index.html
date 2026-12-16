@@ -276,6 +276,91 @@
     .rank-chip.first { background: #16a34a; color: #ffffff; }
     .rank-chip.chase { background: #d97706; color: #ffffff; }
 
+    /* 名次变化小徽章与微光动效（风格 A 彩蛋） */
+    .rank-wrap { display: inline-flex; align-items: center; flex-wrap: nowrap; }
+    .rank-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 4px;
+      padding: 0 5px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .rank-delta.up { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .rank-delta.crown { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .rank-delta.down { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+
+    @keyframes rankGlow {
+      0%   { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5); border-color: #16a34a; }
+      50%  { box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.16); border-color: #16a34a; }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+    @keyframes crownGlow {
+      0%   { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); border-color: #f59e0b; }
+      50%  { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.2); border-color: #f59e0b; }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+    .rank-up-anim { animation: rankGlow 1.3s ease-out 2; }
+    .crown-up-anim { animation: crownGlow 1.3s ease-out 2; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .rank-toast {
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #fffbeb 0%, #f0fdf4 100%);
+      border: 1px solid #86efac;
+      border-left: 4px solid #16a34a;
+      border-radius: 5px;
+      padding: 8px 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      animation: toastIn 0.25s ease-out;
+    }
+    .rank-toast.has-crown { border-color: #fcd34d; border-left-color: #f59e0b; }
+    .rank-toast-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .rank-toast-title { font-size: 12.5px; font-weight: 800; color: #166534; }
+    .rank-toast.has-crown .rank-toast-title { color: #92400e; }
+    .rank-toast-list { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 12px; }
+    .rank-toast-item { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .rank-toast-plat { padding: 0 4px; border-radius: 2px; font-size: 10.5px; font-weight: 700; }
+    .rank-toast-plat.tbo { background: #fef3c7; color: #b45309; }
+    .rank-toast-plat.line { background: #dcfce7; color: #15803d; }
+    .rank-toast-close {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0 4px;
+      cursor: pointer;
+    }
+    .rank-toast-close:hover { color: #0f172a; }
+
+    @keyframes confettiFall {
+      0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      pointer-events: none;
+      z-index: 99998;
+      animation: confettiFall 1.15s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+    }
+
     .gap-chip-first {
       display: inline-flex;
       align-items: center;
@@ -620,6 +705,37 @@
       let weightedCategory = 'voting.series.6';
       let showDetail = false;
       let showAllWeighted = false;
+      let toastDismissed = false;
+
+      function fmtRankBadge(rankDelta, isFirst) {
+        if (!rankDelta) return '';
+        if (rankDelta > 0 && isFirst) return `<span class="rank-delta crown">🏆 ↑${rankDelta} 登顶</span>`;
+        if (rankDelta > 0) return `<span class="rank-delta up">↑${rankDelta}</span>`;
+        return `<span class="rank-delta down">↓${Math.abs(rankDelta)}</span>`;
+      }
+
+      function getRankAnimClass(rankDelta, isFirst) {
+        if (rankDelta > 0 && isFirst) return 'crown-up-anim';
+        if (rankDelta > 0) return 'rank-up-anim';
+        return '';
+      }
+
+      function fireConfetti() {
+        const colors = ['#f59e0b', '#16a34a', '#06c755', '#fbbf24', '#38bdf8'];
+        const cx = Math.min(window.innerWidth * 0.5, window.innerWidth - 60);
+        for (let i = 0; i < 18; i++) {
+          const p = document.createElement('div');
+          p.className = 'confetti-piece';
+          p.style.left = `${cx + (Math.random() - 0.5) * Math.min(260, window.innerWidth * 0.6)}px`;
+          p.style.top = `68px`;
+          p.style.background = colors[i % colors.length];
+          p.style.setProperty('--tx', `${(Math.random() - 0.5) * 200}px`);
+          p.style.setProperty('--ty', `${65 + Math.random() * 110}px`);
+          p.style.setProperty('--rot', `${(Math.random() - 0.5) * 540}deg`);
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 1250);
+        }
+      }
 
       // 防截图斜纹水印（仅显示 ONLY4LENA + DOM 防删守护）
       const WM_ID = 'only4lena-wm-overlay';
@@ -835,11 +951,12 @@
             line: Array.isArray(data.line) ? data.line : [],
             linePolls: data.linePolls && typeof data.linePolls === 'object' ? data.linePolls : {}
           };
+          toastDismissed = false;
         } catch (err) {
           loadError = err?.message || String(err);
         } finally {
           isLoading = false;
-          renderUI();
+          renderUI(true);
         }
       }
 
@@ -948,11 +1065,15 @@
           const { firstPlace: first, target, previous: prev, gaps, isFirst } = r;
           const { next, leadGap } = resolveTboNext(r);
           const base = baseline.snap ? baseMap.get(r.category) : null;
+          const rankDelta = (base?.target?.rank && target?.rank) ? (base.target.rank - target.rank) : 0;
 
           const targetBox = `
-            <div class="target-box ${isFirst ? 'is-first' : ''}">
+            <div class="target-box ${isFirst ? 'is-first' : ''} ${getRankAnimClass(rankDelta, isFirst)}">
               <div class="target-top">
-                <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${target.rank}/${target.totalCount}</span>
+                <span class="rank-wrap">
+                  <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${target.rank}/${target.totalCount}</span>
+                  ${fmtRankBadge(rankDelta, isFirst)}
+                </span>
                 <span class="target-val">${fmtNum(target.total)}</span>
               </div>
               ${showDetail ? `<div class="target-subline">T ${fmtNum(target.tally, target.tallyMissing)} · F ${fmtNum(target.freeTally, target.freeTallyMissing)}</div>` : ''}
@@ -1011,6 +1132,7 @@
           const prevDeltaHtml = basePrevTotal !== null ? fmtOppDelta(prev.total - basePrevTotal) : '';
           const baseNextTotal = next ? findBaseTboCandidateTotal(base, next) : null;
           const nextDeltaHtml = baseNextTotal !== null ? fmtOppDelta(next.total - baseNextTotal) : '';
+          const rankDelta = (base?.target?.rank && target?.rank) ? (base.target.rank - target.rank) : 0;
 
           return `
             <div class="m-award-card ${isFirst ? 'is-first' : ''}">
@@ -1019,10 +1141,13 @@
                   <div class="m-card-title">${escapeHtml(r.awardName)}</div>
                   <div class="m-card-sub">${escapeHtml(r.targetLabel)}</div>
                 </div>
-                <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${target.rank}/${target.totalCount}</span>
+                <span class="rank-wrap">
+                  <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${target.rank}/${target.totalCount}</span>
+                  ${fmtRankBadge(rankDelta, isFirst)}
+                </span>
               </div>
               <div class="m-grid-2">
-                <div class="m-box ${isFirst ? 'first-hl' : 'target-hl'}">
+                <div class="m-box ${isFirst ? 'first-hl' : 'target-hl'} ${getRankAnimClass(rankDelta, isFirst)}">
                   <div class="m-box-label">${isFirst ? '目标总票（领先）' : '目标总票'}</div>
                   <div class="m-box-val">${fmtNum(target.total)}</div>
                   ${showDetail ? `<div class="m-box-sub">T ${fmtNum(target.tally)} / F ${fmtNum(target.freeTally)}</div>` : ''}
@@ -1130,7 +1255,9 @@
           const nextOpt = targetIdx + 1 < latest.options.length ? latest.options[targetIdx + 1] : null;
           const firstOpt = latest.options[0];
           const baseline = findBaseline(snaps, deltaWin, (s) => s.recordedAt);
-          const baseOpt = baseline.snap?.options?.find((o) => o.id === targetOpt.id) || null;
+          const baseIdx = baseline.snap?.options ? baseline.snap.options.findIndex((o) => o.id === targetOpt.id) : -1;
+          const baseOpt = baseIdx !== -1 ? baseline.snap.options[baseIdx] : null;
+          const rankDelta = baseIdx !== -1 ? ((baseIdx + 1) - targetRank) : 0;
           const basePrevOpt = prevOpt ? (baseline.snap?.options?.find((o) => o.id === prevOpt.id) || null) : null;
           const baseNextOpt = nextOpt ? (baseline.snap?.options?.find((o) => o.id === nextOpt.id) || null) : null;
 
@@ -1143,6 +1270,7 @@
             pctOf,
             targetOpt,
             targetRank,
+            rankDelta,
             isFirst,
             prevOpt,
             nextOpt,
@@ -1162,13 +1290,16 @@
           if (item.error) {
             return `<tr><td>${titleCell}</td><td colspan="5" class="muted">${escapeHtml(item.error)}</td></tr>`;
           }
-          const { tboCandidates, pctOf, targetOpt, targetRank, totalCount, isFirst, prevOpt, nextOpt, firstOpt, gapPrev, leadGap, baseline, deltaVal, prevDeltaVal, nextDeltaVal } = item;
+          const { tboCandidates, pctOf, targetOpt, targetRank, rankDelta, totalCount, isFirst, prevOpt, nextOpt, firstOpt, gapPrev, leadGap, baseline, deltaVal, prevDeltaVal, nextDeltaVal } = item;
           const tPct = pctOf(targetOpt.votes);
 
           const targetBox = `
-            <div class="target-box ${isFirst ? 'is-first' : ''}">
+            <div class="target-box ${isFirst ? 'is-first' : ''} ${getRankAnimClass(rankDelta, isFirst)}">
               <div class="target-top">
-                <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${targetRank}/${totalCount}</span>
+                <span class="rank-wrap">
+                  <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${targetRank}/${totalCount}</span>
+                  ${fmtRankBadge(rankDelta, isFirst)}
+                </span>
                 <span class="target-val">${targetOpt.votes.toLocaleString()}</span>
               </div>
               <div class="target-subline">${tPct}%<span class="bar-bg"><span class="bar-fill" style="width:${Math.min(100, Number(tPct))}%"></span></span></div>
@@ -1211,7 +1342,7 @@
           if (item.error) {
             return `<div class="m-award-card line-card"><div class="m-card-title">${escapeHtml(item.aw.awardName)}</div><div class="m-card-sub">${escapeHtml(item.error)}</div></div>`;
           }
-          const { aw, linePageUrl, tboCandidates, pctOf, targetOpt, targetRank, totalCount, isFirst, prevOpt, nextOpt, firstOpt, gapPrev, leadGap, baseline, deltaVal, prevDeltaVal, nextDeltaVal } = item;
+          const { aw, linePageUrl, tboCandidates, pctOf, targetOpt, targetRank, rankDelta, totalCount, isFirst, prevOpt, nextOpt, firstOpt, gapPrev, leadGap, baseline, deltaVal, prevDeltaVal, nextDeltaVal } = item;
           const deltaHtml = deltaVal !== null
             ? fmtDeltaPill(deltaVal)
             : `<span class="muted" style="font-size:11px;">${escapeHtml(baseline.emptyLabel)}</span>`;
@@ -1226,10 +1357,13 @@
                   <div class="m-card-title">${escapeHtml(aw.awardName)}</div>
                   <div class="m-card-sub">${escapeHtml(aw.targetLabel)} · <a class="poll-link" href="${linePageUrl}" target="_blank" rel="noopener">投票页↗</a></div>
                 </div>
-                <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${targetRank}/${totalCount}</span>
+                <span class="rank-wrap">
+                  <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${targetRank}/${totalCount}</span>
+                  ${fmtRankBadge(rankDelta, isFirst)}
+                </span>
               </div>
               <div class="m-grid-2">
-                <div class="m-box ${isFirst ? 'first-hl' : 'target-hl'}">
+                <div class="m-box ${isFirst ? 'first-hl' : 'target-hl'} ${getRankAnimClass(rankDelta, isFirst)}">
                   <div class="m-box-label">LINE 目标票数</div>
                   <div class="m-box-val">${targetOpt.votes.toLocaleString()}</div>
                   <div class="m-box-sub">${pctOf(targetOpt.votes)}%</div>
@@ -1408,8 +1542,92 @@
         `;
       }
 
-      function renderUI() {
+      function collectRankRises() {
+        const rises = [];
+        // 1. TBO 名次上升
+        const latestTbo = store.tbo[store.tbo.length - 1] || null;
+        if (latestTbo?.rows) {
+          const tboBase = findBaseline(store.tbo, deltaWin, (s) => s.talliedThrough || s.recordedAt);
+          const baseMap = new Map();
+          if (tboBase.snap?.rows) tboBase.snap.rows.forEach((br) => baseMap.set(br.category, br));
+          for (const r of latestTbo.rows) {
+            if (r.dataIncomplete || !r.target?.rank) continue;
+            const b = baseMap.get(r.category);
+            if (b?.target?.rank && b.target.rank > r.target.rank) {
+              rises.push({
+                platform: 'tbo',
+                platLabel: 'TBO 官网',
+                award: r.awardName,
+                from: b.target.rank,
+                to: r.target.rank,
+                isCrown: r.target.rank === 1,
+                baseLabel: tboBase.headerLabel
+              });
+            }
+          }
+        }
+        // 2. LINE 名次上升
+        for (const aw of TARGET_AWARDS) {
+          const snaps = getLineSnapsForAward(aw);
+          const latest = snaps[snaps.length - 1] || null;
+          if (!latest?.options?.length) continue;
+          const tboRow = latestTbo?.rows?.find((r) => r.category === aw.category) || null;
+          const tboCandidates = Array.isArray(tboRow?.allCandidates) ? tboRow.allCandidates : [];
+          let targetIdx = latest.options.findIndex((o) => matchTboCandidateForLineOption(o.name, tboCandidates)?.isTarget);
+          if (targetIdx === -1) {
+            const tboTargetCand = tboCandidates.find((c) => c.isTarget);
+            const fallbackHit = matchLineOption({ name: aw.targetLabel, nameTh: tboTargetCand?.nameTh || '' }, latest.options);
+            if (fallbackHit) targetIdx = latest.options.findIndex((o) => o.id === fallbackHit.id);
+          }
+          if (targetIdx === -1) continue;
+          const targetOpt = latest.options[targetIdx];
+          const targetRank = targetIdx + 1;
+          const lineBase = findBaseline(snaps, deltaWin, (s) => s.recordedAt);
+          const baseIdx = lineBase.snap?.options ? lineBase.snap.options.findIndex((o) => o.id === targetOpt.id) : -1;
+          if (baseIdx !== -1 && (baseIdx + 1) > targetRank) {
+            rises.push({
+              platform: 'line',
+              platLabel: 'LINE',
+              award: aw.awardName,
+              from: baseIdx + 1,
+              to: targetRank,
+              isCrown: targetRank === 1,
+              baseLabel: lineBase.headerLabel
+            });
+          }
+        }
+        return rises;
+      }
+
+      function renderRankToast(rises) {
+        if (toastDismissed || !rises.length) return '';
+        const hasCrown = rises.some((x) => x.isCrown);
+        const winMeta = DELTA_WINDOWS.find((w) => w.key === deltaWin) || DELTA_WINDOWS[0];
+        const refBase = rises[0]?.baseLabel || winMeta.label;
+        const itemsHtml = rises.map((x) => `
+          <span class="rank-toast-item">
+            <span class="rank-toast-plat ${x.platform}">${x.platLabel}</span>
+            <b>${escapeHtml(x.award)}</b>
+            <span style="font-weight:700;color:${x.isCrown ? '#b45309' : '#15803d'};">(#${x.from} → #${x.to}${x.isCrown ? ' 🏆登顶' : ''})</span>
+          </span>
+        `).join('');
+
+        return `
+          <div class="rank-toast ${hasCrown ? 'has-crown' : ''}">
+            <div class="rank-toast-head">
+              <div>
+                <div class="rank-toast-title">${hasCrown ? '🏆 好消息！' : '🎉 名次上升！'}${escapeHtml(winMeta.label)}（${escapeHtml(refBase)}）有 ${rises.length} 个奖项名次提升</div>
+                <div class="rank-toast-list">${itemsHtml}</div>
+              </div>
+              <button id="btn-close-toast" class="rank-toast-close" title="关闭提示">×</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderUI(triggerBurst = false) {
         const app = document.getElementById('app');
+        const rises = collectRankRises();
         let bodyHtml = '';
         if (activeTab === 'ALL') {
           bodyHtml = renderTboSection() + renderLineSection() + renderWeightedSection();
@@ -1453,6 +1671,7 @@
                 <button id="btn-refresh" class="btn">${isLoading ? '读取中...' : '刷新'}</button>
               </div>
             </div>
+            ${renderRankToast(rises)}
             ${loadError ? `<div class="err" style="margin:0 0 10px 0;">数据加载失败：${escapeHtml(loadError)}</div>` : ''}
             ${bodyHtml}
             <div class="origin-footer">
@@ -1461,40 +1680,49 @@
           </div>
         `;
 
+        document.getElementById('btn-close-toast')?.addEventListener('click', () => {
+          toastDismissed = true;
+          renderUI(false);
+        });
         document.querySelectorAll('[data-tab]').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeTab = btn.getAttribute('data-tab') || 'ALL';
-            renderUI();
+            renderUI(false);
           });
         });
         document.querySelectorAll('[data-win]').forEach((btn) => {
           btn.addEventListener('click', () => {
             deltaWin = btn.getAttribute('data-win') || 'TODAY';
-            renderUI();
+            toastDismissed = false;
+            renderUI(true);
           });
         });
         document.getElementById('btn-refresh')?.addEventListener('click', loadData);
         document.getElementById('chk-detail')?.addEventListener('change', (e) => {
           showDetail = Boolean(e.target.checked);
-          renderUI();
+          renderUI(false);
         });
         document.getElementById('sel-tbo-cat')?.addEventListener('change', (e) => {
           tboFilter = e.target.value || 'ALL';
-          renderUI();
+          renderUI(false);
         });
         document.getElementById('sel-line-award')?.addEventListener('change', (e) => {
           lineFilter = e.target.value || 'ALL';
-          renderUI();
+          renderUI(false);
         });
         document.getElementById('sel-weighted-cat')?.addEventListener('change', (e) => {
           weightedCategory = e.target.value || 'voting.series.6';
           showAllWeighted = false;
-          renderUI();
+          renderUI(false);
         });
         document.getElementById('btn-toggle-weighted')?.addEventListener('click', () => {
           showAllWeighted = !showAllWeighted;
-          renderUI();
+          renderUI(false);
         });
+
+        if (triggerBurst && !toastDismissed && rises.length > 0) {
+          fireConfetti();
+        }
       }
 
       initWatermarkGuard();

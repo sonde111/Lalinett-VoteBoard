@@ -785,10 +785,12 @@
           .replace(/"/g, '&quot;');
       }
 
-      // 修正 TBO 官网接口拼写（Lina -> Lena，CP 奖 Mew Natcha -> Miu Natcha）
+      // 修正 TBO 官网接口拼写（Lina -> Lena，Mew Natcha / Mew - Natcha -> Miu）
       function fixDisplayName(str) {
         return String(str ?? '')
           .replace(/\bLina Lalina\s*\/\s*Mew Natcha\b/gi, 'Lena Lalina / Miu Natcha')
+          .replace(/\bMew\s*-\s*Natcha\b/gi, 'Miu - Natcha')
+          .replace(/\bMew Natcha\b/gi, 'Miu Natcha')
           .replace(/\bLina\b/g, 'Lena');
       }
 

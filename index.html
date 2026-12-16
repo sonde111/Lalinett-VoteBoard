@@ -104,7 +104,7 @@
     .seg button.active { background: #0f172a; color: #ffffff; }
     .seg button.active:hover { background: #0f172a; }
 
-    select, button.btn {
+    select, button.btn, a.btn {
       border: 1px solid #cbd5e1;
       border-radius: 3px;
       background: #ffffff;
@@ -114,8 +114,15 @@
       cursor: pointer;
       max-width: 100%;
       min-width: 0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
     }
-    button.btn:hover { background: #f8fafc; }
+    button.btn:hover, a.btn:hover { background: #f8fafc; }
+    a.btn-trend { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    a.btn-trend:hover { background: #dbeafe; }
     .btn-mini { padding: 3px 7px; font-size: 11.5px; color: #475569; }
     .chk-wrap {
       display: inline-flex;
@@ -601,7 +608,7 @@
       .ctrl-label { display: none; }
       .seg { display: flex; width: 100%; }
       .seg button { flex: 1; padding: 7px 4px; font-size: 12.5px; text-align: center; }
-      button.btn, select { width: 100%; padding: 7px 8px; font-size: 13px; min-height: 36px; }
+      button.btn, a.btn, select { width: 100%; padding: 7px 8px; font-size: 13px; min-height: 36px; }
 
       .mod-card { margin-bottom: 10px; }
       .mod-head { flex-direction: column; align-items: stretch; padding: 9px 10px; gap: 6px; }
@@ -1813,6 +1820,7 @@
                   <div class="seg">${winBtns}</div>
                 </div>
                 <button id="btn-refresh" class="btn">${isLoading ? '读取中...' : '刷新'}</button>
+                <a href="./trends.html" class="btn btn-trend">涨幅折线图 ↗</a>
               </div>
             </div>
             ${renderRankToast(rises)}

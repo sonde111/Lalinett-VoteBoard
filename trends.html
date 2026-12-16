@@ -1,0 +1,974 @@
+<!--
+  Lalinett-VoteBoard · 涨幅趋势图
+  ONLY4Lena&Lalinett
+  免费公开数据监控看板，如遇付费购买或他用请举报 @SoNET_TO
+  Official URL: https://sonde111.github.io/Lalinett-VoteBoard/trends.html
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lalinett-VoteBoard · 涨幅趋势图</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: #eef1f4;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .unofficial-banner {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #dc2626;
+      color: #991b1b;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .top-bar {
+      background: #ffffff;
+      border: 1px solid #d8dee6;
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .site-title { margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; }
+    .site-meta { margin-top: 2px; font-size: 11.5px; color: #64748b; }
+
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    .seg {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .seg button {
+      border: none;
+      border-right: 1px solid #cbd5e1;
+      border-radius: 0;
+      background: #ffffff;
+      color: #475569;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg button:last-child { border-right: none; }
+    .seg button:hover { background: #f8fafc; }
+    .seg button.active { background: #0f172a; color: #ffffff; }
+
+    select, .btn {
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-back { background: #f8fafc; color: #334155; }
+    .btn-mini { padding: 2px 7px; font-size: 11px; font-weight: 600; color: #475569; }
+
+    .mod-card {
+      background: #ffffff;
+      border: 1px solid #d8dee6;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    .mod-card.mod-tbo { border-top: 3px solid #f59e0b; }
+    .mod-card.mod-line { border-top: 3px solid #06c755; }
+
+    .mod-head {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e7ecf2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .mod-title-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+    .mod-title { font-size: 13.5px; font-weight: 700; color: #0f172a; }
+    .mod-meta { font-size: 11.5px; color: #64748b; }
+    .head-right { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+
+    .badge-platform {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-tbo { background: #fef3c7; color: #b45309; }
+    .badge-line { background: #dcfce7; color: #15803d; }
+
+    /* 图例区 */
+    .legend-bar {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eef2f6;
+      background: #fafbfc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .legend-items { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 11.5px;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+    .legend-chip.off { opacity: 0.4; background: #f1f5f9; }
+    .legend-chip.is-target { border-color: #f59e0b; background: #fffbeb; font-weight: 700; color: #92400e; }
+    .legend-swatch { display: inline-block; width: 10px; height: 3px; border-radius: 1px; flex-shrink: 0; }
+
+    /* 折线图容器 */
+    .chart-stage {
+      position: relative;
+      padding: 12px 12px 8px;
+      background: #ffffff;
+      min-width: 0;
+    }
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: pan-y;
+    }
+    .chart-tooltip {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 20;
+      min-width: 190px;
+      max-width: 280px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 7px 9px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+      font-size: 11.5px;
+      pointer-events: none;
+      display: none;
+    }
+    .chart-tooltip.show { display: block; }
+    .tt-time { font-weight: 700; color: #0f172a; padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px solid #eef2f6; }
+    .tt-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 1.5px 0; }
+    .tt-name { display: inline-flex; align-items: center; gap: 5px; color: #334155; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tt-val { font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .chart-hint {
+      padding: 0 12px 10px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* 汇总明细表 */
+    .desk-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .desk-table th {
+      text-align: left;
+      padding: 7px 10px;
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .desk-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
+    }
+    .desk-table tbody tr:last-child td { border-bottom: none; }
+    .desk-table tr.is-target-row { background: #fffbeb; }
+    .desk-table tr.is-target-row td { color: #9a3412; font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .delta-pos { color: #15803d; font-weight: 700; }
+    .delta-neg { color: #dc2626; font-weight: 700; }
+    .muted { color: #94a3b8; }
+
+    .err {
+      margin: 8px 12px;
+      padding: 7px 10px;
+      background: #fef2f2;
+      border-left: 3px solid #dc2626;
+      color: #991b1b;
+      font-size: 12px;
+    }
+    .empty-msg { padding: 24px 12px; text-align: center; color: #94a3b8; font-size: 12.5px; }
+
+    .origin-footer {
+      margin-top: 10px;
+      padding: 10px 8px 16px;
+      border-top: 1px solid #d8dee6;
+      text-align: center;
+      font-size: 11.5px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    .origin-footer b { color: #334155; }
+
+    @media (max-width: 768px) {
+      .page { padding: 8px; }
+      .top-bar { flex-direction: column; align-items: stretch; padding: 10px; }
+      .top-left { justify-content: space-between; }
+      .controls { flex-direction: column; align-items: stretch; gap: 6px; }
+      .seg { display: flex; width: 100%; }
+      .seg button { flex: 1; padding: 7px 4px; font-size: 12px; text-align: center; }
+      select, .btn { width: 100%; padding: 7px 8px; font-size: 13px; min-height: 36px; }
+      .btn-back { width: auto; min-height: 30px; padding: 4px 10px; font-size: 12px; }
+      .mod-head { flex-direction: column; align-items: stretch; padding: 9px 10px; }
+      .head-right { width: 100%; }
+      .chart-stage { padding: 8px 6px 6px; }
+      .chart-tooltip { position: static; max-width: 100%; margin: 6px 6px 2px; box-shadow: none; }
+      .desk-table { font-size: 12px; }
+      .desk-table th, .desk-table td { padding: 6px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      try {
+        console.log(
+          '%c ONLY4Lena&Lalinett %c 免费公开数据监控看板 · 如遇付费购买或他用请举报 @SoNET_TO ',
+          'background:#0f172a;color:#fbbf24;font-weight:700;padding:4px 8px;border-radius:3px 0 0 3px;',
+          'background:#f1f5f9;color:#0f172a;font-weight:600;padding:4px 8px;border-radius:0 3px 3px 0;'
+        );
+      } catch (_) {}
+
+      const PRIMARY_DATA_URL = 'https://lalinett-voteboard-api.lalinett-hub.workers.dev/snapshots.json';
+      const FALLBACK_DATA_URL = './data/snapshots.json';
+      const OFFICIAL_HOSTS = ['sonde111.github.io'];
+
+      const TARGET_AWARDS = [
+        { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lalina Schuett', lineEntityId: 'YarVNYB' },
+        { id: 'award_2', awardName: 'Outstanding Thai Series on the Global Stage', category: 'voting.series.8', targetLabel: 'PLS Love', lineEntityId: '0M23E0z' },
+        { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', targetLabel: 'Lena Lalina / Miu Natcha', lineEntityId: 'MLGrkM3' },
+        { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', targetLabel: 'Lalina Schuett', lineEntityId: 'MLGrk00' },
+        { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', targetLabel: 'Her in frame', lineEntityId: 'vXJY8W3' },
+        { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', targetLabel: 'Her in frame', lineEntityId: 'wJXNGq5' },
+        { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' },
+        { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' }
+      ];
+
+      // 候选人折线配色（目标固定使用醒目琥珀橙 #d97706，其余候选人依次分配高区分度颜色）
+      const TARGET_COLOR = '#d97706';
+      const PALETTE = ['#2563eb', '#16a34a', '#9333ea', '#e11d48', '#0891b2', '#ea580c', '#4f46e5', '#64748b'];
+
+      const RANGES = [
+        { key: 'H6',  label: '近 6h',  hours: 6 },
+        { key: 'H12', label: '近 12h', hours: 12 },
+        { key: 'H24', label: '近 24h', hours: 24 },
+        { key: 'ALL', label: '全部',   hours: 0 }
+      ];
+
+      const params = new URLSearchParams(window.location.search);
+      let platform = params.get('plat') === 'LINE' ? 'LINE' : 'TBO';
+      let selectedCat = TARGET_AWARDS.some((a) => a.category === params.get('cat'))
+        ? params.get('cat')
+        : 'voting.series.6';
+      let rangeKey = 'H12';
+      let metricMode = 'TOTAL'; // TOTAL (累计数量) | HOURLY (每小时涨幅)
+      let hiddenSeries = new Set();
+      let initializedScope = '';
+
+      let store = { updatedAt: '', errors: {}, tbo: [], linePolls: {} };
+      let loadError = '';
+      let isLoading = false;
+
+      // 防截图斜纹水印（ONLY4LENA）
+      const WM_ID = 'only4lena-wm-overlay';
+      const WM_SVG = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="130">` +
+        `<g transform="rotate(-22 110 65)" fill="#0f172a" fill-opacity="0.065" font-family="Trebuchet MS, Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">` +
+        `<text x="26" y="70">ONLY4LENA</text>` +
+        `</g></svg>`
+      ).replace(/'/g, '%27');
+
+      function ensureWatermark() {
+        let el = document.getElementById(WM_ID);
+        if (!el) {
+          el = document.createElement('div');
+          el.id = WM_ID;
+          document.body.appendChild(el);
+        }
+        el.setAttribute(
+          'style',
+          `position:fixed;inset:0;pointer-events:none;z-index:99999;background-repeat:repeat;background-image:url('data:image/svg+xml,${WM_SVG}');`
+        );
+      }
+      function initWatermarkGuard() {
+        ensureWatermark();
+        try {
+          const obs = new MutationObserver(() => {
+            const el = document.getElementById(WM_ID);
+            if (!el || !el.style.backgroundImage || el.style.display === 'none' || el.style.visibility === 'hidden' || el.style.opacity === '0') {
+              ensureWatermark();
+            }
+          });
+          obs.observe(document.body, { childList: true, attributes: true, subtree: true });
+        } catch (_) {}
+      }
+
+      function isUnofficialOrigin() {
+        const host = (window.location.hostname || '').toLowerCase();
+        return !OFFICIAL_HOSTS.includes(host);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function fixDisplayName(str) {
+        return String(str ?? '')
+          .replace(/\b(?:Lina|Lena)\s*-\s*Lalina Schuett\b/gi, 'Lalina Schuett')
+          .replace(/\bLina Lalina\s*\/\s*Mew Natcha\b/gi, 'Lena Lalina / Miu Natcha')
+          .replace(/\bMew\s*-\s*Natcha\b/gi, 'Miu - Natcha')
+          .replace(/\bMew Natcha\b/gi, 'Miu Natcha')
+          .replace(/\bLina\b/g, 'Lena');
+      }
+
+      function parseUtcDate(dateStr) {
+        if (!dateStr) return null;
+        let s = String(dateStr).trim();
+        if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(s)) s += 'Z';
+        const dt = new Date(s);
+        return Number.isNaN(dt.getTime()) ? null : dt;
+      }
+
+      function fmtDateTime(dateStr) {
+        const dt = parseUtcDate(dateStr);
+        if (!dt) return '-';
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}:${pad(dt.getSeconds())}`;
+      }
+
+      function fmtAxisTime(ms, spanHours) {
+        const dt = new Date(ms);
+        const pad = (n) => String(n).padStart(2, '0');
+        if (spanHours > 20) {
+          return `${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+        }
+        return `${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+      }
+
+      function fmtCompactY(v) {
+        const abs = Math.abs(v);
+        if (abs >= 1000000) return `${(v / 1000000).toFixed(1)}M`;
+        if (abs >= 10000) return `${(v / 1000).toFixed(0)}k`;
+        if (abs >= 1000) return `${(v / 1000).toFixed(1)}k`;
+        return String(Math.round(v));
+      }
+
+      function normName(str) {
+        return String(str || '').toLowerCase().replace(/[^a-z0-9\u0e00-\u0e7f\u4e00-\u9fa5]/g, '');
+      }
+
+      function matchTboCandidateForLineOption(optionName, tboCandidates) {
+        if (!Array.isArray(tboCandidates) || !tboCandidates.length) return null;
+        const optNorm = normName(optionName);
+        if (!optNorm) return null;
+        for (const c of tboCandidates) {
+          for (const raw of [c.name, c.nameTh]) {
+            const n = normName(raw);
+            if (n && (optNorm === n || optNorm.includes(n) || n.includes(optNorm))) return c;
+          }
+        }
+        for (const c of tboCandidates) {
+          for (const raw of [c.nameTh, c.name]) {
+            const toks = String(raw || '').split(/[\s\-/()·,:：]+/).map(normName).filter((t) => t.length >= 2);
+            if (toks.length >= 2 && toks.every((t) => optNorm.includes(t))) return c;
+          }
+        }
+        return null;
+      }
+
+      function findTboScoreInRow(row, cand) {
+        if (!row || !cand) return null;
+        if (cand.id && row.scores && Object.prototype.hasOwnProperty.call(row.scores, cand.id)) {
+          return Number(row.scores[cand.id]);
+        }
+        if (Array.isArray(row.allCandidates)) {
+          const hit = row.allCandidates.find((c) => (cand.id && c.id === cand.id) || c.name === cand.name);
+          if (hit && Number.isFinite(Number(hit.total))) return Number(hit.total);
+        }
+        const slots = [row.target, row.previous, row.next, row.firstPlace].filter(Boolean);
+        const sHit = slots.find((s) => (cand.id && s.id === cand.id) || s.name === cand.name);
+        return sHit && Number.isFinite(Number(sHit.total)) ? Number(sHit.total) : null;
+      }
+
+      function buildSeriesData(aw) {
+        const rangeMeta = RANGES.find((r) => r.key === rangeKey) || RANGES[1];
+        const latestTbo = store.tbo[store.tbo.length - 1] || null;
+        const latestTboRow = latestTbo?.rows?.find((r) => r.category === aw.category) || null;
+        const tboCandidates = Array.isArray(latestTboRow?.allCandidates) ? latestTboRow.allCandidates : [];
+
+        if (platform === 'TBO') {
+          const allSnaps = store.tbo
+            .map((s) => {
+              const dt = parseUtcDate(s.talliedThrough || s.recordedAt);
+              const row = s.rows?.find((r) => r.category === aw.category);
+              return dt && row ? { ms: dt.getTime(), label: fmtDateTime(s.talliedThrough || s.recordedAt), row } : null;
+            })
+            .filter(Boolean);
+
+          if (!allSnaps.length || !tboCandidates.length) return { points: [], series: [] };
+          const maxMs = allSnaps[allSnaps.length - 1].ms;
+          const cutoffMs = rangeMeta.hours > 0 ? maxMs - rangeMeta.hours * 3600 * 1000 : 0;
+          const filtered = cutoffMs ? allSnaps.filter((p) => p.ms >= cutoffMs) : allSnaps;
+          const pts = filtered.length >= 2 ? filtered : allSnaps;
+
+          let colorIdx = 0;
+          const series = tboCandidates.map((c, idx) => {
+            const isTarget = Boolean(c.isTarget);
+            const color = isTarget ? TARGET_COLOR : PALETTE[colorIdx++ % PALETTE.length];
+            const values = pts.map((p) => findTboScoreInRow(p.row, c));
+            return {
+              id: c.id || String(idx),
+              rank: idx + 1,
+              name: fixDisplayName(c.name),
+              isTarget,
+              color,
+              values
+            };
+          });
+          return { points: pts, series };
+        }
+
+        // LINE TODAY
+        const lineSnapsRaw = Array.isArray(store.linePolls?.[aw.lineEntityId]) ? store.linePolls[aw.lineEntityId] : [];
+        const allSnaps = lineSnapsRaw
+          .map((s) => {
+            const dt = parseUtcDate(s.recordedAt);
+            return dt && Array.isArray(s.options) ? { ms: dt.getTime(), label: fmtDateTime(s.recordedAt), options: s.options } : null;
+          })
+          .filter(Boolean);
+
+        if (!allSnaps.length) return { points: [], series: [] };
+        const latestOpts = allSnaps[allSnaps.length - 1].options;
+        const maxMs = allSnaps[allSnaps.length - 1].ms;
+        const cutoffMs = rangeMeta.hours > 0 ? maxMs - rangeMeta.hours * 3600 * 1000 : 0;
+        const filtered = cutoffMs ? allSnaps.filter((p) => p.ms >= cutoffMs) : allSnaps;
+        const pts = filtered.length >= 2 ? filtered : allSnaps;
+
+        let colorIdx = 0;
+        const series = latestOpts.map((opt, idx) => {
+          const hit = matchTboCandidateForLineOption(opt.name, tboCandidates);
+          const isTarget = Boolean(hit?.isTarget);
+          const displayName = fixDisplayName(hit?.name || opt.name);
+          const color = isTarget ? TARGET_COLOR : PALETTE[colorIdx++ % PALETTE.length];
+          const values = pts.map((p) => {
+            const found = p.options.find((o) => o.id === opt.id);
+            return found ? Number(found.votes) : null;
+          });
+          return {
+            id: opt.id,
+            rank: idx + 1,
+            name: displayName,
+            isTarget,
+            color,
+            values
+          };
+        });
+        return { points: pts, series };
+      }
+
+      // 将累计序列转换为「每小时涨幅」或保留「累计数量」
+      function computeDisplaySeries(points, rawSeries) {
+        if (metricMode === 'TOTAL') {
+          return { points, series: rawSeries };
+        }
+        if (points.length < 2) return { points: [], series: [] };
+        const outPoints = points.slice(1);
+        const outSeries = rawSeries.map((s) => {
+          const vals = [];
+          for (let i = 1; i < points.length; i++) {
+            const vCur = s.values[i];
+            const vPrev = s.values[i - 1];
+            const dtHours = (points[i].ms - points[i - 1].ms) / 3600000;
+            if (vCur !== null && vPrev !== null && dtHours > 0.01) {
+              vals.push(Math.round((vCur - vPrev) / dtHours));
+            } else {
+              vals.push(null);
+            }
+          }
+          return { ...s, values: vals };
+        });
+        return { points: outPoints, series: outSeries };
+      }
+
+      function renderChartSVG(points, series) {
+        const visible = series.filter((s) => !hiddenSeries.has(s.id));
+        if (!points.length || !visible.length) {
+          return `<div class="empty-msg">${!points.length ? '当前时间范围内暂无足够历史快照（Worker 每 10 分钟自动记录，稍后即可形成完整折线）' : '请至少在上方图例中勾选 1 位候选人'}</div>`;
+        }
+
+        const W = 960;
+        const H = 370;
+        const padL = 62;
+        const padR = 20;
+        const padT = 18;
+        const padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const minMs = points[0].ms;
+        const maxMs = points[points.length - 1].ms;
+        const spanMs = Math.max(maxMs - minMs, 1);
+        const spanHours = spanMs / 3600000;
+
+        let minY = Infinity;
+        let maxY = -Infinity;
+        for (const s of visible) {
+          for (const v of s.values) {
+            if (v === null || !Number.isFinite(v)) continue;
+            if (v < minY) minY = v;
+            if (v > maxY) maxY = v;
+          }
+        }
+        if (!Number.isFinite(minY) || !Number.isFinite(maxY)) {
+          return `<div class="empty-msg">所选候选人暂无有效历史数据</div>`;
+        }
+        if (minY === maxY) {
+          minY = Math.max(0, minY - 10);
+          maxY = maxY + 10;
+        } else {
+          const pad = (maxY - minY) * 0.08;
+          minY = metricMode === 'TOTAL' ? Math.max(0, minY - pad) : minY - pad;
+          maxY = maxY + pad;
+        }
+
+        const xOf = (ms) => padL + ((ms - minMs) / spanMs) * plotW;
+        const yOf = (v) => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+        // Y 轴网格线（5 档）
+        const yTicks = 5;
+        let gridHtml = '';
+        for (let i = 0; i <= yTicks; i++) {
+          const val = minY + ((maxY - minY) * i) / yTicks;
+          const y = yOf(val);
+          gridHtml += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1" />`;
+          gridHtml += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11">${escapeHtml(fmtCompactY(val))}</text>`;
+        }
+
+        // X 轴时间刻度（最多 6 个）
+        const xTickCount = Math.min(6, points.length);
+        let xAxisHtml = `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1" />`;
+        for (let i = 0; i < xTickCount; i++) {
+          const idx = xTickCount === 1 ? 0 : Math.round((i * (points.length - 1)) / (xTickCount - 1));
+          const p = points[idx];
+          const x = xOf(p.ms);
+          xAxisHtml += `<line x1="${x.toFixed(1)}" y1="${padT + plotH}" x2="${x.toFixed(1)}" y2="${padT + plotH + 4}" stroke="#94a3b8" stroke-width="1" />`;
+          xAxisHtml += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#64748b" font-size="11">${escapeHtml(fmtAxisTime(p.ms, spanHours))}</text>`;
+        }
+
+        // 折线路径（目标放最上层绘制）
+        const drawOrder = [...visible].sort((a, b) => Number(a.isTarget) - Number(b.isTarget));
+        let linesHtml = '';
+        for (const s of drawOrder) {
+          let dPath = '';
+          let dotsHtml = '';
+          let started = false;
+          for (let i = 0; i < points.length; i++) {
+            const v = s.values[i];
+            if (v === null || !Number.isFinite(v)) {
+              started = false;
+              continue;
+            }
+            const x = xOf(points[i].ms);
+            const y = yOf(v);
+            dPath += `${started ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)} `;
+            started = true;
+            if (points.length <= 36 || i === points.length - 1) {
+              dotsHtml += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.isTarget ? 3.2 : 2.3}" fill="${s.color}" stroke="#ffffff" stroke-width="1" />`;
+            }
+          }
+          if (dPath) {
+            linesHtml += `<path d="${dPath.trim()}" fill="none" stroke="${s.color}" stroke-width="${s.isTarget ? 2.8 : 1.9}" stroke-linejoin="round" stroke-linecap="round" />`;
+            linesHtml += dotsHtml;
+          }
+        }
+
+        return `
+          <svg id="trend-svg" class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+            ${gridHtml}
+            ${xAxisHtml}
+            ${linesHtml}
+            <line id="crosshair-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3" style="display:none;" />
+            <rect id="chart-hit-area" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />
+          </svg>
+        `;
+      }
+
+      function bindChartInteraction(points, series) {
+        const svg = document.getElementById('trend-svg');
+        const hit = document.getElementById('chart-hit-area');
+        const line = document.getElementById('crosshair-line');
+        const tt = document.getElementById('chart-tooltip');
+        if (!svg || !hit || !line || !tt || !points.length) return;
+
+        const padL = 62;
+        const padR = 20;
+        const plotW = 960 - padL - padR;
+        const minMs = points[0].ms;
+        const maxMs = points[points.length - 1].ms;
+        const spanMs = Math.max(maxMs - minMs, 1);
+
+        function showAtClientX(clientX) {
+          const rect = svg.getBoundingClientRect();
+          if (!rect.width) return;
+          const svgX = ((clientX - rect.left) / rect.width) * 960;
+          const ratio = Math.max(0, Math.min(1, (svgX - padL) / plotW));
+          const targetMs = minMs + ratio * spanMs;
+
+          let bestIdx = 0;
+          let bestDiff = Infinity;
+          for (let i = 0; i < points.length; i++) {
+            const diff = Math.abs(points[i].ms - targetMs);
+            if (diff < bestDiff) {
+              bestDiff = diff;
+              bestIdx = i;
+            }
+          }
+
+          const p = points[bestIdx];
+          const snapX = padL + ((p.ms - minMs) / spanMs) * plotW;
+          line.setAttribute('x1', snapX.toFixed(1));
+          line.setAttribute('x2', snapX.toFixed(1));
+          line.style.display = '';
+
+          const rows = series
+            .filter((s) => !hiddenSeries.has(s.id) && s.values[bestIdx] !== null)
+            .map((s) => ({ ...s, val: s.values[bestIdx] }))
+            .sort((a, b) => b.val - a.val);
+
+          const unit = metricMode === 'HOURLY' ? ' /h' : '';
+          tt.innerHTML = `
+            <div class="tt-time">${escapeHtml(p.label)}</div>
+            ${rows.map((r) => `
+              <div class="tt-row">
+                <span class="tt-name"><span class="legend-swatch" style="background:${r.color};height:${r.isTarget ? '4px' : '3px'};"></span>${r.isTarget ? '★ ' : ''}${escapeHtml(r.name)}</span>
+                <span class="tt-val">${metricMode === 'HOURLY' && r.val > 0 ? '+' : ''}${r.val.toLocaleString()}${unit}</span>
+              </div>
+            `).join('')}
+          `;
+          tt.classList.add('show');
+        }
+
+        hit.addEventListener('mousemove', (e) => showAtClientX(e.clientX));
+        hit.addEventListener('click', (e) => showAtClientX(e.clientX));
+        hit.addEventListener('touchstart', (e) => {
+          if (e.touches[0]) showAtClientX(e.touches[0].clientX);
+        }, { passive: true });
+        hit.addEventListener('touchmove', (e) => {
+          if (e.touches[0]) showAtClientX(e.touches[0].clientX);
+        }, { passive: true });
+        hit.addEventListener('mouseleave', () => {
+          line.style.display = 'none';
+          tt.classList.remove('show');
+        });
+      }
+
+      function renderSummaryTable(points, rawSeries) {
+        if (!points.length || !rawSeries.length) return '';
+        const firstLabel = points[0].label;
+        const lastLabel = points[points.length - 1].label;
+        const rowsHtml = rawSeries.map((s) => {
+          let firstVal = null;
+          let lastVal = null;
+          for (let i = 0; i < s.values.length; i++) {
+            if (s.values[i] !== null) {
+              if (firstVal === null) firstVal = s.values[i];
+              lastVal = s.values[i];
+            }
+          }
+          const delta = firstVal !== null && lastVal !== null ? lastVal - firstVal : null;
+          const deltaCls = delta > 0 ? 'delta-pos' : (delta < 0 ? 'delta-neg' : 'muted');
+          return `
+            <tr class="${s.isTarget ? 'is-target-row' : ''}">
+              <td>
+                <span class="legend-swatch" style="background:${s.color};vertical-align:middle;margin-right:6px;"></span>
+                <b>#${s.rank}</b> ${s.isTarget ? '★ ' : ''}${escapeHtml(s.name)}
+              </td>
+              <td class="num">${firstVal !== null ? firstVal.toLocaleString() : '<span class="muted">—</span>'}</td>
+              <td class="num"><b>${lastVal !== null ? lastVal.toLocaleString() : '—'}</b></td>
+              <td class="num ${deltaCls}">${delta !== null ? `${delta > 0 ? '+' : ''}${delta.toLocaleString()}` : '—'}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="mod-card ${platform === 'TBO' ? 'mod-tbo' : 'mod-line'}">
+            <div class="mod-head">
+              <div class="mod-title-wrap">
+                <span class="mod-title">区间票数对比明细</span>
+                <span class="mod-meta">${escapeHtml(firstLabel)} → ${escapeHtml(lastLabel)}（共 ${points.length} 个采样点）</span>
+              </div>
+            </div>
+            <table class="desk-table">
+              <thead>
+                <tr>
+                  <th>候选人</th>
+                  <th class="num">区间起点</th>
+                  <th class="num">当前最新</th>
+                  <th class="num">区间净增 Δ</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      async function loadData() {
+        if (isLoading) return;
+        isLoading = true;
+        loadError = '';
+        renderUI();
+        try {
+          let resp = null;
+          try {
+            resp = await fetch(`${PRIMARY_DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+            if (!resp.ok) resp = null;
+          } catch (_) {
+            resp = null;
+          }
+          if (!resp) {
+            resp = await fetch(`${FALLBACK_DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+          }
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          store = {
+            updatedAt: data.updatedAt || '',
+            errors: data.errors || {},
+            tbo: Array.isArray(data.tbo) ? data.tbo : [],
+            linePolls: data.linePolls && typeof data.linePolls === 'object' ? data.linePolls : {}
+          };
+        } catch (err) {
+          loadError = err?.message || String(err);
+        } finally {
+          isLoading = false;
+          renderUI();
+        }
+      }
+
+      function renderUI() {
+        const app = document.getElementById('app');
+        const aw = TARGET_AWARDS.find((a) => a.category === selectedCat) || TARGET_AWARDS[3];
+        const { points: rawPoints, series: rawSeries } = buildSeriesData(aw);
+
+        // 切换平台或奖项时，默认勾选前 4 名 + 我们的目标（也可一键全选全部 8 人）
+        const scopeKey = `${platform}:${aw.category}`;
+        if (rawSeries.length && initializedScope !== scopeKey) {
+          initializedScope = scopeKey;
+          hiddenSeries = new Set();
+          rawSeries.forEach((s) => {
+            if (s.rank > 4 && !s.isTarget) hiddenSeries.add(s.id);
+          });
+        }
+
+        const { points: dispPoints, series: dispSeries } = computeDisplaySeries(rawPoints, rawSeries);
+
+        const awardOpts = TARGET_AWARDS.map((a) =>
+          `<option value="${escapeHtml(a.category)}" ${a.category === aw.category ? 'selected' : ''}>${escapeHtml(a.awardName)} | ${escapeHtml(a.targetLabel)}</option>`
+        ).join('');
+
+        const rangeBtns = RANGES.map((r) =>
+          `<button class="${rangeKey === r.key ? 'active' : ''}" data-range="${r.key}">${r.label}</button>`
+        ).join('');
+
+        const legendHtml = rawSeries.map((s) => {
+          const isOff = hiddenSeries.has(s.id);
+          return `
+            <span class="legend-chip ${s.isTarget ? 'is-target' : ''} ${isOff ? 'off' : ''}" data-series="${escapeHtml(s.id)}">
+              <span class="legend-swatch" style="background:${s.color};height:${s.isTarget ? '4px' : '3px'};"></span>
+              <span>#${s.rank} ${s.isTarget ? '★ ' : ''}${escapeHtml(s.name)}</span>
+            </span>
+          `;
+        }).join('');
+
+        const unofficialBanner = isUnofficialOrigin()
+          ? `<div class="unofficial-banner"><b>⚠️ 非官方地址警示：</b>当前并非官方发布地址（<code>sonde111.github.io/Lalinett-VoteBoard</code>）。本工具为免费公开数据看板，<b>ONLY4Lena&amp;Lalinett</b>，如遇付费购买或他用请举报 <b>@SoNET_TO</b>！</div>`
+          : '';
+
+        app.innerHTML = `
+          <div class="page">
+            ${unofficialBanner}
+            <div class="top-bar">
+              <div class="top-left">
+                <a href="./index.html" class="btn btn-back">← 返回实时看板</a>
+                <div>
+                  <h1 class="site-title">Lalinett-VoteBoard · 涨幅折线图</h1>
+                  <div class="site-meta">最近更新 <b>${escapeHtml(fmtDateTime(store.updatedAt))}</b>（本地时间）</div>
+                </div>
+              </div>
+              <div class="controls">
+                <div class="seg">
+                  <button class="${platform === 'TBO' ? 'active' : ''}" data-plat="TBO">TBO 官网</button>
+                  <button class="${platform === 'LINE' ? 'active' : ''}" data-plat="LINE">LINE TODAY</button>
+                </div>
+                <div class="seg">
+                  <button class="${metricMode === 'TOTAL' ? 'active' : ''}" data-metric="TOTAL">累计票数</button>
+                  <button class="${metricMode === 'HOURLY' ? 'active' : ''}" data-metric="HOURLY">每小时涨幅</button>
+                </div>
+                <div class="seg">${rangeBtns}</div>
+                <button id="btn-refresh" class="btn">${isLoading ? '读取中...' : '刷新'}</button>
+              </div>
+            </div>
+
+            ${loadError ? `<div class="err" style="margin:0 0 10px 0;">数据加载失败：${escapeHtml(loadError)}</div>` : ''}
+
+            <div class="mod-card ${platform === 'TBO' ? 'mod-tbo' : 'mod-line'}">
+              <div class="mod-head">
+                <div class="mod-title-wrap">
+                  <span class="badge-platform ${platform === 'TBO' ? 'badge-tbo' : 'badge-line'}">${platform === 'TBO' ? 'TBO 官网' : 'LINE TODAY'}</span>
+                  <span class="mod-title">${escapeHtml(aw.awardName)}</span>
+                  <span class="mod-meta">${metricMode === 'TOTAL' ? '纵轴：累计票数' : '纵轴：每小时增速（票/小时）'} · 横轴：时间</span>
+                </div>
+                <div class="head-right">
+                  <select id="sel-award">${awardOpts}</select>
+                </div>
+              </div>
+
+              ${rawSeries.length ? `
+                <div class="legend-bar">
+                  <div class="legend-items">${legendHtml}</div>
+                  <div style="display:flex;gap:5px;flex-shrink:0;">
+                    <button id="btn-show-all" class="btn btn-mini">全选 8 人</button>
+                    <button id="btn-show-top" class="btn btn-mini">仅前 4 + 目标</button>
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="chart-stage">
+                <div id="chart-tooltip" class="chart-tooltip"></div>
+                ${renderChartSVG(dispPoints, dispSeries)}
+              </div>
+              <div class="chart-hint">提示：点击上方候选人图例可单独隐藏/显示对应折线；鼠标悬停或手机点按图表可查看该时间点精确数值。</div>
+            </div>
+
+            ${renderSummaryTable(rawPoints, rawSeries)}
+
+            <div class="origin-footer">
+              <b>ONLY4Lena&amp;Lalinett</b> · 免费公开数据监控看板 · 如遇付费购买或他用请举报 <b>@SoNET_TO</b>
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll('[data-plat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            platform = btn.getAttribute('data-plat') || 'TBO';
+            renderUI();
+          });
+        });
+        document.querySelectorAll('[data-metric]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            metricMode = btn.getAttribute('data-metric') || 'TOTAL';
+            renderUI();
+          });
+        });
+        document.querySelectorAll('[data-range]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            rangeKey = btn.getAttribute('data-range') || 'H12';
+            renderUI();
+          });
+        });
+        document.getElementById('sel-award')?.addEventListener('change', (e) => {
+          selectedCat = e.target.value || 'voting.series.6';
+          renderUI();
+        });
+        document.getElementById('btn-refresh')?.addEventListener('click', loadData);
+        document.querySelectorAll('[data-series]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const id = chip.getAttribute('data-series');
+            if (!id) return;
+            if (hiddenSeries.has(id)) hiddenSeries.delete(id);
+            else hiddenSeries.add(id);
+            renderUI();
+          });
+        });
+        document.getElementById('btn-show-all')?.addEventListener('click', () => {
+          hiddenSeries.clear();
+          renderUI();
+        });
+        document.getElementById('btn-show-top')?.addEventListener('click', () => {
+          hiddenSeries = new Set();
+          rawSeries.forEach((s) => {
+            if (s.rank > 4 && !s.isTarget) hiddenSeries.add(s.id);
+          });
+          renderUI();
+        });
+
+        bindChartInteraction(dispPoints, dispSeries);
+      }
+
+      initWatermarkGuard();
+      renderUI();
+      loadData();
+    })();
+  </script>
+</body>
+</html>

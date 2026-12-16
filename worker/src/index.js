@@ -12,10 +12,10 @@ const TBO_API_BASE = 'https://tboawardsvote.com/api/apps/6ad5a09c25eaa1b85477241
 const TBO_BOARD_URL = `${TBO_API_BASE}/entities/VoteBoard/v2/list?q=%7B%22key%22:%22main%22%7D&limit=1`;
 
 const TARGET_AWARDS = [
-  { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', candidateId: '6b13a895ae130e8308c84166', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'YarVNYB' },
+  { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', candidateId: '6b13a895ae130e8308c84166', targetLabel: 'Lena - Lalina Schuett', lineEntityId: 'YarVNYB' },
   { id: 'award_2', awardName: 'Outstanding Thai Series on the Global Stage', category: 'voting.series.8', candidateId: '6b13a895ae130e8308c8415b', targetLabel: 'PLS Love', lineEntityId: '0M23E0z' },
-  { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', candidateId: '6b13a895ae130e8308c8414f', targetLabel: 'Lina Lalina / Mew Natcha', lineEntityId: 'MLGrkM3' },
-  { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', candidateId: '6b13a895a62e28ee11499cfd', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'MLGrk00' },
+  { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', candidateId: '6b13a895ae130e8308c8414f', targetLabel: 'Lena Lalina / Miu Natcha', lineEntityId: 'MLGrkM3' },
+  { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', candidateId: '6b13a895a62e28ee11499cfd', targetLabel: 'Lena - Lalina Schuett', lineEntityId: 'MLGrk00' },
   { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', candidateId: '6b13a895a62e28ee11499ca5', targetLabel: 'Her in frame', lineEntityId: 'vXJY8W3' },
   { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', candidateId: '6b13a895a62e28ee11499ccc', targetLabel: 'Her in frame', lineEntityId: 'wJXNGq5' },
   { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', candidateId: '6b13a895a62e28ee11499ced', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' },

@@ -675,10 +675,10 @@
       const OFFICIAL_HOSTS = ['sonde111.github.io'];
 
       const TARGET_AWARDS = [
-        { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'YarVNYB' },
+        { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lena - Lalina Schuett', lineEntityId: 'YarVNYB' },
         { id: 'award_2', awardName: 'Outstanding Thai Series on the Global Stage', category: 'voting.series.8', targetLabel: 'PLS Love', lineEntityId: '0M23E0z' },
-        { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', targetLabel: 'Lina Lalina / Mew Natcha', lineEntityId: 'MLGrkM3' },
-        { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', targetLabel: 'Lina - Lalina Schuett', lineEntityId: 'MLGrk00' },
+        { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', targetLabel: 'Lena Lalina / Miu Natcha', lineEntityId: 'MLGrkM3' },
+        { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', targetLabel: 'Lena - Lalina Schuett', lineEntityId: 'MLGrk00' },
         { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', targetLabel: 'Her in frame', lineEntityId: 'vXJY8W3' },
         { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', targetLabel: 'Her in frame', lineEntityId: 'wJXNGq5' },
         { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' },
@@ -783,6 +783,13 @@
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
+      }
+
+      // 修正 TBO 官网接口拼写（Lina -> Lena，CP 奖 Mew Natcha -> Miu Natcha）
+      function fixDisplayName(str) {
+        return String(str ?? '')
+          .replace(/\bLina Lalina\s*\/\s*Mew Natcha\b/gi, 'Lena Lalina / Miu Natcha')
+          .replace(/\bLina\b/g, 'Lena');
       }
 
       // 修复 TBO tallied_through 缺少 Z 导致浏览器误按本地时间解析（少 8 小时）
@@ -990,7 +997,7 @@
 
       function getLineOptionDisplayName(optionName, tboCandidates) {
         const hit = matchTboCandidateForLineOption(optionName, tboCandidates);
-        return hit?.name || optionName;
+        return fixDisplayName(hit?.name || optionName);
       }
 
       function matchLineOption(candidate, lineOptions) {
@@ -1058,7 +1065,7 @@
 
         // 桌面端 6 列：奖项/目标、目标当前（高亮）、增量 Δ、追赶/领先差距、前一名/后一名、第一名
         const deskTbody = rows.map((r) => {
-          const titleCell = `<span class="award-name">${escapeHtml(r.awardName)}</span><span class="target-sub">${escapeHtml(r.targetLabel)}</span>`;
+          const titleCell = `<span class="award-name">${escapeHtml(r.awardName)}</span><span class="target-sub">${escapeHtml(fixDisplayName(r.targetLabel))}</span>`;
           if (r.dataIncomplete) {
             return `<tr><td>${titleCell}</td><td colspan="5" class="muted">${escapeHtml(r.incompleteReason)}</td></tr>`;
           }
@@ -1102,16 +1109,16 @@
           if (!isFirst && prev) {
             const basePrevTotal = findBaseTboCandidateTotal(base, prev);
             const prevDeltaHtml = basePrevTotal !== null ? fmtOppDelta(prev.total - basePrevTotal) : '';
-            oppCell += `<div class="opp-line"><span class="opp-tag">前</span>#${prev.rank} ${escapeHtml(prev.name)} · <b>${fmtNum(prev.total)}</b>${prevDeltaHtml}</div>`;
+            oppCell += `<div class="opp-line"><span class="opp-tag">前</span>#${prev.rank} ${escapeHtml(fixDisplayName(prev.name))} · <b>${fmtNum(prev.total)}</b>${prevDeltaHtml}</div>`;
           }
           if (next) {
             const baseNextTotal = findBaseTboCandidateTotal(base, next);
             const nextDeltaHtml = baseNextTotal !== null ? fmtOppDelta(next.total - baseNextTotal) : '';
-            oppCell += `<div class="opp-line ${!isFirst ? 'secondary' : ''}"><span class="opp-tag">后</span>#${next.rank} ${escapeHtml(next.name)} · <b>${fmtNum(next.total)}</b>${nextDeltaHtml}</div>`;
+            oppCell += `<div class="opp-line ${!isFirst ? 'secondary' : ''}"><span class="opp-tag">后</span>#${next.rank} ${escapeHtml(fixDisplayName(next.name))} · <b>${fmtNum(next.total)}</b>${nextDeltaHtml}</div>`;
           }
           if (!oppCell) oppCell = '<span class="muted">—</span>';
 
-          const firstCell = `<div class="opp-line">${escapeHtml(first.name)}</div><div class="sub-muted">${fmtNum(first.total)}</div>`;
+          const firstCell = `<div class="opp-line">${escapeHtml(fixDisplayName(first.name))}</div><div class="sub-muted">${fmtNum(first.total)}</div>`;
 
           return `<tr><td>${titleCell}</td><td>${targetBox}</td><td>${deltaCell}</td><td>${gapCell}</td><td>${oppCell}</td><td>${firstCell}</td></tr>`;
         }).join('');
@@ -1139,7 +1146,7 @@
               <div class="m-card-head">
                 <div style="min-width:0;">
                   <div class="m-card-title">${escapeHtml(r.awardName)}</div>
-                  <div class="m-card-sub">${escapeHtml(r.targetLabel)}</div>
+                  <div class="m-card-sub">${escapeHtml(fixDisplayName(r.targetLabel))}</div>
                 </div>
                 <span class="rank-wrap">
                   <span class="rank-chip ${isFirst ? 'first' : 'chase'}">#${target.rank}/${target.totalCount}</span>
@@ -1164,9 +1171,9 @@
                 </div>
               </div>
               <div class="m-opps">
-                ${!isFirst && prev ? `<div class="m-opp-row"><span>前一名 #${prev.rank}</span><span class="m-opp-val">${escapeHtml(prev.name)} · ${fmtNum(prev.total)}${prevDeltaHtml}</span></div>` : ''}
-                ${next ? `<div class="m-opp-row"><span>后一名 #${next.rank}</span><span class="m-opp-val">${escapeHtml(next.name)} · ${fmtNum(next.total)}${nextDeltaHtml}</span></div>` : ''}
-                ${target.rank > 2 ? `<div class="m-opp-row"><span>第一名</span><span class="m-opp-val">${escapeHtml(first.name)} · ${fmtNum(first.total)}</span></div>` : ''}
+                ${!isFirst && prev ? `<div class="m-opp-row"><span>前一名 #${prev.rank}</span><span class="m-opp-val">${escapeHtml(fixDisplayName(prev.name))} · ${fmtNum(prev.total)}${prevDeltaHtml}</span></div>` : ''}
+                ${next ? `<div class="m-opp-row"><span>后一名 #${next.rank}</span><span class="m-opp-val">${escapeHtml(fixDisplayName(next.name))} · ${fmtNum(next.total)}${nextDeltaHtml}</span></div>` : ''}
+                ${target.rank > 2 ? `<div class="m-opp-row"><span>第一名</span><span class="m-opp-val">${escapeHtml(fixDisplayName(first.name))} · ${fmtNum(first.total)}</span></div>` : ''}
               </div>
             </div>
           `;
@@ -1448,7 +1455,7 @@
             const tboWeighted = tboPct * 0.5;
             const lineWeighted = linePct * 0.5;
             return {
-              name: c.name,
+              name: fixDisplayName(c.name),
               isTarget: Boolean(c.isTarget),
               tboPct,
               linePct,

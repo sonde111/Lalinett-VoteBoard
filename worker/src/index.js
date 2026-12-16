@@ -151,7 +151,13 @@ async function fetchTboSnapshot() {
     const prev = !isFirst ? enriched[targetIndex - 1] : null;
     const next = targetIndex + 1 < enriched.length ? enriched[targetIndex + 1] : null;
     const scores = {};
-    for (const c of enriched) scores[c.id] = c.total;
+    const tallyScores = {};
+    const freeScores = {};
+    for (const c of enriched) {
+      scores[c.id] = c.total;
+      tallyScores[c.id] = c.tally;
+      freeScores[c.id] = c.freeTally;
+    }
 
     return {
       awardName: aw.awardName,
@@ -166,6 +172,8 @@ async function fetchTboSnapshot() {
       next: next ? { ...next, rank: targetRank + 1 } : null,
       leadGap: next ? target.total - next.total : null,
       scores,
+      tallyScores,
+      freeScores,
       gaps: prev
         ? {
             tallyGap: prev.tally - target.tally,

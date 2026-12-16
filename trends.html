@@ -330,6 +330,7 @@
         : 'voting.series.6';
       let rangeKey = 'H12';
       let metricMode = 'TOTAL'; // TOTAL (累计数量) | HOURLY (每小时涨幅)
+      let tboField = 'total'; // total | tally | freeTally
       let hiddenSeries = new Set();
       let initializedScope = '';
 
@@ -448,18 +449,19 @@
         return null;
       }
 
-      function findTboScoreInRow(row, cand) {
+      function findTboScoreInRow(row, cand, field) {
         if (!row || !cand) return null;
-        if (cand.id && row.scores && Object.prototype.hasOwnProperty.call(row.scores, cand.id)) {
-          return Number(row.scores[cand.id]);
+        const mapKey = field === 'tally' ? 'tallyScores' : (field === 'freeTally' ? 'freeScores' : 'scores');
+        if (cand.id && row[mapKey] && Object.prototype.hasOwnProperty.call(row[mapKey], cand.id)) {
+          return Number(row[mapKey][cand.id]);
         }
         if (Array.isArray(row.allCandidates)) {
           const hit = row.allCandidates.find((c) => (cand.id && c.id === cand.id) || c.name === cand.name);
-          if (hit && Number.isFinite(Number(hit.total))) return Number(hit.total);
+          if (hit && Number.isFinite(Number(hit[field]))) return Number(hit[field]);
         }
         const slots = [row.target, row.previous, row.next, row.firstPlace].filter(Boolean);
         const sHit = slots.find((s) => (cand.id && s.id === cand.id) || s.name === cand.name);
-        return sHit && Number.isFinite(Number(sHit.total)) ? Number(sHit.total) : null;
+        return sHit && Number.isFinite(Number(sHit[field])) ? Number(sHit[field]) : null;
       }
 
       function buildSeriesData(aw) {
@@ -487,7 +489,7 @@
           const series = tboCandidates.map((c, idx) => {
             const isTarget = Boolean(c.isTarget);
             const color = isTarget ? TARGET_COLOR : PALETTE[colorIdx++ % PALETTE.length];
-            const values = pts.map((p) => findTboScoreInRow(p.row, c));
+            const values = pts.map((p) => findTboScoreInRow(p.row, c, tboField));
             return {
               id: c.id || String(idx),
               rank: idx + 1,
@@ -858,6 +860,11 @@
           ? `<div class="unofficial-banner"><b>⚠️ 非官方地址警示：</b>当前并非官方发布地址（<code>sonde111.github.io/Lalinett-VoteBoard</code>）。本工具为免费公开数据看板，<b>ONLY4Lena&amp;Lalinett</b>，如遇付费购买或他用请举报 <b>@SoNET_TO</b>！</div>`
           : '';
 
+        const tboFieldLabel = tboField === 'tally' ? 'Tally (非免费票)' : (tboField === 'freeTally' ? 'Free (免费票)' : 'Total (合计)');
+        const yAxisDesc = platform === 'TBO'
+          ? (metricMode === 'TOTAL' ? `纵轴：${tboFieldLabel} 累计` : `纵轴：${tboFieldLabel} 每小时涨幅`)
+          : (metricMode === 'TOTAL' ? '纵轴：累计票数' : '纵轴：每小时增速（票/小时）');
+
         app.innerHTML = `
           <div class="page">
             ${unofficialBanner}
@@ -874,6 +881,13 @@
                   <button class="${platform === 'TBO' ? 'active' : ''}" data-plat="TBO">TBO 官网</button>
                   <button class="${platform === 'LINE' ? 'active' : ''}" data-plat="LINE">LINE TODAY</button>
                 </div>
+                ${platform === 'TBO' ? `
+                  <div class="seg">
+                    <button class="${tboField === 'total' ? 'active' : ''}" data-tbo-field="total">Total</button>
+                    <button class="${tboField === 'tally' ? 'active' : ''}" data-tbo-field="tally">Tally</button>
+                    <button class="${tboField === 'freeTally' ? 'active' : ''}" data-tbo-field="freeTally">Free</button>
+                  </div>
+                ` : ''}
                 <div class="seg">
                   <button class="${metricMode === 'TOTAL' ? 'active' : ''}" data-metric="TOTAL">累计票数</button>
                   <button class="${metricMode === 'HOURLY' ? 'active' : ''}" data-metric="HOURLY">每小时涨幅</button>
@@ -890,7 +904,7 @@
                 <div class="mod-title-wrap">
                   <span class="badge-platform ${platform === 'TBO' ? 'badge-tbo' : 'badge-line'}">${platform === 'TBO' ? 'TBO 官网' : 'LINE TODAY'}</span>
                   <span class="mod-title">${escapeHtml(aw.awardName)}</span>
-                  <span class="mod-meta">${metricMode === 'TOTAL' ? '纵轴：累计票数' : '纵轴：每小时增速（票/小时）'} · 横轴：时间</span>
+                  <span class="mod-meta">${escapeHtml(yAxisDesc)} · 横轴：时间</span>
                 </div>
                 <div class="head-right">
                   <select id="sel-award">${awardOpts}</select>
@@ -925,6 +939,12 @@
         document.querySelectorAll('[data-plat]').forEach((btn) => {
           btn.addEventListener('click', () => {
             platform = btn.getAttribute('data-plat') || 'TBO';
+            renderUI();
+          });
+        });
+        document.querySelectorAll('[data-tbo-field]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            tboField = btn.getAttribute('data-tbo-field') || 'total';
             renderUI();
           });
         });

@@ -601,9 +601,10 @@
 
       const DELTA_WINDOWS = [
         { key: 'TODAY', label: '今日' },
+        { key: 'H1', label: '1h', hours: 1 },
         { key: 'H2', label: '2h', hours: 2 },
-        { key: 'H5', label: '5h', hours: 5 },
         { key: 'H8', label: '8h', hours: 8 },
+        { key: 'H12', label: '12h', hours: 12 },
         { key: 'H24', label: '24h', hours: 24 }
       ];
 
@@ -784,9 +785,9 @@
           return { snap: chosen, headerLabel: hm ? `今日自 ${hm}` : '今日', emptyLabel: '—' };
         }
 
-        const hours = winMeta.hours || 2;
+        const hours = winMeta.hours || 1;
         const targetMs = latestDt.getTime() - hours * 3600 * 1000;
-        const maxDiffMs = Math.max(45 * 60 * 1000, hours * 3600 * 1000 * 0.45);
+        const maxDiffMs = Math.max(25 * 60 * 1000, hours * 3600 * 1000 * 0.45);
         let best = null;
         let bestDiff = Infinity;
 
@@ -1424,7 +1425,7 @@
             <div class="top-bar">
               <div>
                 <h1 class="site-title">Lalinett-VoteBoard · TBO & LINE 监控面板</h1>
-                <div class="site-meta">GitHub Actions 自动更新 · 最近更新 <b>${escapeHtml(fmtDateTime(store.updatedAt))}</b>（本地时间）</div>
+                <div class="site-meta">最近更新 <b>${escapeHtml(fmtDateTime(store.updatedAt))}</b>（本地时间）</div>
               </div>
               <div class="controls">
                 <div class="ctrl-group">

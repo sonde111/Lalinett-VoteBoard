@@ -736,9 +736,9 @@
               <td class="cell-primary"><b>${rankCell}</b> · ${escapeHtml(it.name)}</td>
               <td class="num" data-label="官网(%)">${it.tboPct.toFixed(2)}%</td>
               <td class="num" data-label="LINE(%)">${it.hasLineVal ? `${it.linePct.toFixed(2)}%` : '<span class="muted">—</span>'}</td>
-              <td class="num" data-label="官网×50%">${it.tboWeighted.toFixed(3)}</td>
-              <td class="num" data-label="LINE×50%">${it.hasLineVal ? it.lineWeighted.toFixed(3) : '<span class="muted">—</span>'}</td>
-              <td class="num" data-label="总得分(%)"><b>${it.totalScore.toFixed(3)}%</b></td>
+              <td class="num" data-label="官网×50%">${it.tboWeighted.toFixed(2)}</td>
+              <td class="num" data-label="LINE×50%">${it.hasLineVal ? it.lineWeighted.toFixed(2) : '<span class="muted">—</span>'}</td>
+              <td class="num" data-label="总得分(%)"><b>${it.totalScore.toFixed(2)}%</b></td>
             </tr>
           `;
         }).join('');
@@ -750,10 +750,10 @@
             <div class="stack-row ${it.isTarget ? 'is-target' : ''}">
               <div class="stack-name" title="${escapeHtml(it.name)}">${idx + 1}. ${escapeHtml(it.name)}</div>
               <div class="stack-track">
-                ${tboW > 0 ? `<div class="stack-seg seg-tbo" style="width:${tboW.toFixed(2)}%">${tboW >= 11 ? it.tboWeighted.toFixed(3) : ''}</div>` : ''}
-                ${lineW > 0 ? `<div class="stack-seg seg-line" style="width:${lineW.toFixed(2)}%">${lineW >= 11 ? it.lineWeighted.toFixed(3) : ''}</div>` : ''}
+                ${tboW > 0 ? `<div class="stack-seg seg-tbo" style="width:${tboW.toFixed(2)}%">${tboW >= 11 ? it.tboWeighted.toFixed(2) : ''}</div>` : ''}
+                ${lineW > 0 ? `<div class="stack-seg seg-line" style="width:${lineW.toFixed(2)}%">${lineW >= 11 ? it.lineWeighted.toFixed(2) : ''}</div>` : ''}
               </div>
-              <div class="stack-total">${it.totalScore.toFixed(3)}%</div>
+              <div class="stack-total">${it.totalScore.toFixed(2)}%</div>
             </div>
           `;
         }).join('');

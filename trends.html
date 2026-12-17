@@ -216,7 +216,7 @@
       color: #94a3b8;
     }
 
-    /* 底部全历史时间轴拖拽滑块（DataZoom） */
+    /* 底部极简滚动条风格时间轴（类似浏览器滚动条） */
     .brush-wrap {
       padding: 4px 12px 10px;
       background: #ffffff;
@@ -224,70 +224,45 @@
     }
     .brush-track {
       position: relative;
-      height: 44px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      overflow: hidden;
+      height: 12px;
+      background: #f1f5f9;
+      border-radius: 6px;
       touch-action: none;
-    }
-    .brush-mini-svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-    .brush-mask {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      background: rgba(15, 23, 42, 0.14);
-      pointer-events: none;
     }
     .brush-window {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      background: rgba(37, 99, 235, 0.12);
-      border-top: 2px solid #2563eb;
-      border-bottom: 2px solid #2563eb;
+      top: 2px;
+      bottom: 2px;
+      min-width: 28px;
+      background: #cbd5e1;
+      border-radius: 4px;
       cursor: grab;
+      transition: background 0.15s ease;
     }
-    .brush-window:active { cursor: grabbing; }
+    .brush-window:hover { background: #94a3b8; }
+    .brush-window:active { background: #64748b; cursor: grabbing; }
     .brush-handle {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 12px;
-      background: #2563eb;
+      top: -2px;
+      bottom: -2px;
+      width: 10px;
+      background: transparent;
       cursor: ew-resize;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .brush-handle::after {
-      content: '';
-      width: 2px;
-      height: 14px;
-      background: #ffffff;
-      border-radius: 1px;
-      box-shadow: -3px 0 0 #ffffff, 3px 0 0 #ffffff;
-      opacity: 0.9;
-    }
-    .brush-handle.left { left: -6px; border-radius: 3px 0 0 3px; }
-    .brush-handle.right { right: -6px; border-radius: 0 3px 3px 0; }
+    .brush-handle.left { left: -2px; }
+    .brush-handle.right { right: -2px; }
     .brush-meta {
-      margin-top: 4px;
+      margin-top: 5px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
       font-size: 11px;
-      color: #64748b;
+      color: #94a3b8;
       font-variant-numeric: tabular-nums;
     }
-    .brush-cur { font-weight: 700; color: #1d4ed8; }
+    .brush-cur { font-weight: 600; color: #475569; }
 
     /* 汇总明细表 */
     .desk-table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -644,55 +619,23 @@
 
       function renderBrushBar(allPoints, allSeries, curPoints) {
         if (allPoints.length < 2) return '';
-        const W = 960;
-        const H = 44;
-        const minMs = allPoints[0].ms;
-        const maxMs = allPoints[allPoints.length - 1].ms;
-        const spanMs = Math.max(maxMs - minMs, 1);
-        const targetSer = allSeries.find((s) => s.isTarget) || allSeries[0];
-
-        let sparkPath = '';
-        if (targetSer) {
-          const vals = targetSer.values.filter((v) => v !== null && Number.isFinite(v));
-          if (vals.length >= 2) {
-            const lo = Math.min(...vals);
-            const hi = Math.max(...vals);
-            const ySpan = Math.max(hi - lo, 1);
-            let started = false;
-            for (let i = 0; i < allPoints.length; i++) {
-              const v = targetSer.values[i];
-              if (v === null || !Number.isFinite(v)) { started = false; continue; }
-              const x = ((allPoints[i].ms - minMs) / spanMs) * W;
-              const y = H - 6 - ((v - lo) / ySpan) * (H - 12);
-              sparkPath += `${started ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)} `;
-              started = true;
-            }
-          }
-        }
-
         const leftPct = (brushStart * 100).toFixed(3);
         const widthPct = ((brushEnd - brushStart) * 100).toFixed(3);
-        const rightPct = ((1 - brushEnd) * 100).toFixed(3);
         const curStartLabel = curPoints[0]?.label || allPoints[0].label;
         const curEndLabel = curPoints[curPoints.length - 1]?.label || allPoints[allPoints.length - 1].label;
 
         return `
           <div class="brush-wrap">
-            <div id="brush-track" class="brush-track">
-              <svg class="brush-mini-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-                ${sparkPath ? `<path d="${sparkPath.trim()}" fill="none" stroke="${TARGET_COLOR}" stroke-width="1.8" opacity="0.75" />` : ''}
-              </svg>
-              <div class="brush-mask" style="left:0;width:${leftPct}%;"></div>
-              <div class="brush-mask" style="right:0;width:${rightPct}%;"></div>
+            <div id="brush-track" class="brush-track" title="拖动滑块平移时间，拖动滑块左右边缘可缩放时间段">
               <div id="brush-window" class="brush-window" style="left:${leftPct}%;width:${widthPct}%;">
                 <div id="brush-left" class="brush-handle left" title="拖动调整起始时间"></div>
                 <div id="brush-right" class="brush-handle right" title="拖动调整结束时间"></div>
               </div>
             </div>
             <div class="brush-meta">
-              <span>起点：${escapeHtml(allPoints[0].label)}</span>
-              <span class="brush-cur">当前显示：${escapeHtml(curStartLabel)} → ${escapeHtml(curEndLabel)}</span>
-              <span>最新：${escapeHtml(allPoints[allPoints.length - 1].label)}</span>
+              <span>${escapeHtml(allPoints[0].label)}</span>
+              <span class="brush-cur">${escapeHtml(curStartLabel)} → ${escapeHtml(curEndLabel)}</span>
+              <span>${escapeHtml(allPoints[allPoints.length - 1].label)}</span>
             </div>
           </div>
         `;
@@ -1142,7 +1085,7 @@
                 ${renderChartSVG(dispPoints, dispSeries)}
               </div>
               ${renderBrushBar(allPoints, allSeries, rawPoints)}
-              <div class="chart-hint">提示：拖动下方蓝色时间滑块（中间平移、两侧缩放）可浏览从记录开始至今的任意时段；点击图例可显隐折线。</div>
+              <div class="chart-hint">提示：拖动下方灰色滚动条可平移时间，拖动滑块左右边缘可缩放时间段；点击图例可显隐折线。</div>
             </div>
 
             ${renderSummaryTable(rawPoints, rawSeries)}

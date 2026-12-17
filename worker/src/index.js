@@ -19,7 +19,7 @@ const TARGET_AWARDS = [
   { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', candidateId: '6b13a895a62e28ee11499ca5', targetLabel: 'Her in frame', lineEntityId: 'vXJY8W3' },
   { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', candidateId: '6b13a895a62e28ee11499ccc', targetLabel: 'Her in frame', lineEntityId: 'wJXNGq5' },
   { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', candidateId: '6b13a895a62e28ee11499ced', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' },
-  { id: 'award_8', awardName: 'Lalina Schuett · Actress of the Year', category: 'voting.movie.2', candidateId: '6b13a895a62e28ee11499cb3', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' },
+  { id: 'award_8', awardName: 'Actress of the Year', category: 'voting.movie.2', candidateId: '6b13a895a62e28ee11499cb3', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' },
   { id: 'award_9', awardName: 'Original Movie Song of the Year', category: 'voting.movie.5', candidateId: '6b13a895a62e28ee11499cd4', targetLabel: 'Her in frame · Timeless - Aheye 4EVE' }
 ];
 

@@ -216,6 +216,79 @@
       color: #94a3b8;
     }
 
+    /* 底部全历史时间轴拖拽滑块（DataZoom） */
+    .brush-wrap {
+      padding: 4px 12px 10px;
+      background: #ffffff;
+      user-select: none;
+    }
+    .brush-track {
+      position: relative;
+      height: 44px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .brush-mini-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .brush-mask {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.14);
+      pointer-events: none;
+    }
+    .brush-window {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(37, 99, 235, 0.12);
+      border-top: 2px solid #2563eb;
+      border-bottom: 2px solid #2563eb;
+      cursor: grab;
+    }
+    .brush-window:active { cursor: grabbing; }
+    .brush-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      background: #2563eb;
+      cursor: ew-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brush-handle::after {
+      content: '';
+      width: 2px;
+      height: 14px;
+      background: #ffffff;
+      border-radius: 1px;
+      box-shadow: -3px 0 0 #ffffff, 3px 0 0 #ffffff;
+      opacity: 0.9;
+    }
+    .brush-handle.left { left: -6px; border-radius: 3px 0 0 3px; }
+    .brush-handle.right { right: -6px; border-radius: 0 3px 3px 0; }
+    .brush-meta {
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+    }
+    .brush-cur { font-weight: 700; color: #1d4ed8; }
+
     /* 汇总明细表 */
     .desk-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .desk-table th {
@@ -328,7 +401,9 @@
       let selectedCat = TARGET_AWARDS.some((a) => a.category === params.get('cat'))
         ? params.get('cat')
         : 'voting.series.6';
-      let rangeKey = 'H12';
+      let rangeKey = 'ALL'; // 默认展示从开始记录至今的完整时间轴
+      let brushStart = 0; // 0..1
+      let brushEnd = 1;   // 0..1
       let metricMode = 'TOTAL'; // TOTAL (累计数量) | HOURLY (每小时涨幅)
       let tboField = 'total'; // total | tally | freeTally
       let hiddenSeries = new Set();
@@ -464,8 +539,7 @@
         return sHit && Number.isFinite(Number(sHit[field])) ? Number(sHit[field]) : null;
       }
 
-      function buildSeriesData(aw) {
-        const rangeMeta = RANGES.find((r) => r.key === rangeKey) || RANGES[1];
+      function buildFullTimeline(aw) {
         const latestTbo = store.tbo[store.tbo.length - 1] || null;
         const latestTboRow = latestTbo?.rows?.find((r) => r.category === aw.category) || null;
         const tboCandidates = Array.isArray(latestTboRow?.allCandidates) ? latestTboRow.allCandidates : [];
@@ -479,30 +553,18 @@
             })
             .filter(Boolean);
 
-          if (!allSnaps.length || !tboCandidates.length) return { points: [], series: [] };
-          const maxMs = allSnaps[allSnaps.length - 1].ms;
-          const cutoffMs = rangeMeta.hours > 0 ? maxMs - rangeMeta.hours * 3600 * 1000 : 0;
-          const filtered = cutoffMs ? allSnaps.filter((p) => p.ms >= cutoffMs) : allSnaps;
-          const pts = filtered.length >= 2 ? filtered : allSnaps;
+          if (!allSnaps.length || !tboCandidates.length) return { allPoints: [], allSeries: [] };
 
           let colorIdx = 0;
-          const series = tboCandidates.map((c, idx) => {
+          const allSeries = tboCandidates.map((c, idx) => {
             const isTarget = Boolean(c.isTarget);
             const color = isTarget ? TARGET_COLOR : PALETTE[colorIdx++ % PALETTE.length];
-            const values = pts.map((p) => findTboScoreInRow(p.row, c, tboField));
-            return {
-              id: c.id || String(idx),
-              rank: idx + 1,
-              name: fixDisplayName(c.name),
-              isTarget,
-              color,
-              values
-            };
+            const values = allSnaps.map((p) => findTboScoreInRow(p.row, c, tboField));
+            return { id: c.id || String(idx), rank: idx + 1, name: fixDisplayName(c.name), isTarget, color, values };
           });
-          return { points: pts, series };
+          return { allPoints: allSnaps, allSeries };
         }
 
-        // LINE TODAY
         const lineSnapsRaw = Array.isArray(store.linePolls?.[aw.lineEntityId]) ? store.linePolls[aw.lineEntityId] : [];
         const allSnaps = lineSnapsRaw
           .map((s) => {
@@ -511,33 +573,183 @@
           })
           .filter(Boolean);
 
-        if (!allSnaps.length) return { points: [], series: [] };
+        if (!allSnaps.length) return { allPoints: [], allSeries: [] };
         const latestOpts = allSnaps[allSnaps.length - 1].options;
-        const maxMs = allSnaps[allSnaps.length - 1].ms;
-        const cutoffMs = rangeMeta.hours > 0 ? maxMs - rangeMeta.hours * 3600 * 1000 : 0;
-        const filtered = cutoffMs ? allSnaps.filter((p) => p.ms >= cutoffMs) : allSnaps;
-        const pts = filtered.length >= 2 ? filtered : allSnaps;
 
         let colorIdx = 0;
-        const series = latestOpts.map((opt, idx) => {
+        const allSeries = latestOpts.map((opt, idx) => {
           const hit = matchTboCandidateForLineOption(opt.name, tboCandidates);
           const isTarget = Boolean(hit?.isTarget);
           const displayName = fixDisplayName(hit?.name || opt.name);
           const color = isTarget ? TARGET_COLOR : PALETTE[colorIdx++ % PALETTE.length];
-          const values = pts.map((p) => {
+          const values = allSnaps.map((p) => {
             const found = p.options.find((o) => o.id === opt.id);
             return found ? Number(found.votes) : null;
           });
-          return {
-            id: opt.id,
-            rank: idx + 1,
-            name: displayName,
-            isTarget,
-            color,
-            values
-          };
+          return { id: opt.id, rank: idx + 1, name: displayName, isTarget, color, values };
         });
-        return { points: pts, series };
+        return { allPoints: allSnaps, allSeries };
+      }
+
+      function sliceByBrush(allPoints, allSeries) {
+        if (allPoints.length <= 2) return { points: allPoints, series: allSeries };
+        const minMs = allPoints[0].ms;
+        const maxMs = allPoints[allPoints.length - 1].ms;
+        const span = Math.max(maxMs - minMs, 1);
+        const startMs = minMs + brushStart * span;
+        const endMs = minMs + brushEnd * span;
+
+        const keptIndices = [];
+        for (let i = 0; i < allPoints.length; i++) {
+          if (allPoints[i].ms >= startMs - 1 && allPoints[i].ms <= endMs + 1) {
+            keptIndices.push(i);
+          }
+        }
+        if (keptIndices.length < 2) {
+          // 保证至少保留 2 个相邻点避免空白
+          let nearest = 0;
+          let bestD = Infinity;
+          for (let i = 0; i < allPoints.length; i++) {
+            const d = Math.abs(allPoints[i].ms - startMs);
+            if (d < bestD) { bestD = d; nearest = i; }
+          }
+          const a = Math.max(0, Math.min(allPoints.length - 2, nearest));
+          keptIndices.length = 0;
+          keptIndices.push(a, a + 1);
+        }
+
+        const points = keptIndices.map((i) => allPoints[i]);
+        const series = allSeries.map((s) => ({
+          ...s,
+          values: keptIndices.map((i) => s.values[i])
+        }));
+        return { points, series };
+      }
+
+      function applyPresetRange(key, allPoints) {
+        rangeKey = key;
+        const meta = RANGES.find((r) => r.key === key);
+        if (!meta || meta.hours <= 0 || allPoints.length < 2) {
+          brushStart = 0;
+          brushEnd = 1;
+          return;
+        }
+        const minMs = allPoints[0].ms;
+        const maxMs = allPoints[allPoints.length - 1].ms;
+        const span = Math.max(maxMs - minMs, 1);
+        const winMs = meta.hours * 3600 * 1000;
+        brushEnd = 1;
+        brushStart = Math.max(0, 1 - winMs / span);
+      }
+
+      function renderBrushBar(allPoints, allSeries, curPoints) {
+        if (allPoints.length < 2) return '';
+        const W = 960;
+        const H = 44;
+        const minMs = allPoints[0].ms;
+        const maxMs = allPoints[allPoints.length - 1].ms;
+        const spanMs = Math.max(maxMs - minMs, 1);
+        const targetSer = allSeries.find((s) => s.isTarget) || allSeries[0];
+
+        let sparkPath = '';
+        if (targetSer) {
+          const vals = targetSer.values.filter((v) => v !== null && Number.isFinite(v));
+          if (vals.length >= 2) {
+            const lo = Math.min(...vals);
+            const hi = Math.max(...vals);
+            const ySpan = Math.max(hi - lo, 1);
+            let started = false;
+            for (let i = 0; i < allPoints.length; i++) {
+              const v = targetSer.values[i];
+              if (v === null || !Number.isFinite(v)) { started = false; continue; }
+              const x = ((allPoints[i].ms - minMs) / spanMs) * W;
+              const y = H - 6 - ((v - lo) / ySpan) * (H - 12);
+              sparkPath += `${started ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)} `;
+              started = true;
+            }
+          }
+        }
+
+        const leftPct = (brushStart * 100).toFixed(3);
+        const widthPct = ((brushEnd - brushStart) * 100).toFixed(3);
+        const rightPct = ((1 - brushEnd) * 100).toFixed(3);
+        const curStartLabel = curPoints[0]?.label || allPoints[0].label;
+        const curEndLabel = curPoints[curPoints.length - 1]?.label || allPoints[allPoints.length - 1].label;
+
+        return `
+          <div class="brush-wrap">
+            <div id="brush-track" class="brush-track">
+              <svg class="brush-mini-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+                ${sparkPath ? `<path d="${sparkPath.trim()}" fill="none" stroke="${TARGET_COLOR}" stroke-width="1.8" opacity="0.75" />` : ''}
+              </svg>
+              <div class="brush-mask" style="left:0;width:${leftPct}%;"></div>
+              <div class="brush-mask" style="right:0;width:${rightPct}%;"></div>
+              <div id="brush-window" class="brush-window" style="left:${leftPct}%;width:${widthPct}%;">
+                <div id="brush-left" class="brush-handle left" title="拖动调整起始时间"></div>
+                <div id="brush-right" class="brush-handle right" title="拖动调整结束时间"></div>
+              </div>
+            </div>
+            <div class="brush-meta">
+              <span>起点：${escapeHtml(allPoints[0].label)}</span>
+              <span class="brush-cur">当前显示：${escapeHtml(curStartLabel)} → ${escapeHtml(curEndLabel)}</span>
+              <span>最新：${escapeHtml(allPoints[allPoints.length - 1].label)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      let brushDrag = null; // { mode, startX, origStart, origEnd, trackWidth }
+
+      function initGlobalBrushDrag() {
+        const MIN_SPAN = 0.04;
+        window.addEventListener('pointermove', (e) => {
+          if (!brushDrag) return;
+          const dx = (e.clientX - brushDrag.startX) / brushDrag.trackWidth;
+          if (brushDrag.mode === 'move') {
+            const span = brushDrag.origEnd - brushDrag.origStart;
+            const ns = Math.max(0, Math.min(1 - span, brushDrag.origStart + dx));
+            brushStart = ns;
+            brushEnd = ns + span;
+          } else if (brushDrag.mode === 'left') {
+            brushStart = Math.max(0, Math.min(brushDrag.origEnd - MIN_SPAN, brushDrag.origStart + dx));
+          } else if (brushDrag.mode === 'right') {
+            brushEnd = Math.min(1, Math.max(brushDrag.origStart + MIN_SPAN, brushDrag.origEnd + dx));
+          }
+          renderUI();
+        });
+        const stopDrag = () => { brushDrag = null; };
+        window.addEventListener('pointerup', stopDrag);
+        window.addEventListener('pointercancel', stopDrag);
+      }
+
+      function bindBrushInteraction() {
+        const track = document.getElementById('brush-track');
+        const winEl = document.getElementById('brush-window');
+        const leftH = document.getElementById('brush-left');
+        const rightH = document.getElementById('brush-right');
+        if (!track || !winEl || !leftH || !rightH) return;
+
+        function startDrag(mode, e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const rect = track.getBoundingClientRect();
+          if (!rect.width) return;
+          rangeKey = 'CUSTOM';
+          brushDrag = {
+            mode,
+            startX: e.clientX,
+            origStart: brushStart,
+            origEnd: brushEnd,
+            trackWidth: rect.width
+          };
+        }
+
+        winEl.addEventListener('pointerdown', (e) => {
+          if (e.target === leftH || e.target === rightH) return;
+          startDrag('move', e);
+        });
+        leftH.addEventListener('pointerdown', (e) => startDrag('left', e));
+        rightH.addEventListener('pointerdown', (e) => startDrag('right', e));
       }
 
       // 将累计序列转换为「每小时涨幅」或保留「累计数量」
@@ -824,7 +1036,11 @@
         const activeList = platform === 'LINE' ? LINE_AWARDS : TARGET_AWARDS;
         const aw = activeList.find((a) => a.category === selectedCat) || activeList[3] || activeList[0];
         selectedCat = aw.category;
-        const { points: rawPoints, series: rawSeries } = buildSeriesData(aw);
+        const { allPoints, allSeries } = buildFullTimeline(aw);
+        if (rangeKey !== 'CUSTOM') {
+          applyPresetRange(rangeKey, allPoints);
+        }
+        const { points: rawPoints, series: rawSeries } = sliceByBrush(allPoints, allSeries);
 
         // 切换平台或奖项时，默认勾选前 4 名 + 我们的目标（也可一键全选全部 8 人）
         const scopeKey = `${platform}:${aw.category}`;
@@ -925,7 +1141,8 @@
                 <div id="chart-tooltip" class="chart-tooltip"></div>
                 ${renderChartSVG(dispPoints, dispSeries)}
               </div>
-              <div class="chart-hint">提示：点击上方候选人图例可单独隐藏/显示对应折线；鼠标悬停或手机点按图表可查看该时间点精确数值。</div>
+              ${renderBrushBar(allPoints, allSeries, rawPoints)}
+              <div class="chart-hint">提示：拖动下方蓝色时间滑块（中间平移、两侧缩放）可浏览从记录开始至今的任意时段；点击图例可显隐折线。</div>
             </div>
 
             ${renderSummaryTable(rawPoints, rawSeries)}
@@ -956,7 +1173,8 @@
         });
         document.querySelectorAll('[data-range]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            rangeKey = btn.getAttribute('data-range') || 'H12';
+            const k = btn.getAttribute('data-range') || 'ALL';
+            applyPresetRange(k, allPoints);
             renderUI();
           });
         });
@@ -987,8 +1205,10 @@
         });
 
         bindChartInteraction(dispPoints, dispSeries);
+        bindBrushInteraction();
       }
 
+      initGlobalBrushDrag();
       initWatermarkGuard();
       renderUI();
       loadData();

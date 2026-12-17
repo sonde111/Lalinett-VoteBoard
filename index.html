@@ -659,6 +659,206 @@
       }
       .weighted-desk-table tbody td.cell-primary::before { display: none; }
     }
+
+    /* 战情室视图样式 */
+    .war-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sum-tile {
+      background: #ffffff;
+      border: 1px solid #d8dee6;
+      border-left: 3px solid #94a3b8;
+      border-radius: 4px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .sum-tile:hover { background: #f8fafc; }
+    .sum-tile.active { box-shadow: inset 0 0 0 1px #0f172a; border-color: #0f172a; }
+    .sum-tile.t-all { border-left-color: #0f172a; }
+    .sum-tile.t-alert { border-left-color: #dc2626; }
+    .sum-tile.t-sprint { border-left-color: #d97706; }
+    .sum-tile.t-safe { border-left-color: #16a34a; }
+    .sum-label { font-size: 11px; font-weight: 700; color: #64748b; }
+    .sum-tile.t-alert .sum-label { color: #dc2626; }
+    .sum-tile.t-sprint .sum-label { color: #b45309; }
+    .sum-tile.t-safe .sum-label { color: #15803d; }
+    .sum-val { font-size: 16px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .sum-sub { font-size: 11px; font-weight: 400; color: #64748b; margin-left: 4px; }
+
+    .war-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 1080px) {
+      .war-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .war-grid { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    .war-card {
+      background: #ffffff;
+      border: 1px solid #d8dee6;
+      border-top: 3px solid #94a3b8;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .war-card.st-alert { border-top-color: #dc2626; background: #fffdfd; }
+    .war-card.st-sprint { border-top-color: #d97706; }
+    .war-card.st-safe { border-top-color: #16a34a; }
+    .war-card.st-track { border-top-color: #64748b; }
+
+    .wc-head {
+      padding: 8px 10px 6px;
+      border-bottom: 1px solid #eef2f6;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .wc-award { font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+    .wc-target { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+    .st-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .st-pill.alert { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .st-pill.sprint { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .st-pill.safe { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .st-pill.track { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    .wc-hero {
+      padding: 7px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #fafbfc;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .war-card.st-alert .wc-hero { background: #fef2f2; }
+    .war-card.st-sprint .wc-hero { background: #fffbeb; }
+    .war-card.st-safe .wc-hero { background: #f0fdf4; }
+    .wc-hero-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .wc-hero-score { font-size: 14px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .wc-hero-gap { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .wc-platforms {
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .plat-row {
+      display: grid;
+      grid-template-columns: 42px 34px 1fr auto;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      padding: 4px 6px;
+      border-radius: 3px;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      min-width: 0;
+    }
+    .plat-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 2px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .plat-tag.tbo { background: #fef3c7; color: #b45309; }
+    .plat-tag.line { background: #dcfce7; color: #15803d; }
+
+    .net-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .net-tag.good { background: #dcfce7; color: #15803d; }
+    .net-tag.bad { background: #fee2e2; color: #b91c1c; }
+    .net-tag.flat { background: #f1f5f9; color: #64748b; }
+
+    .wc-action {
+      margin: 0 10px 7px;
+      padding: 4px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      background: #f8fafc;
+      color: #475569;
+      border-left: 2px solid #94a3b8;
+    }
+    .war-card.st-alert .wc-action { background: #fef2f2; color: #991b1b; border-left-color: #dc2626; }
+    .war-card.st-sprint .wc-action { background: #fffbeb; color: #92400e; border-left-color: #d97706; }
+    .war-card.st-safe .wc-action { background: #f0fdf4; color: #166534; border-left-color: #16a34a; }
+
+    .wc-foot {
+      margin-top: auto;
+      border-top: 1px solid #eef2f6;
+      background: #fafbfc;
+    }
+    .wc-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 11px;
+      padding: 5px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wc-toggle:hover { background: #f1f5f9; color: #0f172a; }
+    .wc-detail {
+      padding: 6px 10px 8px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 11px;
+      color: #475569;
+      display: none;
+    }
+    .wc-detail.open { display: block; }
+    .det-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .det-row span:last-child, .det-row b { text-align: right; word-break: break-word; }
   </style>
 </head>
 <body>
@@ -707,14 +907,17 @@
       let loadError = '';
       let isLoading = false;
 
-      let activeTab = 'ALL'; // ALL | TBO | LINE | WEIGHTED
-      let deltaWin = 'TODAY'; // TODAY | H2 | H5 | H8 | H24
+      let activeTab = 'WARROOM'; // WARROOM | TBO | LINE | WEIGHTED | ALL
+      let deltaWin = 'TODAY'; // TODAY | H1 | H2 | H8 | H12 | H24
       let tboFilter = 'ALL';
       let lineFilter = 'ALL';
       let weightedCategory = 'ALL';
       let showDetail = false;
       let showAllWeighted = false;
       let toastDismissed = false;
+      let warStatusFilter = 'ALL'; // ALL | alert | sprint | safe
+      let warSortUrgency = true;
+      let warOpenCards = new Set();
 
       function fmtRankBadge(rankDelta, isFirst) {
         if (!rankDelta) return '';
@@ -1778,11 +1981,337 @@
         `;
       }
 
+      function fmtCompactGap(n) {
+        const a = Math.abs(n);
+        const sign = n >= 0 ? '+' : '-';
+        if (a >= 10000) return `${sign}${(a / 10000).toFixed(1)}万`;
+        return `${sign}${a.toLocaleString()}`;
+      }
+
+      function renderNetBadge(myDelta, oppDelta, isFirst) {
+        if (myDelta === null || oppDelta === null) {
+          if (myDelta !== null) {
+            return `<span class="net-tag ${myDelta > 0 ? 'good' : 'flat'}">Δ${myDelta > 0 ? '+' : ''}${myDelta.toLocaleString()}</span>`;
+          }
+          return `<span class="net-tag flat">待累积</span>`;
+        }
+        const net = myDelta - oppDelta;
+        if (net > 0) {
+          return `<span class="net-tag good">${isFirst ? '净拉大' : '净追近'} +${net.toLocaleString()}</span>`;
+        }
+        if (net < 0) {
+          return `<span class="net-tag bad">${isFirst ? '被追近' : '被拉开'} ${net.toLocaleString()}</span>`;
+        }
+        return `<span class="net-tag flat">持平 0</span>`;
+      }
+
+      function renderWarRoomSection() {
+        const latestTbo = store.tbo[store.tbo.length - 1] || null;
+        if (!latestTbo || !Array.isArray(latestTbo.rows)) {
+          return `<div class="mod-card"><div class="empty-msg">正在读取实时战况数据...</div></div>`;
+        }
+
+        const tboBase = findBaseline(store.tbo, deltaWin, (s) => s.talliedThrough || s.recordedAt);
+        const tboBaseMap = new Map();
+        if (tboBase.snap?.rows) tboBase.snap.rows.forEach((br) => tboBaseMap.set(br.category, br));
+
+        const items = TARGET_AWARDS.map((aw, idx) => {
+          const tboRow = latestTbo.rows.find((r) => r.category === aw.category) || null;
+          const tboBaseRow = tboBaseMap.get(aw.category) || null;
+          const hasLine = Boolean(aw.lineEntityId);
+
+          // TBO 攻防数据
+          let tboInfo = null;
+          if (tboRow && !tboRow.dataIncomplete && tboRow.target) {
+            const { target, previous: prev, gaps, isFirst } = tboRow;
+            const { next, leadGap } = resolveTboNext(tboRow);
+            const mainOpp = isFirst ? next : prev;
+            const myDelta = tboBaseRow?.target ? (target.total - tboBaseRow.target.total) : null;
+            const baseOppTotal = mainOpp ? findBaseTboCandidateTotal(tboBaseRow, mainOpp) : null;
+            const oppDelta = (mainOpp && baseOppTotal !== null) ? (mainOpp.total - baseOppTotal) : null;
+            const rankDelta = (tboBaseRow?.target?.rank && target.rank) ? (tboBaseRow.target.rank - target.rank) : 0;
+            const sumTbo = Array.isArray(tboRow.allCandidates)
+              ? tboRow.allCandidates.reduce((s, c) => s + (c.total || 0), 0)
+              : target.total;
+            const gapVal = isFirst ? (leadGap ?? 0) : -(gaps?.totalGap ?? 0);
+            const gapPct = sumTbo > 0 ? (Math.abs(gapVal) / sumTbo) * 100 : 0;
+            tboInfo = {
+              rank: target.rank,
+              totalCount: target.totalCount,
+              isFirst,
+              total: target.total,
+              tally: target.tally,
+              free: target.freeTally,
+              gap: gapVal,
+              gapPct,
+              myDelta,
+              oppDelta,
+              rankDelta,
+              oppName: mainOpp ? fixDisplayName(mainOpp.name) : '',
+              oppRank: mainOpp?.rank || null,
+              oppTotal: mainOpp?.total ?? null
+            };
+          }
+
+          // LINE 攻防数据
+          let lineInfo = null;
+          if (hasLine) {
+            const snaps = getLineSnapsForAward(aw);
+            const latestLine = snaps[snaps.length - 1] || null;
+            if (latestLine?.options?.length) {
+              const tboCandidates = Array.isArray(tboRow?.allCandidates) ? tboRow.allCandidates : [];
+              let targetIdx = latestLine.options.findIndex((o) => matchTboCandidateForLineOption(o.name, tboCandidates)?.isTarget);
+              if (targetIdx === -1) {
+                const tboTargetCand = tboCandidates.find((c) => c.isTarget);
+                const fallbackHit = matchLineOption({ name: aw.targetLabel, nameTh: tboTargetCand?.nameTh || '' }, latestLine.options);
+                if (fallbackHit) targetIdx = latestLine.options.findIndex((o) => o.id === fallbackHit.id);
+              }
+              if (targetIdx !== -1) {
+                const totalVotes = latestLine.totalVotes || 0;
+                const targetOpt = latestLine.options[targetIdx];
+                const rank = targetIdx + 1;
+                const isFirst = rank === 1;
+                const prevOpt = !isFirst ? latestLine.options[targetIdx - 1] : null;
+                const nextOpt = targetIdx + 1 < latestLine.options.length ? latestLine.options[targetIdx + 1] : null;
+                const mainOpp = isFirst ? nextOpt : prevOpt;
+                const lineBase = findBaseline(snaps, deltaWin, (s) => s.recordedAt);
+                const baseIdx = lineBase.snap?.options ? lineBase.snap.options.findIndex((o) => o.id === targetOpt.id) : -1;
+                const baseOpt = baseIdx !== -1 ? lineBase.snap.options[baseIdx] : null;
+                const baseOpp = mainOpp ? (lineBase.snap?.options?.find((o) => o.id === mainOpp.id) || null) : null;
+                const gapVal = isFirst ? (nextOpt ? targetOpt.votes - nextOpt.votes : 0) : -(prevOpt.votes - targetOpt.votes);
+                const gapPct = totalVotes > 0 ? (Math.abs(gapVal) / totalVotes) * 100 : 0;
+                lineInfo = {
+                  rank,
+                  totalCount: latestLine.options.length,
+                  isFirst,
+                  total: targetOpt.votes,
+                  pct: totalVotes > 0 ? ((targetOpt.votes / totalVotes) * 100).toFixed(2) : '0.00',
+                  gap: gapVal,
+                  gapPct,
+                  myDelta: baseOpt ? targetOpt.votes - baseOpt.votes : null,
+                  oppDelta: (mainOpp && baseOpp) ? mainOpp.votes - baseOpp.votes : null,
+                  rankDelta: baseIdx !== -1 ? ((baseIdx + 1) - rank) : 0,
+                  oppName: mainOpp ? getLineOptionDisplayName(mainOpp.name, tboCandidates) : '',
+                  oppRank: mainOpp ? (isFirst ? rank + 1 : rank - 1) : null,
+                  oppTotal: mainOpp?.votes ?? null,
+                  url: `https://today.line.me/th/v3/poll/${aw.lineEntityId}`
+                };
+              }
+            }
+          }
+
+          // 50:50 综合排名
+          const weighted = hasLine ? computeWeightedAward(aw, latestTbo) : null;
+          const comboRank = hasLine ? (weighted?.rank || tboInfo?.rank || 9) : (tboInfo?.rank || 9);
+          const comboScore = hasLine && weighted?.target ? weighted.target.totalScore : null;
+          let comboGapText = '';
+          let comboGapVal = 0;
+          if (!hasLine && tboInfo) {
+            comboGapText = tboInfo.isFirst
+              ? `仅官网 · 领先 ${fmtCompactGap(tboInfo.gap)}`
+              : `仅官网 · 距前一名 ${fmtCompactGap(tboInfo.gap)}`;
+            comboGapVal = tboInfo.gapPct * (tboInfo.isFirst ? 1 : -1);
+          } else if (weighted?.target) {
+            if (weighted.isFirst && weighted.next) {
+              comboGapVal = weighted.target.totalScore - weighted.next.totalScore;
+              comboGapText = `综合领先 +${comboGapVal.toFixed(2)}%`;
+            } else if (weighted.prev) {
+              comboGapVal = -(weighted.prev.totalScore - weighted.target.totalScore);
+              comboGapText = `距前一名 ${comboGapVal.toFixed(2)}%`;
+            }
+          }
+
+          // 智能战况定级（统一使用客观名次称呼：第一名/前一名/后一名）
+          const tboTightLead = Boolean(tboInfo && tboInfo.isFirst && (tboInfo.gap < 15000 || tboInfo.gapPct < 3));
+          const lineTightLead = Boolean(lineInfo && lineInfo.isFirst && (lineInfo.gap < 1500 || lineInfo.gapPct < 4));
+          const tboBeingCaught = Boolean(tboInfo && tboInfo.isFirst && tboInfo.myDelta !== null && tboInfo.oppDelta !== null && (tboInfo.myDelta - tboInfo.oppDelta) < 0);
+          const lineBeingCaught = Boolean(lineInfo && lineInfo.isFirst && lineInfo.myDelta !== null && lineInfo.oppDelta !== null && (lineInfo.myDelta - lineInfo.oppDelta) < 0);
+
+          let status = 'safe';
+          let statusText = '🟢 稳居第 1';
+          let urgency = 50 + idx;
+          let action = '✓ 优势稳固，按日常节奏维持即可。';
+
+          if (comboRank === 1 && (tboTightLead || lineTightLead || (hasLine && comboGapVal > 0 && comboGapVal < 3) || (tboTightLead && tboBeingCaught))) {
+            status = 'alert';
+            statusText = '🔴 守擂告急';
+            urgency = 10 + (tboTightLead ? 0 : 3);
+            if (tboTightLead && (!lineInfo || lineInfo.gapPct >= 5)) {
+              action = `⚡ 官网仅领先后一名 ${tboInfo.gap.toLocaleString()} 票，优先巩固官网防被反超。`;
+            } else if (lineTightLead) {
+              action = `⚡ LINE 仅领先后一名 ${lineInfo.gap.toLocaleString()} 票，优先巩固 LINE 防被反超。`;
+            } else {
+              action = `⚡ 综合领先优势偏窄（+${comboGapVal.toFixed(2)}%），建议双线保持火力守擂。`;
+            }
+          } else if (comboRank >= 2 && comboRank <= 3) {
+            status = 'sprint';
+            statusText = '🟡 冲刺反超';
+            urgency = 20 + Math.abs(comboGapVal);
+            const tboNet = (tboInfo && tboInfo.myDelta !== null && tboInfo.oppDelta !== null) ? (tboInfo.myDelta - tboInfo.oppDelta) : null;
+            const lineNet = (lineInfo && lineInfo.myDelta !== null && lineInfo.oppDelta !== null) ? (lineInfo.myDelta - lineInfo.oppDelta) : null;
+            if (tboNet !== null && lineNet !== null && tboNet < 0 && lineNet < 0) {
+              action = `🎯 综合仅差前一名 ${Math.abs(comboGapVal).toFixed(2)}%，双线当前增速均略慢于第一名，建议集中火力双线提速。`;
+            } else if (tboNet !== null && tboNet > 0 && (!lineNet || lineNet >= 0)) {
+              action = `🔥 正在追近前一名（综合差 ${Math.abs(comboGapVal).toFixed(2)}%），继续保持当前冲刺节奏！`;
+            } else if (lineInfo && !lineInfo.isFirst && lineInfo.gap > -5000) {
+              action = `🎯 LINE 仅差前一名 ${Math.abs(lineInfo.gap).toLocaleString()} 票，优先主攻 LINE 同时稳住官网。`;
+            } else {
+              action = `🎯 距前一名仅差 ${Math.abs(comboGapVal).toFixed(2)}%，发力追赶有反超机会。`;
+            }
+          } else if (comboRank === 1 && lineInfo && !lineInfo.isFirst) {
+            status = 'sprint';
+            statusText = '🟡 LINE 追分';
+            urgency = 30 + Math.abs(lineInfo.gapPct);
+            action = `📌 官网已稳居第 1，LINE 距前一名差 ${Math.abs(lineInfo.gap).toLocaleString()} 票，想拿双榜第一可主攻 LINE。`;
+          } else if (comboRank > 3) {
+            status = 'track';
+            statusText = '⚪ 保持跟进';
+            urgency = 80 + idx;
+            const tboNet = (tboInfo && tboInfo.myDelta !== null && tboInfo.oppDelta !== null) ? (tboInfo.myDelta - tboInfo.oppDelta) : null;
+            action = tboNet !== null && tboNet > 0
+              ? `💡 官网当前净追近前一名 +${tboNet.toLocaleString()} 票，按节奏稳步推进。`
+              : `💡 当前综合第 #${comboRank}，稳步跟进缩小与前一名差距。`;
+          } else {
+            status = 'safe';
+            statusText = hasLine ? '🟢 双线稳第 1' : '🟢 官网第 1';
+            urgency = 50 + idx;
+            action = (tboBeingCaught || lineBeingCaught)
+              ? '✓ 总体领先较大，但当前时段增速略慢于后一名，留意别被持续缩差。'
+              : (hasLine ? '✓ 双线优势稳固，按日常节奏维持即可。' : '✓ 仅官网评选，目前稳居第 1。');
+          }
+
+          return { aw, idx, hasLine, tboInfo, lineInfo, comboRank, comboScore, comboGapText, status, statusText, urgency, action };
+        });
+
+        const counts = {
+          all: items.length,
+          leading: items.filter((x) => x.comboRank === 1).length,
+          alert: items.filter((x) => x.status === 'alert').length,
+          sprint: items.filter((x) => x.status === 'sprint').length,
+          safe: items.filter((x) => x.status === 'safe').length
+        };
+
+        let visible = items.filter((x) => warStatusFilter === 'ALL' || x.status === warStatusFilter);
+        if (warSortUrgency) visible = [...visible].sort((a, b) => a.urgency - b.urgency);
+
+        const cardsHtml = visible.map((it) => {
+          const { aw, hasLine, tboInfo, lineInfo, comboRank, comboScore, comboGapText, status, statusText, action } = it;
+          const isOpen = warOpenCards.has(aw.id);
+          const rankCls = comboRank === 1 ? 'first' : 'chase';
+          const heroLeft = !hasLine && tboInfo
+            ? `<span class="rank-chip ${rankCls}">官网 #${comboRank}</span><span class="wc-hero-score">${tboInfo.total.toLocaleString()}</span>`
+            : `<span class="rank-chip ${rankCls}">综合 #${comboRank}</span><span class="wc-hero-score">${comboScore !== null ? comboScore.toFixed(2) + '%' : '-'}</span>`;
+
+          const tboRowHtml = tboInfo ? `
+            <div class="plat-row">
+              <span class="plat-tag tbo">官网</span>
+              <b style="color:${tboInfo.isFirst ? '#15803d' : '#b45309'};">#${tboInfo.rank}</b>
+              <span style="font-weight:700;font-variant-numeric:tabular-nums;color:${tboInfo.gap >= 0 ? '#15803d' : '#dc2626'};">
+                ${tboInfo.gap >= 0 ? `领先 ${fmtCompactGap(tboInfo.gap)}` : `差 ${fmtCompactGap(tboInfo.gap)}`}
+              </span>
+              ${renderNetBadge(tboInfo.myDelta, tboInfo.oppDelta, tboInfo.isFirst)}
+            </div>
+          ` : `<div class="plat-row"><span class="plat-tag tbo">官网</span><span class="muted">—</span><span class="muted">暂无数据</span><span></span></div>`;
+
+          const lineRowHtml = hasLine ? (lineInfo ? `
+            <div class="plat-row">
+              <span class="plat-tag line">LINE</span>
+              <b style="color:${lineInfo.isFirst ? '#15803d' : '#b45309'};">#${lineInfo.rank}</b>
+              <span style="font-weight:700;font-variant-numeric:tabular-nums;color:${lineInfo.gap >= 0 ? '#15803d' : '#dc2626'};">
+                ${lineInfo.gap >= 0 ? `领先 +${lineInfo.gap.toLocaleString()}` : `差 ${lineInfo.gap.toLocaleString()}`}
+              </span>
+              ${renderNetBadge(lineInfo.myDelta, lineInfo.oppDelta, lineInfo.isFirst)}
+            </div>
+          ` : `<div class="plat-row"><span class="plat-tag line">LINE</span><span class="muted">—</span><span class="muted">暂无数据</span><span></span></div>`) : `
+            <div class="plat-row" style="opacity:0.65;">
+              <span class="plat-tag line">LINE</span>
+              <span class="muted">—</span>
+              <span class="muted" style="font-size:11px;">此奖项仅计官网投票</span>
+              <span></span>
+            </div>
+          `;
+
+          return `
+            <div class="war-card st-${status}">
+              <div class="wc-head">
+                <div style="min-width:0;">
+                  <div class="wc-award">${escapeHtml(aw.awardName)}</div>
+                  <div class="wc-target">
+                    ${escapeHtml(fixDisplayName(aw.targetLabel))}
+                    ${lineInfo ? ` · <a class="poll-link" href="${lineInfo.url}" target="_blank" rel="noopener">LINE投票↗</a>` : ''}
+                    · <a class="poll-link" href="./trends.html?cat=${encodeURIComponent(aw.category)}&plat=TBO" style="color:#4f46e5;">折线图↗</a>
+                  </div>
+                </div>
+                <span class="st-pill ${status}">${statusText}</span>
+              </div>
+              <div class="wc-hero">
+                <div class="wc-hero-left">${heroLeft}</div>
+                <div class="wc-hero-gap" style="color:${comboGapText.includes('-') ? '#dc2626' : '#15803d'};">${escapeHtml(comboGapText)}</div>
+              </div>
+              <div class="wc-platforms">
+                ${tboRowHtml}
+                ${lineRowHtml}
+              </div>
+              <div class="wc-action">${escapeHtml(action)}</div>
+              <div class="wc-foot">
+                <button class="wc-toggle" data-war-toggle="${escapeHtml(aw.id)}">
+                  <span>原始票数 &amp; 明细</span>
+                  <span>${isOpen ? '收起 ▴' : '展开 ▾'}</span>
+                </button>
+                <div class="wc-detail ${isOpen ? 'open' : ''}">
+                  ${tboInfo ? `
+                    <div class="det-row"><span>官网目标 (T/F)</span><b>${tboInfo.total.toLocaleString()} (${tboInfo.tally.toLocaleString()} / ${tboInfo.free.toLocaleString()})</b></div>
+                    <div class="det-row"><span>官网主要目标</span><span>${tboInfo.oppRank ? `#${tboInfo.oppRank} ` : ''}${escapeHtml(tboInfo.oppName)} · ${tboInfo.oppTotal !== null ? tboInfo.oppTotal.toLocaleString() : '-'}${tboInfo.oppDelta !== null ? ` (Δ${tboInfo.oppDelta >= 0 ? '+' : ''}${tboInfo.oppDelta.toLocaleString()})` : ''}</span></div>
+                  ` : ''}
+                  ${lineInfo ? `
+                    <div class="det-row"><span>LINE 目标票数</span><b>${lineInfo.total.toLocaleString()} (${lineInfo.pct}%)${lineInfo.myDelta !== null ? ` · Δ${lineInfo.myDelta >= 0 ? '+' : ''}${lineInfo.myDelta.toLocaleString()}` : ''}</b></div>
+                    <div class="det-row"><span>LINE 主要目标</span><span>${lineInfo.oppRank ? `#${lineInfo.oppRank} ` : ''}${escapeHtml(lineInfo.oppName)} · ${lineInfo.oppTotal !== null ? lineInfo.oppTotal.toLocaleString() : '-'}${lineInfo.oppDelta !== null ? ` (Δ${lineInfo.oppDelta >= 0 ? '+' : ''}${lineInfo.oppDelta.toLocaleString()})` : ''}</span></div>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="war-toolbar">
+            <div style="font-size:11.5px;color:#64748b;">
+              官网 v<b>${escapeHtml(String(latestTbo.version ?? '-'))}</b>（截止 <b>${escapeHtml(fmtDateTime(latestTbo.talliedThrough))}</b>）· 增长基准：<b>${escapeHtml(tboBase.headerLabel)}</b>
+            </div>
+            <label class="chk-wrap">
+              <input id="chk-war-sort" type="checkbox" ${warSortUrgency ? 'checked' : ''} />
+              <span>按危急程度置顶</span>
+            </label>
+          </div>
+          <div class="summary-strip">
+            <div class="sum-tile t-all ${warStatusFilter === 'ALL' ? 'active' : ''}" data-war-filter="ALL">
+              <div class="sum-label">总计监控</div>
+              <div class="sum-val">${counts.all}<span class="sum-sub">项（${counts.leading} 项第1）</span></div>
+            </div>
+            <div class="sum-tile t-alert ${warStatusFilter === 'alert' ? 'active' : ''}" data-war-filter="alert">
+              <div class="sum-label">🔴 守擂告急</div>
+              <div class="sum-val" style="color:#b91c1c;">${counts.alert}<span class="sum-sub">项</span></div>
+            </div>
+            <div class="sum-tile t-sprint ${warStatusFilter === 'sprint' ? 'active' : ''}" data-war-filter="sprint">
+              <div class="sum-label">🟡 冲刺 / 拉锯</div>
+              <div class="sum-val" style="color:#b45309;">${counts.sprint}<span class="sum-sub">项</span></div>
+            </div>
+            <div class="sum-tile t-safe ${warStatusFilter === 'safe' ? 'active' : ''}" data-war-filter="safe">
+              <div class="sum-label">🟢 稳居领先</div>
+              <div class="sum-val" style="color:#15803d;">${counts.safe}<span class="sum-sub">项</span></div>
+            </div>
+          </div>
+          <div class="war-grid">${cardsHtml || '<div class="empty-msg">当前筛选下暂无奖项</div>'}</div>
+        `;
+      }
+
       function renderUI(triggerBurst = false) {
         const app = document.getElementById('app');
         const rises = collectRankRises();
         let bodyHtml = '';
-        if (activeTab === 'ALL') {
+        if (activeTab === 'WARROOM') {
+          bodyHtml = renderWarRoomSection();
+        } else if (activeTab === 'ALL') {
           bodyHtml = renderTboSection() + renderLineSection() + renderWeightedSection();
         } else if (activeTab === 'TBO') {
           bodyHtml = renderTboSection();
@@ -1811,10 +2340,11 @@
               <div class="controls">
                 <div class="ctrl-group">
                   <div class="seg">
-                    <button class="${activeTab === 'ALL' ? 'active' : ''}" data-tab="ALL">全部</button>
+                    <button class="${activeTab === 'WARROOM' ? 'active' : ''}" data-tab="WARROOM">战情室</button>
                     <button class="${activeTab === 'TBO' ? 'active' : ''}" data-tab="TBO">TBO</button>
                     <button class="${activeTab === 'LINE' ? 'active' : ''}" data-tab="LINE">LINE</button>
                     <button class="${activeTab === 'WEIGHTED' ? 'active' : ''}" data-tab="WEIGHTED">50:50</button>
+                    <button class="${activeTab === 'ALL' ? 'active' : ''}" data-tab="ALL">原表总览</button>
                   </div>
                 </div>
                 <div class="ctrl-group">
@@ -1840,7 +2370,26 @@
         });
         document.querySelectorAll('[data-tab]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            activeTab = btn.getAttribute('data-tab') || 'ALL';
+            activeTab = btn.getAttribute('data-tab') || 'WARROOM';
+            renderUI(false);
+          });
+        });
+        document.querySelectorAll('[data-war-filter]').forEach((el) => {
+          el.addEventListener('click', () => {
+            warStatusFilter = el.getAttribute('data-war-filter') || 'ALL';
+            renderUI(false);
+          });
+        });
+        document.getElementById('chk-war-sort')?.addEventListener('change', (e) => {
+          warSortUrgency = Boolean(e.target.checked);
+          renderUI(false);
+        });
+        document.querySelectorAll('[data-war-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-war-toggle');
+            if (!id) return;
+            if (warOpenCards.has(id)) warOpenCards.delete(id);
+            else warOpenCards.add(id);
             renderUI(false);
           });
         });

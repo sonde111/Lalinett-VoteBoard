@@ -145,6 +145,28 @@
     .badge-tbo { background: #fef3c7; color: #b45309; }
     .badge-line { background: #dcfce7; color: #15803d; }
 
+    /* 每日均速摘要条 */
+    .day-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 12px;
+      background: #fffdf7;
+      border-bottom: 1px solid #f1ece0;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .day-pill {
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+    }
+    .day-pill b { color: #0f172a; }
+    .day-pill.today { border-color: #f59e0b; background: #fffbeb; }
+    .day-pill.today b { color: #b45309; }
+
     /* 图例区 */
     .legend-bar {
       padding: 8px 12px;
@@ -378,7 +400,7 @@
       let rangeKey = 'ALL'; // 默认展示从开始记录至今的完整时间轴
       let brushStart = 0; // 0..1
       let brushEnd = 1;   // 0..1
-      let metricMode = 'TOTAL'; // TOTAL (累计数量) | HOURLY (每小时涨幅)
+      let metricMode = 'HOURLY'; // HOURLY (整点每小时涨幅) | GAIN (起点归零净增) | TOTAL (累计票数)
       let tboField = 'total'; // total | tally | freeTally
       let hiddenSeries = new Set();
       let initializedScope = '';
@@ -694,28 +716,109 @@
         rightH.addEventListener('pointerdown', (e) => startDrag('right', e));
       }
 
-      // 将累计序列转换为「每小时涨幅」或保留「累计数量」
+      function bjtInfo(ms) {
+        const d = new Date(ms + 8 * 3600 * 1000);
+        const pad = (n) => String(n).padStart(2, '0');
+        const yyyy = d.getUTCFullYear();
+        const mm = pad(d.getUTCMonth() + 1);
+        const dd = pad(d.getUTCDate());
+        const hh = pad(d.getUTCHours());
+        const mi = pad(d.getUTCMinutes());
+        return {
+          dateKey: `${yyyy}-${mm}-${dd}`,
+          md: `${mm}-${dd}`,
+          hourKey: `${yyyy}-${mm}-${dd} ${hh}`,
+          hourLabel: `${mm}-${dd} ${hh}:00`,
+          mdhm: `${mm}-${dd} ${hh}:${mi}`
+        };
+      }
+
+      // 将累计序列转换为「整点每小时涨幅」「起点归零净增」或保留「累计票数」
       function computeDisplaySeries(points, rawSeries) {
         if (metricMode === 'TOTAL') {
           return { points, series: rawSeries };
         }
+        if (metricMode === 'GAIN') {
+          const outSeries = rawSeries.map((s) => {
+            const base = s.values.find((v) => v !== null && Number.isFinite(v));
+            const bVal = base !== undefined ? base : 0;
+            return {
+              ...s,
+              values: s.values.map((v) => (v !== null && Number.isFinite(v) ? v - bVal : null))
+            };
+          });
+          return { points, series: outSeries };
+        }
+        // HOURLY：按北京时间（UTC+8）真正整点（1 小时）聚合，消除 10 分钟尖峰噪点
         if (points.length < 2) return { points: [], series: [] };
-        const outPoints = points.slice(1);
-        const outSeries = rawSeries.map((s) => {
-          const vals = [];
-          for (let i = 1; i < points.length; i++) {
-            const vCur = s.values[i];
-            const vPrev = s.values[i - 1];
-            const dtHours = (points[i].ms - points[i - 1].ms) / 3600000;
-            if (vCur !== null && vPrev !== null && dtHours > 0.01) {
-              vals.push(Math.round((vCur - vPrev) / dtHours));
+        const bucketMap = new Map();
+        for (let i = 0; i < points.length; i++) {
+          const b = bjtInfo(points[i].ms);
+          bucketMap.set(b.hourKey, { idx: i, ms: points[i].ms, b });
+        }
+        const buckets = Array.from(bucketMap.values()).sort((a, b) => a.ms - b.ms);
+        if (buckets.length < 2) return { points: [], series: [] };
+
+        const outPoints = [];
+        const outSeries = rawSeries.map((s) => ({ ...s, values: [] }));
+        for (let k = 1; k < buckets.length; k++) {
+          const cur = buckets[k];
+          const prev = buckets[k - 1];
+          const dtHours = (cur.ms - prev.ms) / 3600000;
+          if (dtHours < 0.25) continue;
+          outPoints.push({ ms: cur.ms, label: cur.b.hourLabel });
+          for (let sIdx = 0; sIdx < rawSeries.length; sIdx++) {
+            const vCur = rawSeries[sIdx].values[cur.idx];
+            const vPrev = rawSeries[sIdx].values[prev.idx];
+            if (vCur !== null && vPrev !== null && Number.isFinite(vCur) && Number.isFinite(vPrev)) {
+              outSeries[sIdx].values.push(Math.round((vCur - vPrev) / dtHours));
             } else {
-              vals.push(null);
+              outSeries[sIdx].values.push(null);
             }
           }
-          return { ...s, values: vals };
-        });
+        }
         return { points: outPoints, series: outSeries };
+      }
+
+      function renderDaySummaryBar(points, rawSeries) {
+        const target = rawSeries.find((s) => s.isTarget);
+        if (!target || points.length < 2) return '';
+        const byDay = new Map();
+        for (let i = 0; i < points.length; i++) {
+          const v = target.values[i];
+          if (v === null || !Number.isFinite(v)) continue;
+          const b = bjtInfo(points[i].ms);
+          if (!byDay.has(b.dateKey)) byDay.set(b.dateKey, { md: b.md, first: { ms: points[i].ms, v }, last: { ms: points[i].ms, v } });
+          else byDay.get(b.dateKey).last = { ms: points[i].ms, v };
+        }
+        const keys = Array.from(byDay.keys()).sort();
+        const stats = [];
+        let prevEnd = null;
+        for (const k of keys) {
+          const info = byDay.get(k);
+          const start = prevEnd || info.first;
+          const hrs = (info.last.ms - start.ms) / 3600000;
+          if (hrs >= 0.5) {
+            const gain = info.last.v - start.v;
+            stats.push({
+              md: info.md,
+              hours: hrs.toFixed(1),
+              gain,
+              perHour: Math.round(gain / hrs)
+            });
+          }
+          prevEnd = info.last;
+        }
+        if (!stats.length) return '';
+        return `
+          <div class="day-summary">
+            ${stats.map((d, idx) => `
+              <span class="day-pill ${idx === stats.length - 1 ? 'today' : ''}">
+                目标 <b>${escapeHtml(d.md)}</b>（${d.hours}h）：共涨 <b>${d.gain >= 0 ? '+' : ''}${d.gain.toLocaleString()}</b> · 均速 <b>${d.perHour.toLocaleString()}/h</b>
+              </span>
+            `).join('')}
+          </div>
+        `;
       }
 
       function renderChartSVG(points, series) {
@@ -725,10 +828,10 @@
         }
 
         const W = 960;
-        const H = 370;
+        const H = 376;
         const padL = 62;
         const padR = 20;
-        const padT = 18;
+        const padT = 26;
         const padB = 34;
         const plotW = W - padL - padR;
         const plotH = H - padT - padB;
@@ -754,13 +857,37 @@
           minY = Math.max(0, minY - 10);
           maxY = maxY + 10;
         } else {
-          const pad = (maxY - minY) * 0.08;
-          minY = metricMode === 'TOTAL' ? Math.max(0, minY - pad) : minY - pad;
+          if (metricMode === 'HOURLY' || metricMode === 'GAIN') minY = Math.min(0, minY);
+          const pad = (maxY - minY) * 0.1;
+          minY = metricMode === 'TOTAL' ? Math.max(0, minY - pad) : Math.min(0, minY);
           maxY = maxY + pad;
         }
 
         const xOf = (ms) => padL + ((ms - minMs) / spanMs) * plotW;
         const yOf = (v) => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+        // 00:00（UTC+8）跨日分界虚线与交替底色带
+        let dayBandsHtml = '';
+        const b0 = bjtInfo(minMs);
+        let curMid = Date.parse(`${b0.dateKey}T00:00:00+08:00`);
+        let bandIdx = 0;
+        while (Number.isFinite(curMid) && curMid <= maxMs && bandIdx < 40) {
+          const nextMid = curMid + 24 * 3600 * 1000;
+          const x1 = xOf(Math.max(minMs, curMid));
+          const x2 = xOf(Math.min(maxMs, nextMid));
+          const labelMd = bjtInfo(curMid + 3600000).md;
+          if (bandIdx % 2 === 1 && x2 > x1) {
+            dayBandsHtml += `<rect x="${x1.toFixed(1)}" y="${padT}" width="${(x2 - x1).toFixed(1)}" height="${plotH}" fill="#f8fafc" />`;
+          }
+          if (bandIdx > 0 && curMid > minMs && curMid < maxMs) {
+            dayBandsHtml += `<line x1="${x1.toFixed(1)}" y1="${padT}" x2="${x1.toFixed(1)}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" />`;
+          }
+          if (x2 - x1 > 44) {
+            dayBandsHtml += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="16" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600">${escapeHtml(labelMd)}</text>`;
+          }
+          curMid = nextMid;
+          bandIdx++;
+        }
 
         // Y 轴网格线（5 档）
         const yTicks = 5;
@@ -790,6 +917,8 @@
           let dPath = '';
           let dotsHtml = '';
           let started = false;
+          let firstX = null;
+          let lastX = null;
           for (let i = 0; i < points.length; i++) {
             const v = s.values[i];
             if (v === null || !Number.isFinite(v)) {
@@ -799,19 +928,28 @@
             const x = xOf(points[i].ms);
             const y = yOf(v);
             dPath += `${started ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)} `;
+            if (firstX === null) firstX = x;
+            lastX = x;
             started = true;
-            if (points.length <= 36 || i === points.length - 1) {
+            if (metricMode === 'HOURLY' && s.isTarget) {
+              dotsHtml += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${s.color}" />`;
+            } else if (points.length <= 36 || i === points.length - 1) {
               dotsHtml += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.isTarget ? 3.2 : 2.3}" fill="${s.color}" stroke="#ffffff" stroke-width="1" />`;
             }
           }
           if (dPath) {
-            linesHtml += `<path d="${dPath.trim()}" fill="none" stroke="${s.color}" stroke-width="${s.isTarget ? 2.8 : 1.9}" stroke-linejoin="round" stroke-linecap="round" />`;
+            if (metricMode === 'HOURLY' && s.isTarget && firstX !== null && lastX !== null) {
+              const baseY = yOf(0).toFixed(1);
+              linesHtml += `<path d="${dPath.trim()} L${lastX.toFixed(1)},${baseY} L${firstX.toFixed(1)},${baseY} Z" fill="${s.color}" fill-opacity="0.11" />`;
+            }
+            linesHtml += `<path d="${dPath.trim()}" fill="none" stroke="${s.color}" stroke-width="${s.isTarget ? 2.8 : 1.8}" stroke-linejoin="round" stroke-linecap="round" />`;
             linesHtml += dotsHtml;
           }
         }
 
         return `
           <svg id="trend-svg" class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+            ${dayBandsHtml}
             ${gridHtml}
             ${xAxisHtml}
             ${linesHtml}
@@ -869,7 +1007,7 @@
             ${rows.map((r) => `
               <div class="tt-row">
                 <span class="tt-name"><span class="legend-swatch" style="background:${r.color};height:${r.isTarget ? '4px' : '3px'};"></span>${r.isTarget ? '★ ' : ''}${escapeHtml(r.name)}</span>
-                <span class="tt-val">${metricMode === 'HOURLY' && r.val > 0 ? '+' : ''}${r.val.toLocaleString()}${unit}</span>
+                <span class="tt-val">${(metricMode === 'HOURLY' || metricMode === 'GAIN') && r.val > 0 ? '+' : ''}${r.val.toLocaleString()}${unit}</span>
               </div>
             `).join('')}
           `;
@@ -1020,8 +1158,8 @@
 
         const tboFieldLabel = tboField === 'tally' ? 'Tally (非免费票)' : (tboField === 'freeTally' ? 'Free (免费票)' : 'Total (合计)');
         const yAxisDesc = platform === 'TBO'
-          ? (metricMode === 'TOTAL' ? `纵轴：${tboFieldLabel} 累计` : `纵轴：${tboFieldLabel} 每小时涨幅`)
-          : (metricMode === 'TOTAL' ? '纵轴：累计票数' : '纵轴：每小时增速（票/小时）');
+          ? (metricMode === 'HOURLY' ? `纵轴：${tboFieldLabel} 整点每小时涨幅` : (metricMode === 'GAIN' ? `纵轴：${tboFieldLabel} 起点归零净增` : `纵轴：${tboFieldLabel} 累计`))
+          : (metricMode === 'HOURLY' ? '纵轴：整点每小时涨幅（票/小时）' : (metricMode === 'GAIN' ? '纵轴：起点归零净增' : '纵轴：累计票数'));
 
         app.innerHTML = `
           <div class="page">
@@ -1048,8 +1186,9 @@
                   </div>
                 ` : ''}
                 <div class="seg">
+                  <button class="${metricMode === 'HOURLY' ? 'active' : ''}" data-metric="HOURLY">整点每小时涨幅</button>
+                  <button class="${metricMode === 'GAIN' ? 'active' : ''}" data-metric="GAIN">起点归零净增</button>
                   <button class="${metricMode === 'TOTAL' ? 'active' : ''}" data-metric="TOTAL">累计票数</button>
-                  <button class="${metricMode === 'HOURLY' ? 'active' : ''}" data-metric="HOURLY">每小时涨幅</button>
                 </div>
                 <div class="seg">${rangeBtns}</div>
                 <button id="btn-refresh" class="btn">${isLoading ? '读取中...' : '刷新'}</button>
@@ -1070,12 +1209,15 @@
                 </div>
               </div>
 
+              ${renderDaySummaryBar(rawPoints, rawSeries)}
+
               ${rawSeries.length ? `
                 <div class="legend-bar">
                   <div class="legend-items">${legendHtml}</div>
                   <div style="display:flex;gap:5px;flex-shrink:0;">
+                    <button id="btn-show-target" class="btn btn-mini">只看目标</button>
+                    <button id="btn-show-top" class="btn btn-mini">前 4 + 目标</button>
                     <button id="btn-show-all" class="btn btn-mini">全选 8 人</button>
-                    <button id="btn-show-top" class="btn btn-mini">仅前 4 + 目标</button>
                   </div>
                 </div>
               ` : ''}
@@ -1134,6 +1276,13 @@
             else hiddenSeries.add(id);
             renderUI();
           });
+        });
+        document.getElementById('btn-show-target')?.addEventListener('click', () => {
+          hiddenSeries = new Set();
+          rawSeries.forEach((s) => {
+            if (!s.isTarget) hiddenSeries.add(s.id);
+          });
+          renderUI();
         });
         document.getElementById('btn-show-all')?.addEventListener('click', () => {
           hiddenSeries.clear();

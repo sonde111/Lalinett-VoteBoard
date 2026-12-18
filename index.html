@@ -1655,25 +1655,35 @@
         `;
       }
 
-      function computeWeightedAward(aw, latestTbo) {
+      function computeWeightedAward(aw, latestTbo, lineSnapOverride, fallbackCandidates) {
         const lineSnaps = getLineSnapsForAward(aw);
-        const latestLine = lineSnaps[lineSnaps.length - 1] || null;
+        const latestLine = lineSnapOverride !== undefined ? lineSnapOverride : (lineSnaps[lineSnaps.length - 1] || null);
         const awardRow = latestTbo?.rows?.find((r) => r.category === aw.category) || null;
         const hasLineBound = Boolean(aw.lineEntityId);
 
         let allItems = [];
-        if (awardRow && Array.isArray(awardRow.allCandidates) && awardRow.allCandidates.length > 0) {
-          const sumTbo = awardRow.allCandidates.reduce((s, c) => s + (c.total || 0), 0);
+        const candList = (awardRow && Array.isArray(awardRow.allCandidates) && awardRow.allCandidates.length > 0)
+          ? awardRow.allCandidates
+          : (Array.isArray(fallbackCandidates) ? fallbackCandidates : []);
+
+        if (awardRow && candList.length > 0) {
+          const resolved = candList.map((c) => {
+            const hasScoreMap = awardRow.scores && c.id && Object.prototype.hasOwnProperty.call(awardRow.scores, c.id);
+            const total = hasScoreMap ? Number(awardRow.scores[c.id]) : (Number.isFinite(Number(c.total)) ? Number(c.total) : 0);
+            return { ...c, total };
+          });
+          const sumTbo = resolved.reduce((s, c) => s + (c.total || 0), 0);
           const lineOptions = (hasLineBound && latestLine?.options) ? latestLine.options : [];
           const lineTotal = (hasLineBound && latestLine?.totalVotes) ? latestLine.totalVotes : 0;
 
-          allItems = awardRow.allCandidates.map((c) => {
+          allItems = resolved.map((c) => {
             const tboPct = sumTbo > 0 ? (c.total / sumTbo) * 100 : 0;
             const matchedLine = matchLineOption(c, lineOptions);
             const linePct = (matchedLine && lineTotal > 0) ? (matchedLine.votes / lineTotal) * 100 : 0;
             const tboWeighted = tboPct * 0.5;
             const lineWeighted = linePct * 0.5;
             return {
+              id: c.id || '',
               name: fixDisplayName(c.name),
               isTarget: Boolean(c.isTarget),
               tboPct,
@@ -2066,6 +2076,7 @@
 
           // LINE 攻防数据
           let lineInfo = null;
+          let lineBaseSnap = null;
           if (hasLine) {
             const snaps = getLineSnapsForAward(aw);
             const latestLine = snaps[snaps.length - 1] || null;
@@ -2086,6 +2097,7 @@
                 const nextOpt = targetIdx + 1 < latestLine.options.length ? latestLine.options[targetIdx + 1] : null;
                 const mainOpp = isFirst ? nextOpt : prevOpt;
                 const lineBase = findBaseline(snaps, deltaWin, (s) => s.recordedAt);
+                lineBaseSnap = lineBase.snap || null;
                 const baseIdx = lineBase.snap?.options ? lineBase.snap.options.findIndex((o) => o.id === targetOpt.id) : -1;
                 const baseOpt = baseIdx !== -1 ? lineBase.snap.options[baseIdx] : null;
                 const baseOpp = mainOpp ? (lineBase.snap?.options?.find((o) => o.id === mainOpp.id) || null) : null;
@@ -2111,24 +2123,35 @@
             }
           }
 
-          // 50:50 综合排名
+          // 50:50 综合排名 & 区间分差变化 Δ
           const weighted = hasLine ? computeWeightedAward(aw, latestTbo) : null;
           const comboRank = hasLine ? (weighted?.rank || tboInfo?.rank || 9) : (tboInfo?.rank || 9);
           const comboScore = hasLine && weighted?.target ? weighted.target.totalScore : null;
           let comboGapText = '';
           let comboGapVal = 0;
+          let comboGapDelta = null;
           if (!hasLine && tboInfo) {
             comboGapText = tboInfo.isFirst
               ? `仅官网 · 领先 ${fmtCompactGap(tboInfo.gap)}`
               : `仅官网 · 距前一名 ${fmtCompactGap(tboInfo.gap)}`;
             comboGapVal = tboInfo.gapPct * (tboInfo.isFirst ? 1 : -1);
           } else if (weighted?.target) {
+            const mainWeightedOpp = weighted.isFirst ? weighted.next : weighted.prev;
             if (weighted.isFirst && weighted.next) {
               comboGapVal = weighted.target.totalScore - weighted.next.totalScore;
               comboGapText = `综合领先 +${comboGapVal.toFixed(2)}%`;
             } else if (weighted.prev) {
               comboGapVal = -(weighted.prev.totalScore - weighted.target.totalScore);
               comboGapText = `距前一名 ${comboGapVal.toFixed(2)}%`;
+            }
+            if (mainWeightedOpp && tboBase.snap && lineBaseSnap) {
+              const baseWeighted = computeWeightedAward(aw, tboBase.snap, lineBaseSnap, tboRow?.allCandidates);
+              const baseTarget = baseWeighted?.target;
+              const baseOpp = baseWeighted?.allItems?.find((x) => (mainWeightedOpp.id && x.id === mainWeightedOpp.id) || x.name === mainWeightedOpp.name);
+              if (baseTarget && baseOpp) {
+                const baseSignedGap = baseTarget.totalScore - baseOpp.totalScore;
+                comboGapDelta = comboGapVal - baseSignedGap;
+              }
             }
           }
 
@@ -2191,7 +2214,7 @@
               : (hasLine ? '✓ 双线优势稳固，按日常节奏维持即可。' : '✓ 仅官网评选，目前稳居第 1。');
           }
 
-          return { aw, idx, hasLine, tboInfo, lineInfo, comboRank, comboScore, comboGapText, status, statusText, urgency, action };
+          return { aw, idx, hasLine, tboInfo, lineInfo, comboRank, comboScore, comboGapText, comboGapDelta, status, statusText, urgency, action };
         });
 
         const counts = {
@@ -2214,7 +2237,14 @@
         }
 
         const cardsHtml = visible.map((it) => {
-          const { aw, hasLine, tboInfo, lineInfo, comboRank, comboScore, comboGapText, status, statusText, action } = it;
+          const { aw, hasLine, tboInfo, lineInfo, comboRank, comboScore, comboGapText, comboGapDelta, status, statusText, action } = it;
+          let comboDeltaHtml = '';
+          if (comboGapDelta !== null && Number.isFinite(comboGapDelta)) {
+            const isNearZero = Math.abs(comboGapDelta) < 0.005;
+            const dColor = isNearZero ? '#94a3b8' : (comboGapDelta > 0 ? '#15803d' : '#dc2626');
+            const dSign = isNearZero ? '' : (comboGapDelta > 0 ? '+' : '');
+            comboDeltaHtml = ` <span style="font-size:11px;font-weight:700;color:${dColor};font-variant-numeric:tabular-nums;" title="所选时间口径内的综合分差净变化">(Δ${dSign}${isNearZero ? '0.00' : comboGapDelta.toFixed(2)}%)</span>`;
+          }
           const isOpen = warOpenCards.has(aw.id);
           const rankCls = comboRank === 1 ? 'first' : 'chase';
           const heroLeft = !hasLine && tboInfo
@@ -2265,7 +2295,7 @@
               </div>
               <div class="wc-hero">
                 <div class="wc-hero-left">${heroLeft}</div>
-                <div class="wc-hero-gap" style="color:${comboGapText.includes('-') ? '#dc2626' : '#15803d'};">${escapeHtml(comboGapText)}</div>
+                <div class="wc-hero-gap" style="color:${comboGapText.includes('-') ? '#dc2626' : '#15803d'};">${escapeHtml(comboGapText)}${comboDeltaHtml}</div>
               </div>
               <div class="wc-platforms">
                 ${tboRowHtml}

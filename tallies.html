@@ -414,8 +414,8 @@
 
       const PRIMARY_DATA_URL = 'https://lalinett-voteboard-api.lalinett-hub.workers.dev/snapshots.json';
       const FALLBACK_DATA_URL = './data/snapshots.json';
-      const TBO_BOARD_API = 'https://tboawardsvote.com/api/apps/6ad5a09c25eaa1b854772417/entities/VoteBoard/v2/list';
-      const TBO_CAND_API = 'https://tboawardsvote.com/api/apps/6ad5a09c25eaa1b854772417/entities/VoteCandidate/v2/list';
+      const TBO_BOARD_API = 'https://tboawardsvote.com/api/apps/6ad5a09c25eaa1b854772417/entities/VoteBoard/v2/list?q=%7B%22key%22:%22main%22%7D&limit=1';
+      const TBO_CAND_API = 'https://tboawardsvote.com/api/apps/6ad5a09c25eaa1b854772417/entities/VoteCandidate/v2/list?q=%7B%22active%22:true%7D&limit=500';
       const OFFICIAL_HOSTS = ['sonde111.github.io'];
 
       // 顺序对齐常用浏览习惯（8 项双线奖项 + 第 9 项官网独有奖项）
@@ -428,7 +428,7 @@
         { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', targetLabel: 'Lalina Schuett', targetId: '6b13a895a62e28ee11499cfd', lineEntityId: 'MLGrk00' },
         { id: 'award_2', awardName: 'Outstanding Thai Series on the Global Stage', category: 'voting.series.8', targetLabel: 'PLS Love', targetId: '6b13a895ae130e8308c8415b', lineEntityId: '0M23E0z' },
         { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lalina Schuett', targetId: '6b13a895ae130e8308c84166', lineEntityId: 'YarVNYB' },
-        { id: 'award_9', awardName: 'Original Movie Song of the Year', category: 'voting.movie.5', targetLabel: 'Her in frame · Timeless - Aheye 4EVE', targetId: '6b13a895a62e28ee11499cd4', lineEntityId: '' }
+        { id: 'award_9', awardName: 'Original Series Song of the Year', category: 'voting.series.5', targetLabel: 'The Bangkok Red Opera · Ying Rak Ying Jep', targetId: '6b13a895ae130e8308c84156', lineEntityId: '' }
       ];
       const LINE_AWARDS = TARGET_AWARDS.filter((a) => Boolean(a.lineEntityId));
 
@@ -595,28 +595,23 @@
             fetch(TBO_CAND_API, { signal: ctrl.signal, cache: 'no-store' })
           ]);
           if (!bResp.ok || !cResp.ok) return null;
-          const [boards, cands] = await Promise.all([bResp.json(), cResp.json()]);
-          if (!Array.isArray(boards) || !Array.isArray(cands)) return null;
+          const [bJson, cJson] = await Promise.all([bResp.json(), cResp.json()]);
+          const board = Array.isArray(bJson?.items) ? bJson.items[0] : (Array.isArray(bJson) ? bJson[0] : null);
+          const cands = Array.isArray(cJson?.items) ? cJson.items : (Array.isArray(cJson) ? cJson : null);
+          if (!board || !board.tallies || !board.free_tallies || !Array.isArray(cands)) return null;
 
-          const boardByCat = new Map();
-          boards.forEach((b) => { if (b && b.category) boardByCat.set(b.category, b); });
-
+          const tMap = board.tallies;
+          const fMap = board.free_tallies;
           const candsByCat = new Map();
           cands.forEach((c) => {
-            if (!c || !c.category) return;
+            if (!c || c.active === false || !c.category) return;
             if (!candsByCat.has(c.category)) candsByCat.set(c.category, []);
             candsByCat.get(c.category).push(c);
           });
 
-          let latestTallied = '';
+          const latestTallied = board.tallied_through || '';
           const rows = TARGET_AWARDS.map((aw) => {
-            const b = boardByCat.get(aw.category);
             const list = candsByCat.get(aw.category) || [];
-            if (b?.tallied_through && (!latestTallied || b.tallied_through > latestTallied)) {
-              latestTallied = b.tallied_through;
-            }
-            const tMap = b?.tally || {};
-            const fMap = b?.free_tally || {};
             const scores = {};
             const tallyScores = {};
             const freeScores = {};
@@ -628,20 +623,17 @@
               scores[id] = total;
               tallyScores[id] = tally;
               freeScores[id] = freeTally;
-              const nameParts = [c.title_en, c.person_name_en].filter(Boolean);
-              const rawName = nameParts.length === 2
-                ? `${c.title_en} - ${c.person_name_en}`
-                : (c.person_name_en || c.title_en || id);
+              const rawName = c.person_name_en || c.work_name_en || c.person_name || c.work_name || id;
               return {
                 id,
                 name: fixDisplayName(rawName),
-                nameTh: c.person_name_th || c.title_th || '',
+                nameTh: c.person_name || c.work_name || '',
                 tally,
                 freeTally,
                 total,
                 isTarget: id === aw.targetId
               };
-            }).sort((a, b2) => b2.total - a.total);
+            }).sort((a, b2) => (b2.total - a.total) || (b2.tally - a.tally));
 
             return {
               category: aw.category,

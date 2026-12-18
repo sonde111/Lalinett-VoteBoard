@@ -1,0 +1,972 @@
+<!--
+  Lalinett-VoteBoard · Original Series Song of the Year (The Bangkok Red Opera)
+  ONLY4Lena&Lalinett
+  免费公开数据监控看板，如遇付费购买或他用请举报 @SoNET_TO
+  Official URL: https://sonde111.github.io/Lalinett-VoteBoard/ost.html
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Original Series Song of the Year · The Bangkok Red Opera</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: #eef1f4;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .unofficial-banner {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #dc2626;
+      color: #991b1b;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .top-bar {
+      background: #ffffff;
+      border: 1px solid #d8dee6;
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .site-title { margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; }
+    .site-meta { margin-top: 2px; font-size: 11.5px; color: #64748b; font-variant-numeric: tabular-nums; }
+
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    .seg {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .seg button {
+      border: none;
+      border-right: 1px solid #cbd5e1;
+      border-radius: 0;
+      background: #ffffff;
+      color: #475569;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg button:last-child { border-right: none; }
+    .seg button:hover { background: #f8fafc; }
+    .seg button.active { background: #0f172a; color: #ffffff; }
+
+    .btn {
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-back { background: #f8fafc; color: #334155; }
+
+    /* 概览指标条 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #d8dee6;
+      border-radius: 5px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .kpi-card.accent {
+      border-left: 3px solid #f59e0b;
+      background: #fffdf5;
+    }
+    .kpi-label { font-size: 11.5px; color: #64748b; }
+    .kpi-val {
+      margin-top: 3px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 通用模块卡片 */
+    .mod-card {
+      background: #ffffff;
+      border: 1px solid #d8dee6;
+      border-top: 3px solid #f59e0b;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    .mod-head {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e7ecf2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mod-title { font-size: 13.5px; font-weight: 700; color: #0f172a; }
+    .mod-meta { font-size: 11.5px; color: #64748b; font-variant-numeric: tabular-nums; }
+
+    /* 排行榜表格 */
+    .rank-table-wrap { width: 100%; overflow-x: auto; }
+    table.rank-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.rank-table th {
+      text-align: left;
+      padding: 7px 10px;
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    table.rank-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    table.rank-table tbody tr:last-child td { border-bottom: none; }
+    table.rank-table tr.is-target { background: #fffbeb; }
+    table.rank-table tr.is-target td { color: #92400e; font-weight: 600; }
+    table.rank-table .num { text-align: right; }
+    .target-badge {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 0 5px;
+      border-radius: 2px;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .pos { color: #15803d; font-weight: 700; }
+    .neg { color: #dc2626; font-weight: 700; }
+    .zero { color: #cbd5e1; }
+    .muted { color: #94a3b8; }
+
+    /* 折线图区 */
+    .legend-bar {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eef2f6;
+      background: #fafbfc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 11.5px;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+    }
+    .legend-chip.off { opacity: 0.38; background: #f1f5f9; }
+    .legend-chip.is-target { border-color: #f59e0b; background: #fffbeb; font-weight: 700; color: #92400e; }
+    .legend-swatch { width: 10px; height: 3px; border-radius: 1px; display: inline-block; }
+
+    .chart-stage { padding: 10px 12px 12px; background: #ffffff; }
+    .chart-svg { display: block; width: 100%; height: auto; }
+
+    /* 整点 / 逐日流水矩阵表 */
+    .date-bar {
+      padding: 7px 12px;
+      background: #fafbfc;
+      border-bottom: 1px solid #e7ecf2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .date-pill {
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #334155;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .date-pill.active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+    .date-pill.live.active { background: #b45309; border-color: #b45309; color: #ffffff; }
+
+    .matrix-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.matrix {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: max-content;
+      min-width: 100%;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.matrix th, table.matrix td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      white-space: nowrap;
+      text-align: right;
+    }
+    table.matrix thead tr.grp-row th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    table.matrix thead tr.sub-row th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 600;
+      font-size: 11px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    table.matrix th.col-rank, table.matrix td.col-rank {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      width: 36px;
+      min-width: 36px;
+      text-align: center;
+      background: #ffffff;
+      color: #64748b;
+    }
+    table.matrix th.col-name, table.matrix td.col-name {
+      position: sticky;
+      left: 36px;
+      z-index: 3;
+      min-width: 200px;
+      max-width: 240px;
+      text-align: left;
+      background: #ffffff;
+      border-right: 1px solid #cbd5e1;
+    }
+    table.matrix thead th.col-rank, table.matrix thead th.col-name { z-index: 5; background: #f1f5f9; vertical-align: middle; }
+    table.matrix tbody tr:nth-child(even) td { background: #fafbfc; }
+    table.matrix tbody tr:nth-child(even) td.col-rank,
+    table.matrix tbody tr:nth-child(even) td.col-name { background: #fafbfc; }
+    table.matrix tbody tr.is-target td { background: #fffbeb; }
+    table.matrix tbody tr.is-target td.col-rank { background: #fef3c7; color: #b45309; font-weight: 700; box-shadow: inset 3px 0 0 #f59e0b; }
+    table.matrix tbody tr.is-target td.col-name { background: #fffbeb; color: #92400e; font-weight: 700; }
+    table.matrix .grp-sep { border-left: 2px solid #cbd5e1; }
+    table.matrix thead tr.grp-row th.hour-current { background: #f2e4b0; color: #78350f; }
+    table.matrix thead tr.sub-row th.hour-current { background: #f8f0d2; color: #92400e; }
+    table.matrix tbody td.hour-current { background: #fffaea; }
+    table.matrix tbody tr:nth-child(even) td.hour-current { background: #fff5d6; }
+    table.matrix tbody tr.is-target td.hour-current { background: #fef0c7; }
+
+    .empty-msg { padding: 20px 12px; text-align: center; color: #94a3b8; font-size: 12.5px; }
+    .err {
+      margin: 0 0 10px;
+      padding: 8px 12px;
+      background: #fef2f2;
+      border-left: 3px solid #dc2626;
+      color: #991b1b;
+      font-size: 12px;
+      border-radius: 3px;
+    }
+
+    .origin-footer {
+      margin-top: 12px;
+      padding: 10px 8px 16px;
+      border-top: 1px solid #d8dee6;
+      text-align: center;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+    .origin-footer b { color: #334155; }
+
+    @media (max-width: 768px) {
+      .page { padding: 8px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .top-bar { flex-direction: column; align-items: stretch; }
+      .controls { justify-content: space-between; }
+      .seg { flex-wrap: nowrap; }
+      .seg button { padding: 5px 7px; font-size: 11.5px; }
+      table.matrix th.col-name, table.matrix td.col-name {
+        min-width: 120px;
+        max-width: 130px;
+        white-space: normal;
+        line-height: 1.25;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      try {
+        console.log(
+          '%c ONLY4Lena&Lalinett %c 免费公开数据监控看板 · 如遇付费购买或他用请举报 @SoNET_TO ',
+          'background:#0f172a;color:#fbbf24;font-weight:700;padding:4px 8px;border-radius:3px 0 0 3px;',
+          'background:#f1f5f9;color:#0f172a;font-weight:600;padding:4px 8px;border-radius:0 3px 3px 0;'
+        );
+      } catch (_) {}
+
+      const PRIMARY_DATA_URL = 'https://lalinett-voteboard-api.lalinett-hub.workers.dev/snapshots.json';
+      const FALLBACK_DATA_URL = './data/snapshots.json';
+      const TBO_BOARD_API = 'https://tboawardsvote.com/api/apps/6ad5a09c25eaa1b854772417/entities/VoteBoard/v2/list?q=%7B%22key%22:%22main%22%7D&limit=1';
+      const TBO_CAND_API = 'https://tboawardsvote.com/api/apps/6ad5a09c25eaa1b854772417/entities/VoteCandidate/v2/list?q=%7B%22active%22:true%7D&limit=500';
+      const OFFICIAL_HOSTS = ['sonde111.github.io'];
+
+      const AWARD = {
+        awardName: 'Original Series Song of the Year',
+        category: 'voting.series.5',
+        targetId: '6b13a895ae130e8308c84156',
+        targetLabel: 'The Bangkok Red Opera · Ying Rak Ying Jep'
+      };
+
+      const DELTA_WINDOWS = [
+        { key: 'TODAY', label: '今日', hours: 0 },
+        { key: 'H1',    label: '1h',   hours: 1 },
+        { key: 'H2',    label: '2h',   hours: 2 },
+        { key: 'H8',    label: '8h',   hours: 8 },
+        { key: 'H12',   label: '12h',  hours: 12 },
+        { key: 'H24',   label: '24h',  hours: 24 }
+      ];
+
+      const TARGET_COLOR = '#d97706';
+      const PALETTE = ['#2563eb', '#16a34a', '#9333ea', '#e11d48', '#0891b2', '#ea580c', '#4f46e5', '#64748b'];
+
+      let deltaWin = 'TODAY';
+      let chartField = 'total'; // total | tally | freeTally
+      let matrixMode = 'hourly'; // hourly | daily
+      let selectedDate = '';
+      let hiddenIds = new Set();
+      let isLoading = false;
+      let loadError = '';
+
+      let store = { updatedAt: '', tbo: [] };
+      let liveTboSnap = null;
+
+      // 防截图斜纹水印（ONLY4LENA）
+      const WM_ID = 'only4lena-wm-overlay';
+      const WM_SVG = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="130">` +
+        `<g transform="rotate(-22 110 65)" fill="#0f172a" fill-opacity="0.065" font-family="Trebuchet MS, Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">` +
+        `<text x="26" y="70">ONLY4LENA</text>` +
+        `</g></svg>`
+      ).replace(/'/g, '%27');
+
+      function ensureWatermark() {
+        let el = document.getElementById(WM_ID);
+        if (!el) {
+          el = document.createElement('div');
+          el.id = WM_ID;
+          document.body.appendChild(el);
+        }
+        el.setAttribute(
+          'style',
+          `position:fixed;inset:0;pointer-events:none;z-index:99999;background-repeat:repeat;background-image:url('data:image/svg+xml,${WM_SVG}');`
+        );
+      }
+      function initWatermarkGuard() {
+        ensureWatermark();
+        try {
+          const obs = new MutationObserver(() => {
+            const el = document.getElementById(WM_ID);
+            if (!el || !el.style.backgroundImage || el.style.display === 'none' || el.style.visibility === 'hidden' || el.style.opacity === '0') {
+              ensureWatermark();
+            }
+          });
+          obs.observe(document.body, { childList: true, attributes: true, subtree: true });
+        } catch (_) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function parseUtcDate(dateStr) {
+        if (!dateStr) return null;
+        let s = String(dateStr).trim();
+        if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(s)) s += 'Z';
+        const dt = new Date(s);
+        return Number.isNaN(dt.getTime()) ? null : dt;
+      }
+
+      function bjtParts(dt) {
+        const d = new Date(dt.getTime() + 8 * 3600 * 1000);
+        const pad = (n) => String(n).padStart(2, '0');
+        const yyyy = d.getUTCFullYear();
+        const mm = pad(d.getUTCMonth() + 1);
+        const dd = pad(d.getUTCDate());
+        const hh = pad(d.getUTCHours());
+        const mi = pad(d.getUTCMinutes());
+        const ss = pad(d.getUTCSeconds());
+        return {
+          date: `${yyyy}-${mm}-${dd}`,
+          hour: hh,
+          hm: `${hh}:${mi}`,
+          mdhm: `${mm}-${dd} ${hh}:${mi}`,
+          full: `${mm}-${dd} ${hh}:${mi}:${ss}`
+        };
+      }
+
+      function fmtNum(v) {
+        if (v === null || v === undefined || !Number.isFinite(Number(v))) return '—';
+        return Math.round(Number(v)).toLocaleString('en-US');
+      }
+
+      function fmtDelta(cur, prev) {
+        if (cur === null || cur === undefined || prev === null || prev === undefined) return '<span class="muted">—</span>';
+        const d = Math.round(Number(cur) - Number(prev));
+        if (d > 0) return `<span class="pos">+${d.toLocaleString('en-US')}</span>`;
+        if (d < 0) return `<span class="neg">${d.toLocaleString('en-US')}</span>`;
+        return '<span class="zero">0</span>';
+      }
+
+      function fmtCompactY(v) {
+        const abs = Math.abs(v);
+        if (abs >= 1000000) return `${(v / 1000000).toFixed(1)}M`;
+        if (abs >= 10000) return `${(v / 1000).toFixed(0)}k`;
+        if (abs >= 1000) return `${(v / 1000).toFixed(1)}k`;
+        return String(Math.round(v));
+      }
+
+      function findScore(row, cand, field) {
+        if (!row || !cand) return null;
+        const mapKey = field === 'tally' ? 'tallyScores' : (field === 'freeTally' ? 'freeScores' : 'scores');
+        if (cand.id && row[mapKey] && Object.prototype.hasOwnProperty.call(row[mapKey], cand.id)) {
+          return Number(row[mapKey][cand.id]);
+        }
+        if (Array.isArray(row.allCandidates)) {
+          const hit = row.allCandidates.find((c) => c.id === cand.id);
+          if (hit && Number.isFinite(Number(hit[field]))) return Number(hit[field]);
+        }
+        return null;
+      }
+
+      async function fetchLiveTboOptional() {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 5500);
+        try {
+          const [bResp, cResp] = await Promise.all([
+            fetch(TBO_BOARD_API, { signal: ctrl.signal, cache: 'no-store' }),
+            fetch(TBO_CAND_API, { signal: ctrl.signal, cache: 'no-store' })
+          ]);
+          if (!bResp.ok || !cResp.ok) return null;
+          const [bJson, cJson] = await Promise.all([bResp.json(), cResp.json()]);
+          const board = Array.isArray(bJson?.items) ? bJson.items[0] : null;
+          const cands = Array.isArray(cJson?.items) ? cJson.items : null;
+          if (!board || !board.tallies || !board.free_tallies || !cands) return null;
+
+          const pool = cands.filter((c) => c && c.active !== false && c.category === AWARD.category);
+          if (!pool.length) return null;
+
+          const scores = {};
+          const tallyScores = {};
+          const freeScores = {};
+          const allCandidates = pool.map((c) => {
+            const id = String(c.id || '');
+            const tally = Number(board.tallies[id] ?? 0);
+            const freeTally = Number(board.free_tallies[id] ?? 0);
+            const total = tally + freeTally;
+            scores[id] = total;
+            tallyScores[id] = tally;
+            freeScores[id] = freeTally;
+            const work = c.work_name_en || c.work_name || '';
+            const song = c.person_name_en || c.person_name || '';
+            const name = (work && song) ? `${work} · ${song}` : (song || work || id);
+            return { id, name, tally, freeTally, total, isTarget: id === AWARD.targetId };
+          }).sort((a, b) => (b.total - a.total) || (b.tally - a.tally));
+
+          const nowIso = new Date().toISOString();
+          return {
+            recordedAt: nowIso,
+            talliedThrough: board.tallied_through || nowIso,
+            isDirectLive: true,
+            rows: [{ category: AWARD.category, awardName: AWARD.awardName, allCandidates, scores, tallyScores, freeScores }]
+          };
+        } catch (_) {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function loadData() {
+        if (isLoading) return;
+        isLoading = true;
+        loadError = '';
+        render();
+        try {
+          const [kvRes, liveRes] = await Promise.all([
+            (async () => {
+              let resp = null;
+              try {
+                resp = await fetch(`${PRIMARY_DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+                if (!resp.ok) resp = null;
+              } catch (_) { resp = null; }
+              if (!resp) resp = await fetch(`${FALLBACK_DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+              if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+              return resp.json();
+            })(),
+            fetchLiveTboOptional()
+          ]);
+          store = { updatedAt: kvRes.updatedAt || '', tbo: Array.isArray(kvRes.tbo) ? kvRes.tbo : [] };
+          liveTboSnap = liveRes;
+        } catch (err) {
+          loadError = err?.message || String(err);
+        } finally {
+          isLoading = false;
+          render();
+        }
+      }
+
+      function getAwardSnaps() {
+        const list = store.tbo
+          .map((s) => {
+            const row = s.rows?.find((r) => r.category === AWARD.category);
+            const dt = parseUtcDate(s.talliedThrough || s.recordedAt);
+            return (row && dt) ? { row, dt, bjt: bjtParts(dt), isLive: false } : null;
+          })
+          .filter(Boolean)
+          .sort((a, b) => a.dt - b.dt);
+
+        if (liveTboSnap) {
+          const row = liveTboSnap.rows[0];
+          const dt = parseUtcDate(liveTboSnap.talliedThrough || liveTboSnap.recordedAt) || new Date();
+          const last = list[list.length - 1];
+          if (!last || dt.getTime() >= last.dt.getTime()) {
+            list.push({ row, dt, bjt: bjtParts(dt), isLive: true });
+          } else {
+            last.isLive = true;
+          }
+        } else if (list.length) {
+          list[list.length - 1].isLive = true;
+        }
+        return list;
+      }
+
+      function findBaseline(snaps) {
+        if (snaps.length < 2) return { item: null, label: '暂无对比基准' };
+        const latest = snaps[snaps.length - 1];
+        if (deltaWin === 'TODAY') {
+          const today = latest.bjt.date;
+          let prevDayLast = null;
+          for (let i = snaps.length - 2; i >= 0; i--) {
+            if (snaps[i].bjt.date < today) { prevDayLast = snaps[i]; break; }
+          }
+          if (prevDayLast) return { item: prevDayLast, label: `今日（较 ${prevDayLast.bjt.mdhm}）` };
+          return { item: snaps[0], label: `今日（较首条 ${snaps[0].bjt.mdhm}）` };
+        }
+        const winMeta = DELTA_WINDOWS.find((w) => w.key === deltaWin) || DELTA_WINDOWS[1];
+        const targetMs = latest.dt.getTime() - winMeta.hours * 3600 * 1000;
+        let best = snaps[0];
+        let bestDiff = Math.abs(snaps[0].dt.getTime() - targetMs);
+        for (let i = 1; i < snaps.length - 1; i++) {
+          const diff = Math.abs(snaps[i].dt.getTime() - targetMs);
+          if (diff < bestDiff) { best = snaps[i]; bestDiff = diff; }
+        }
+        return { item: best, label: `近 ${winMeta.label}（较 ${best.bjt.mdhm}）` };
+      }
+
+      function renderChartSvg(snaps, cands) {
+        if (snaps.length < 2) return '<div class="empty-msg">历史快照点不足 2 条，等待每 10 分钟持续采集后自动绘制趋势折线。</div>';
+        const visible = cands.filter((c) => !hiddenIds.has(c.id));
+        if (!visible.length) return '<div class="empty-msg">请至少勾选 1 首候选歌曲。</div>';
+
+        const W = 920, H = 260, padL = 56, padR = 18, padT = 16, padB = 34;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        const t0 = snaps[0].dt.getTime(), t1 = snaps[snaps.length - 1].dt.getTime();
+        const tSpan = Math.max(1, t1 - t0);
+
+        let minV = Infinity, maxV = -Infinity;
+        visible.forEach((c) => {
+          snaps.forEach((s) => {
+            const v = findScore(s.row, c, chartField);
+            if (v !== null) {
+              if (v < minV) minV = v;
+              if (v > maxV) maxV = v;
+            }
+          });
+        });
+        if (!Number.isFinite(minV)) return '<div class="empty-msg">暂无可绘制数据</div>';
+        const padV = Math.max(10, (maxV - minV) * 0.08);
+        const yMin = Math.max(0, minV - padV);
+        const yMax = maxV + padV;
+        const ySpan = Math.max(1, yMax - yMin);
+
+        const xOf = (ms) => padL + ((ms - t0) / tSpan) * plotW;
+        const yOf = (v) => padT + plotH - ((v - yMin) / ySpan) * plotH;
+
+        let grid = '';
+        for (let i = 0; i <= 4; i++) {
+          const v = yMin + (ySpan * i) / 4;
+          const y = yOf(v);
+          grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+          grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11">${fmtCompactY(v)}</text>`;
+        }
+
+        const tickCount = Math.min(5, snaps.length);
+        let xTicks = '';
+        for (let i = 0; i < tickCount; i++) {
+          const idx = Math.round((i * (snaps.length - 1)) / Math.max(1, tickCount - 1));
+          const p = snaps[idx];
+          const x = xOf(p.dt.getTime());
+          xTicks += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#64748b" font-size="11">${p.bjt.mdhm}</text>`;
+        }
+
+        let paths = '';
+        visible.forEach((c) => {
+          let d = '';
+          snaps.forEach((s) => {
+            const v = findScore(s.row, c, chartField);
+            if (v === null) return;
+            d += `${d ? 'L' : 'M'}${xOf(s.dt.getTime()).toFixed(1)},${yOf(v).toFixed(1)} `;
+          });
+          if (d) {
+            paths += `<path d="${d}" fill="none" stroke="${c.color}" stroke-width="${c.isTarget ? 2.8 : 1.7}" stroke-linejoin="round" stroke-linecap="round" />`;
+          }
+        });
+
+        return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">${grid}${xTicks}${paths}</svg>`;
+      }
+
+      function renderMatrix(snaps, cands) {
+        if (!snaps.length) return '<div class="empty-msg">暂无流水数据</div>';
+        const latest = snaps[snaps.length - 1];
+        const todayStr = latest.bjt.date;
+        const allDates = Array.from(new Set(snaps.map((x) => x.bjt.date))).sort().reverse();
+        const activeDate = (selectedDate && allDates.includes(selectedDate)) ? selectedDate : todayStr;
+
+        let cols = [];
+        let basePrev = null;
+        if (matrixMode === 'daily') {
+          const byDate = new Map();
+          snaps.forEach((s) => byDate.set(s.bjt.date, s));
+          Array.from(byDate.keys()).sort().forEach((d) => {
+            const item = byDate.get(d);
+            cols.push({ item, isLive: d === todayStr, label: d === todayStr ? `${d} Live` : `${d} ${item.bjt.hm}` });
+          });
+        } else {
+          for (let i = snaps.length - 1; i >= 0; i--) {
+            if (snaps[i].bjt.date < activeDate) { basePrev = snaps[i]; break; }
+          }
+          const byHour = new Map();
+          snaps.filter((x) => x.bjt.date === activeDate).forEach((s) => byHour.set(s.bjt.hour, s));
+          const hours = Array.from(byHour.keys()).sort();
+          hours.forEach((hh, idx) => {
+            const item = byHour.get(hh);
+            const isLastToday = activeDate === todayStr && idx === hours.length - 1;
+            cols.push({ item, isLive: isLastToday, label: isLastToday ? `${item.bjt.hm} Live` : `${hh}:00` });
+          });
+        }
+
+        const dateBarHtml = matrixMode === 'hourly' ? `
+          <div class="date-bar">
+            ${allDates.map((d) => `<button class="date-pill ${d === todayStr ? 'live' : ''} ${d === activeDate ? 'active' : ''}" data-mdate="${d}">${d === todayStr ? `${d} (今日实时)` : d}</button>`).join('')}
+          </div>
+        ` : '';
+
+        let tr1 = `<tr class="grp-row"><th rowspan="2" class="col-rank">#</th><th rowspan="2" class="col-name">候选歌曲</th>`;
+        let tr2 = `<tr class="sub-row">`;
+        cols.forEach((c) => {
+          const cls = c.isLive ? ' hour-current' : '';
+          tr1 += `<th colspan="6" class="grp-sep${cls}">${escapeHtml(c.label)}</th>`;
+          tr2 += `<th class="grp-sep${cls}">Tally</th><th class="${cls}">Δ Tally</th><th class="${cls}">Free</th><th class="${cls}">Δ Free</th><th class="${cls}">Total</th><th class="${cls}">Δ Total</th>`;
+        });
+        tr1 += `</tr>`; tr2 += `</tr>`;
+
+        const tbody = cands.map((cand, idx) => {
+          let tds = `<td class="col-rank">${idx + 1}</td><td class="col-name">${cand.isTarget ? '★ ' : ''}${escapeHtml(cand.name)}</td>`;
+          cols.forEach((col, cIdx) => {
+            const cls = col.isLive ? ' hour-current' : '';
+            const prevItem = cIdx > 0 ? cols[cIdx - 1].item : basePrev;
+            const t = findScore(col.item.row, cand, 'tally');
+            const f = findScore(col.item.row, cand, 'freeTally');
+            const tot = findScore(col.item.row, cand, 'total');
+            const pt = prevItem ? findScore(prevItem.row, cand, 'tally') : null;
+            const pf = prevItem ? findScore(prevItem.row, cand, 'freeTally') : null;
+            const ptot = prevItem ? findScore(prevItem.row, cand, 'total') : null;
+            tds += `<td class="grp-sep${cls}">${fmtNum(t)}</td><td class="${cls}">${fmtDelta(t, pt)}</td><td class="${cls}">${fmtNum(f)}</td><td class="${cls}">${fmtDelta(f, pf)}</td><td class="${cls}" style="font-weight:700;">${fmtNum(tot)}</td><td class="${cls}">${fmtDelta(tot, ptot)}</td>`;
+          });
+          return `<tr class="${cand.isTarget ? 'is-target' : ''}">${tds}</tr>`;
+        }).join('');
+
+        return `
+          ${dateBarHtml}
+          <div class="matrix-wrap" id="matrixWrap">
+            <table class="matrix">
+              <thead>${tr1}${tr2}</thead>
+              <tbody>${tbody}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function render() {
+        const app = document.getElementById('app');
+        const host = (window.location.hostname || '').toLowerCase();
+        const unofficial = !OFFICIAL_HOSTS.includes(host)
+          ? `<div class="unofficial-banner"><b>⚠️ 非官方地址警示：</b>当前并非官方发布地址（<code>sonde111.github.io/Lalinett-VoteBoard</code>）。本工具为免费公开数据看板，<b>ONLY4Lena&amp;Lalinett</b>，如遇付费购买或他用请举报 <b>@SoNET_TO</b>！</div>`
+          : '';
+
+        const snaps = getAwardSnaps();
+        const latest = snaps.length ? snaps[snaps.length - 1] : null;
+        const base = findBaseline(snaps);
+
+        // 构造最新排序后的 8 首候选歌曲
+        let cands = [];
+        if (latest && Array.isArray(latest.row.allCandidates)) {
+          let ci = 0;
+          cands = latest.row.allCandidates.map((c) => {
+            const isTarget = Boolean(c.isTarget) || c.id === AWARD.targetId;
+            return {
+              id: c.id,
+              name: c.name,
+              tally: Number(c.tally || 0),
+              freeTally: Number(c.freeTally || 0),
+              total: Number(c.total || 0),
+              isTarget,
+              color: isTarget ? TARGET_COLOR : PALETTE[ci++ % PALETTE.length]
+            };
+          }).sort((a, b) => (b.total - a.total) || (b.tally - a.tally));
+        }
+
+        const sumTotal = cands.reduce((s, c) => s + c.total, 0);
+        const targetIdx = cands.findIndex((c) => c.isTarget);
+        const target = targetIdx >= 0 ? cands[targetIdx] : null;
+        const first = cands[0] || null;
+        const prev = targetIdx > 0 ? cands[targetIdx - 1] : null;
+        const next = (targetIdx >= 0 && targetIdx + 1 < cands.length) ? cands[targetIdx + 1] : null;
+
+        const targetBaseTot = (target && base.item) ? findScore(base.item.row, target, 'total') : null;
+        const targetDelta = (target && targetBaseTot !== null) ? (target.total - targetBaseTot) : null;
+
+        const kpiHtml = target ? `
+          <div class="kpi-grid">
+            <div class="kpi-card accent">
+              <div class="kpi-label">目标当前排名</div>
+              <div class="kpi-val">#${targetIdx + 1} <span style="font-size:12px;font-weight:600;color:#b45309;">/ ${cands.length}</span></div>
+              <div class="kpi-sub">${escapeHtml(AWARD.targetLabel)}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">目标总票数（占比 ${sumTotal > 0 ? ((target.total / sumTotal) * 100).toFixed(2) : '0.00'}%）</div>
+              <div class="kpi-val">${fmtNum(target.total)}</div>
+              <div class="kpi-sub">Tally ${fmtNum(target.tally)} · Free ${fmtNum(target.freeTally)}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">${escapeHtml(base.label)}</div>
+              <div class="kpi-val">${targetDelta !== null ? (targetDelta >= 0 ? `<span class="pos">+${fmtNum(targetDelta)}</span>` : `<span class="neg">${fmtNum(targetDelta)}</span>`) : '—'}</div>
+              <div class="kpi-sub">快照数 ${snaps.length} 条</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">${targetIdx === 0 ? '领先第 2 名' : '追赶前一名 / 第一名'}</div>
+              <div class="kpi-val">${targetIdx === 0 ? (next ? `<span class="pos">+${fmtNum(target.total - next.total)}</span>` : '—') : `<span class="neg">-${fmtNum(prev.total - target.total)}</span>`}</div>
+              <div class="kpi-sub">${targetIdx === 0 ? (next ? `后 #2 ${escapeHtml(next.name)}` : '—') : `距 #1 ${escapeHtml(first.name)} 差 ${fmtNum(first.total - target.total)}`}</div>
+            </div>
+          </div>
+        ` : '';
+
+        const rankRowsHtml = cands.map((c, idx) => {
+          const pct = sumTotal > 0 ? ((c.total / sumTotal) * 100).toFixed(2) : '0.00';
+          const bTot = base.item ? findScore(base.item.row, c, 'total') : null;
+          const gapFirst = idx === 0 ? '—' : `-${fmtNum(first.total - c.total)}`;
+          return `
+            <tr class="${c.isTarget ? 'is-target' : ''}">
+              <td>#${idx + 1}</td>
+              <td>${escapeHtml(c.name)}${c.isTarget ? '<span class="target-badge">目标</span>' : ''}</td>
+              <td class="num">${fmtNum(c.tally)}</td>
+              <td class="num">${fmtNum(c.freeTally)}</td>
+              <td class="num" style="font-weight:700;">${fmtNum(c.total)}</td>
+              <td class="num">${pct}%</td>
+              <td class="num">${fmtDelta(c.total, bTot)}</td>
+              <td class="num muted">${gapFirst}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const legendHtml = cands.map((c, idx) => `
+          <span class="legend-chip ${c.isTarget ? 'is-target' : ''} ${hiddenIds.has(c.id) ? 'off' : ''}" data-cid="${escapeHtml(c.id)}">
+            <span class="legend-swatch" style="background:${c.color};height:${c.isTarget ? '4px' : '3px'};"></span>
+            <span>#${idx + 1} ${c.isTarget ? '★ ' : ''}${escapeHtml(c.name)}</span>
+          </span>
+        `).join('');
+
+        app.innerHTML = `
+          <div class="page">
+            ${unofficial}
+            <div class="top-bar">
+              <div class="top-left">
+                <a href="./index.html" class="btn btn-back">← 返回实时看板</a>
+                <div>
+                  <h1 class="site-title">Original Series Song of the Year · 剧集原声榜</h1>
+                  <div class="site-meta">TBO 官网单独监控（${AWARD.category}） · 更新于 <b>${latest ? latest.bjt.full : '—'}</b>（UTC+8）</div>
+                </div>
+              </div>
+              <div class="controls">
+                <div class="seg">
+                  ${DELTA_WINDOWS.map((w) => `<button class="${deltaWin === w.key ? 'active' : ''}" data-win="${w.key}">${w.label}</button>`).join('')}
+                </div>
+                <button id="btnRefresh" class="btn">${isLoading ? '读取中...' : '刷新'}</button>
+              </div>
+            </div>
+
+            ${loadError ? `<div class="err">数据加载失败：${escapeHtml(loadError)}</div>` : ''}
+            ${kpiHtml}
+
+            <div class="mod-card">
+              <div class="mod-head">
+                <span class="mod-title">全部 8 首候选歌曲实时排名</span>
+                <span class="mod-meta">总票数 ${fmtNum(sumTotal)} · 增量口径：${escapeHtml(base.label)}</span>
+              </div>
+              ${cands.length ? `
+                <div class="rank-table-wrap">
+                  <table class="rank-table">
+                    <thead>
+                      <tr>
+                        <th>排名</th>
+                        <th>歌曲 / 剧集</th>
+                        <th class="num">Tally</th>
+                        <th class="num">Free</th>
+                        <th class="num">Total</th>
+                        <th class="num">占比</th>
+                        <th class="num">增量 Δ</th>
+                        <th class="num">距第一名</th>
+                      </tr>
+                    </thead>
+                    <tbody>${rankRowsHtml}</tbody>
+                  </table>
+                </div>
+              ` : '<div class="empty-msg">暂无排名数据</div>'}
+            </div>
+
+            <div class="mod-card">
+              <div class="mod-head">
+                <span class="mod-title">涨幅趋势折线图</span>
+                <div class="seg">
+                  <button class="${chartField === 'total' ? 'active' : ''}" data-cfield="total">Total</button>
+                  <button class="${chartField === 'tally' ? 'active' : ''}" data-cfield="tally">Tally</button>
+                  <button class="${chartField === 'freeTally' ? 'active' : ''}" data-cfield="freeTally">Free</button>
+                </div>
+              </div>
+              <div class="legend-bar">${legendHtml}</div>
+              <div class="chart-stage">${renderChartSvg(snaps, cands)}</div>
+            </div>
+
+            <div class="mod-card">
+              <div class="mod-head">
+                <span class="mod-title">整点 / 逐日 Tally vs Free 流水表</span>
+                <div class="seg">
+                  <button class="${matrixMode === 'hourly' ? 'active' : ''}" data-mmode="hourly">逐小时</button>
+                  <button class="${matrixMode === 'daily' ? 'active' : ''}" data-mmode="daily">逐日</button>
+                </div>
+              </div>
+              ${renderMatrix(snaps, cands)}
+            </div>
+
+            <div class="origin-footer">
+              <b>ONLY4Lena&amp;Lalinett</b> · 免费公开数据监控看板 · 如遇付费购买或他用请举报 <b>@SoNET_TO</b>
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll('[data-win]').forEach((b) => {
+          b.addEventListener('click', () => { deltaWin = b.getAttribute('data-win'); render(); });
+        });
+        document.querySelectorAll('[data-cfield]').forEach((b) => {
+          b.addEventListener('click', () => { chartField = b.getAttribute('data-cfield'); render(); });
+        });
+        document.querySelectorAll('[data-mmode]').forEach((b) => {
+          b.addEventListener('click', () => { matrixMode = b.getAttribute('data-mmode'); render(); });
+        });
+        document.querySelectorAll('[data-mdate]').forEach((b) => {
+          b.addEventListener('click', () => { selectedDate = b.getAttribute('data-mdate'); render(); });
+        });
+        document.querySelectorAll('[data-cid]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const id = el.getAttribute('data-cid');
+            if (hiddenIds.has(id)) hiddenIds.delete(id); else hiddenIds.add(id);
+            render();
+          });
+        });
+        document.getElementById('btnRefresh')?.addEventListener('click', loadData);
+
+        const mw = document.getElementById('matrixWrap');
+        if (mw) requestAnimationFrame(() => { mw.scrollLeft = mw.scrollWidth; });
+      }
+
+      initWatermarkGuard();
+      loadData();
+    })();
+  </script>
+</body>
+</html>

@@ -882,15 +882,17 @@
       const OFFICIAL_HOSTS = ['sonde111.github.io'];
 
       const TARGET_AWARDS = [
+        { id: 'award_8', awardName: 'Actress of the Year', category: 'voting.movie.2', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' },
+        { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', targetLabel: 'Lalina Schuett', lineEntityId: 'MLGrk00' },
         { id: 'award_1', awardName: 'Outstanding Rising Star Award', category: 'voting.series.9', targetLabel: 'Lalina Schuett', lineEntityId: 'YarVNYB' },
         { id: 'award_2', awardName: 'Outstanding Thai Series on the Global Stage', category: 'voting.series.8', targetLabel: 'PLS Love', lineEntityId: '0M23E0z' },
         { id: 'award_3', awardName: 'Couple of the Year', category: 'voting.series.4', targetLabel: 'Lena Lalina / Miu Natcha', lineEntityId: 'MLGrkM3' },
-        { id: 'award_4', awardName: 'Series Actress of the Year 2026', category: 'voting.series.6', targetLabel: 'Lalina Schuett', lineEntityId: 'MLGrk00' },
         { id: 'award_5', awardName: 'Thai Movie of the Year', category: 'voting.movie.0', targetLabel: 'Her in frame', lineEntityId: 'vXJY8W3' },
         { id: 'award_6', awardName: 'Ensemble Cast of the Year', category: 'voting.movie.6', targetLabel: 'Her in frame', lineEntityId: 'wJXNGq5' },
-        { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' },
-        { id: 'award_8', awardName: 'Actress of the Year', category: 'voting.movie.2', targetLabel: 'Her in frame / Lalina Schuett', lineEntityId: 'mWvQ1Ee' }
+        { id: 'award_7', awardName: 'Girl Love Series of the Year', category: 'voting.series.3', targetLabel: 'PLS Love', lineEntityId: 'vXJNj83' }
       ];
+      const PINNED_CATEGORIES = new Set(['voting.movie.2', 'voting.series.6']);
+      const AWARD_ORDER_MAP = new Map(TARGET_AWARDS.map((a, idx) => [a.category, idx]));
       const LINE_AWARDS = TARGET_AWARDS.filter((aw) => Boolean(aw.lineEntityId));
 
       const DELTA_WINDOWS = [
@@ -1280,7 +1282,11 @@
         ].join('');
 
         const allowedCats = new Set(TARGET_AWARDS.map((a) => a.category));
-        const rows = latest ? latest.rows.filter((r) => allowedCats.has(r.category) && (tboFilter === 'ALL' || r.category === tboFilter)) : [];
+        const rows = latest
+          ? latest.rows
+              .filter((r) => allowedCats.has(r.category) && (tboFilter === 'ALL' || r.category === tboFilter))
+              .sort((a, b) => (AWARD_ORDER_MAP.get(a.category) ?? 99) - (AWARD_ORDER_MAP.get(b.category) ?? 99))
+          : [];
 
         // 桌面端 6 列：奖项/目标、目标当前（高亮）、增量 Δ、追赶/领先差距、前一名/后一名、第一名
         const deskTbody = rows.map((r) => {
@@ -2197,7 +2203,15 @@
         };
 
         let visible = items.filter((x) => warStatusFilter === 'ALL' || x.status === warStatusFilter);
-        if (warSortUrgency) visible = [...visible].sort((a, b) => a.urgency - b.urgency);
+        if (warSortUrgency) {
+          visible = [...visible].sort((a, b) => {
+            const aPin = PINNED_CATEGORIES.has(a.aw.category) ? 0 : 1;
+            const bPin = PINNED_CATEGORIES.has(b.aw.category) ? 0 : 1;
+            if (aPin !== bPin) return aPin - bPin;
+            if (aPin === 0) return (AWARD_ORDER_MAP.get(a.aw.category) ?? 99) - (AWARD_ORDER_MAP.get(b.aw.category) ?? 99);
+            return a.urgency - b.urgency;
+          });
+        }
 
         const cardsHtml = visible.map((it) => {
           const { aw, hasLine, tboInfo, lineInfo, comboRank, comboScore, comboGapText, status, statusText, action } = it;
